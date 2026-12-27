@@ -301,6 +301,53 @@ With the layer switched off, demand is flat at 2026 levels and capex is held at 
 - Peak follows energy through one elasticity.
 - Data-centre load is flat at its load factor.
 
+### 3.2a Large loads (`large_load`, optional block)
+
+**What it represents.** Data centres and similar loads can add as much demand as a utility's whole present peak. In the core load path they would act as ordinary customers: they would scale distribution growth capex, push down everyone else's forecast load, create efficiency savings and spread distribution costs. None of that is right for a load served at transmission voltage. The block keeps large loads out of the core load path and adds back only the links that exist.
+
+Without the block nothing changes. `dc_growth` / `dc_load_mw_start` (3.2) stays the route for the utilities that already use it. A large load goes in one place only: with the block set, `dc_load_mw_start` must be 0, or the engine raises an error.
+
+**Inputs** (`forward_assumptions['large_load']['params']`).
+
+| Input | Meaning |
+|---|---|
+| `mw_start` | Large load energised in 2026, MW. The utility's `peak_demand_mw` and `annual_energy_gwh` are the core system and exclude it |
+| `path_mw_added` | Low / central / high, each {year: MW added since 2026}; linear between years, flat after the last |
+| `load_factor` | Energy per MW |
+| `distribution_connected_share` | Share that uses the distribution network. It adds to network demand only |
+| `transmission_cost_treatment` | `shared` or `direct` (setting) |
+| `tx_large_load_capex_share` | Used in `direct`: share of the growth in transmission rate base after 2026 caused by large loads |
+
+**What excludes large load.** Core sales and system peak, and everything built on them: the load calibration, the link from load to growth capex, efficiency, BAU program spend, the flexible MW ramp, the capacity obligation, and the test of avoided transmission against peak growth. Large-load customers' own bills and savings are in no residential, customer or headline figure. Their MW and GWh are reported in separate columns (`large_load_mw`, `large_load_gwh`).
+
+**Transmission.** The published transmission rate base (and its extension beyond the plan) is the total, whatever the large-load path.
+- `shared`: every customer pays by share of peak. The transmission line follows total rate base / (core peak + large load), so large loads dilute it.
+- `direct`: large loads pay for the rate base they cause. The line follows (total rate base − `tx_large_load_capex_share` × its growth since 2026) / core peak. Once the large-load path stops growing, core customers keep the same share of the rate base.
+- Under `shared`, core customers also get only their share of any transmission upgrades deferred (3.8a), and large loads count among the zone's other customers in the cost shift. Both follow from the shared line, and both are zero at a load-driven share of 0 and a utility that is its whole zone with no large load.
+
+A utility with no published transmission rate base has nothing to spread or assign, so its transmission line does not move.
+
+**Distribution.** The distribution-connected share adds to network demand, so it can need reinforcement, wait for an upgrade and share the Upgrade Delay as a large load. Within the plan years BAU capex stays the published plan. Beyond them, new distribution-connected MW count as load growth, measured against core network demand. Load waiting for an upgrade is split between core and large load in proportion to their growth since 2026, so waiting large load does not lower core sales.
+
+**Limitations.**
+- The effect of data centres on the PJM capacity price is not modelled. Every utility already uses the published auction prices.
+- Distribution charges paid by distribution-connected large loads are not credited to other customers.
+- The utility's return on transmission it builds for large loads is not in its reported earnings. As for every utility here, those cover distribution and programs.
+
+**Stress test** (Pepco MD, Central, nominal $; data centres equal to 100% of the 2026 peak, 3,644 MW, added by 2030).
+
+| Case | Distribution capex 2030, $M | Customer savings 2026–50, $B undiscounted (NPV 3%) |
+|---|---:|---:|
+| As published | 259 | 4.187 (2.598) |
+| In the core path (`dc_growth`), utility-forecast pace | 1,956 | 8.804 (5.482) |
+| Same, `dc_distribution_share` = 0 | 1,906 | 6.622 (4.187) |
+| In the core path, state-policy pace | 5,457 | 22.854 (13.464) |
+| Large-load block, 0% / 100% / 200% of peak, `direct`, capex share 0 | 259 / 259 / 259 | 4.180 (2.595) in all three |
+| Large-load block, 100%, `shared` | 259 | 4.180 (2.595) |
+| Large-load block, 100%, `direct`, 25% distribution-connected | 261 | 3.995 (2.490) |
+
+The block's base differs slightly from the published run (4.180 against 4.187) because the block needs `dc_load_mw_start` 0, so Pepco's 25 MW data-centre segment is taken out.
+
 ### 3.3 Network capacity, loading bands, constrained sub-band and Upgrade Delay for Interconnection
 
 **What it represents.** The distribution network has a finite amount of firm capacity. It grows only when the utility builds reinforcement, which takes time and is limited by how fast the utility can build. When load grows faster than capacity, new load **waits for the upgrade**. The **Upgrade Delay for Interconnection** is the time a new customer in a constrained area waits for the grid upgrade before connecting.
@@ -1528,6 +1575,13 @@ per-call network=  >  per-call overrides=  >  NETWORK_OVERRIDES (notebook)  >  s
 | `test_transmission_new_york_overlap_removed` | No plan dollar is deferred by both the deferral layer and (b) |
 | `test_transmission_formulation_table` | Single and split, (b) off and on, for every scenario; the default row matches `system_summary()` |
 
+`tests/test_large_load.py` covers the large-load block (3.2a), for every utility unless stated:
+- With `direct`, no distribution connection and a capex share of 0, large load of 0, 100 and 200% of peak changes no output column at all, in every scenario and at both paces.
+- With `shared`, only the transmission line and what follows from it moves (Dominion, Pepco).
+- A higher capex share under `direct` lowers the core transmission line and nothing else.
+- The distribution-connected share moves network demand and distribution capex, not core sales, peak, efficiency or flexible MW.
+- A large load in both routes raises an error.
+
 `tests/test_assumptions_register.py` checks two things:
 - The assumptions register matches the JSON.
 - Every layered input has a valid status.
@@ -1576,6 +1630,7 @@ New analysis uses the layered model. The two models do not share results.
 - **Efficiency energy** is valued at the residential supply rate for all classes.
 - **Not modelled yet:** resilience, capacity price suppression, the economic value of faster connections, emissions. These would be reported separately, not on the bill.
 - **Summer peak only.** The network, capacity and deferral layers use the summer peak. Connecticut (and ISO-NE) move toward winter peaks in the 2030s as heat pumps spread: ISO-NE's 2026 CELT has the 90/10 winter peak passing the 50/50 summer peak by 2034. That changes which flexible resources defer which capex (heating load control and storage over air-conditioning demand response). This is a candidate for a seasonal network and capacity layer; the engine is unchanged.
+- **Large loads and the capacity price.** The large-load block (3.2a) does not model the effect of data centres on the PJM capacity price. Every utility uses the published price.
 - **No feedback** from bills to demand, and no utility behavioural response beyond the stated paths.
 
 ### 10.2 Code issues found and fixed

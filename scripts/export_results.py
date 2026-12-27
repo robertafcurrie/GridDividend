@@ -280,7 +280,10 @@ def run_block(uj, params, scenario, run=None):
                    'cost_shifted_to_other_zone_customers_m': _r(_col(s, 'transmission_cost_shifted_m'), 3),
                    'earnings_total_m': {'bau': _r(b['utility_earnings_m'], 2), 'shared_savings': _r(s['utility_earnings_m'], 2)},
                    'earnings_per_rate_base': {'bau': _r(b['utility_earnings_m'] / b['rate_base_m'], 6),
-                                              'shared_savings': _r(s['utility_earnings_m'] / s['rate_base_m'], 6)}},
+                                              'shared_savings': _r(s['utility_earnings_m'] / s['rate_base_m'], 6)},
+                   # large loads (forward_assumptions.large_load), outside every bill and savings figure
+                   **({'large_load_mw': _r(b['large_load_mw'], 1), 'large_load_gwh': _r(b['large_load_gwh'], 1),
+                       'core_peak_mw': _r(b['peak_mw'], 1)} if 'large_load_mw' in b.columns else {})},
         'waterfall_usd_month': {str(y): {k: round(float(v), 4) for k, v in wf.loc[y].items()} for y in WATERFALL_YEARS},
         'value_flows_m': sankey(flows)}
 

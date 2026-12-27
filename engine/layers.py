@@ -76,6 +76,8 @@ TRANSMISSION_SPLIT_PARAMS = ('allocation_effect', 'zone_nspl_mw', 'utility_share
                              'load_driven_share', 'avoided_build_share', 'planning_lag_years', 'tx_capex_share_of_plan',
                              'allocation_in_headline', 'allocation_peak_factor')
 SCENARIOS = ('Cautious', 'Central', 'Ambitious')
+# Large-load block (forward_assumptions['large_load']): who pays for transmission rate base large loads cause
+LARGE_LOAD_TX = ('shared', 'direct')
 CATEGORIES = ('distribution_base', 'distribution_rider', 'program_surcharge', 'supply_energy',
               'capacity', 'transmission', 'taxes_and_fees')
 DIST_CATS = ('distribution_base', 'distribution_rider')
@@ -246,6 +248,8 @@ def _param_items(fa):
     yield 'network', network_block(fa)
     if 'bau_plan' in fa:
         yield 'bau_plan', fa['bau_plan'].get('params', {})
+    if 'large_load' in fa:
+        yield 'large_load', fa['large_load'].get('params', {})
 
 
 def scenario_overrides(fa, scenario):
@@ -287,7 +291,8 @@ def resolve(fa, level='central', overrides=None, enabled=None, scenario=None, ne
     Precedence, lowest to highest: level < scenario levels and network values <
       NETWORK_OVERRIDES (notebook) < overrides < network.
     Output: {layer: {param: value}} with network inputs under 'network', the
-      projection under 'projection', and '_enabled': {layer: bool}. Units are
+      projection under 'projection', the optional large-load block under
+      'large_load', and '_enabled': {layer: bool}. Units are
       those of each spec. Raises NotImplementedError if a placeholder (hook)
       layer is enabled.
     """
@@ -334,6 +339,7 @@ def assumption_keys(fa, layers_only=False):
     keys = []
     form = ((fa['layers'].get('capacity', {}).get('params', {}).get('formulation') or {}).get('value', 'embedded'))
     tx_form = ((fa['layers'].get('transmission', {}).get('params', {}).get('formulation') or {}).get('value', 'single'))
+    ll_tx = ((fa.get('large_load', {}).get('params', {}).get('transmission_cost_treatment') or {}).get('value', 'shared'))
     for lname, items in _param_items(fa):
         if layers_only and lname == 'projection':
             continue
@@ -342,6 +348,8 @@ def assumption_keys(fa, layers_only=False):
                 continue
             if lname == 'transmission' and ((pname in TRANSMISSION_SPLIT_PARAMS and tx_form != 'split')
                                             or (pname == 'avoidable_share' and tx_form == 'split')):
+                continue
+            if lname == 'large_load' and pname == 'tx_large_load_capex_share' and ll_tx != 'direct':
                 continue
             if isinstance(spec, dict) and 'central' in spec and spec['low'] != spec['high']:
                 keys.append((lname, pname))
@@ -411,6 +419,70 @@ def dc_path(dc0, g, y, t):
         pts = sorted((int(k), float(v)) for k, v in g.items())
         return dc0 + float(np.interp(y, [k for k, _ in pts], [v for _, v in pts], left=0.0, right=pts[-1][1]))
     return dc0 * (1 + g) ** t
+
+
+def large_load_path(params, a, on=True):
+    """
+    Large loads (data centres and similar) kept outside the core load path, by year.
+
+    Inputs: params (dc_load_mw_start must be 0 when the block is used); a = resolve()
+      output (large_load: mw_start, MW energised in 2026; path_mw_added {year: MW added
+      since 2026}, linear between listed years, flat after the last; load_factor, energy
+      per MW; distribution_connected_share, share using the distribution network;
+      transmission_cost_treatment 'shared' / 'direct'; tx_large_load_capex_share);
+      on: system_needs switch (off = held at mw_start).
+    Output: None without a large_load block, else dict: mw, gwh (25 values), dist_mw
+      (the distribution-connected part), treatment, capex_share, last_growth_index (index
+      of the last year the path changes; 0 = no growth).
+    params' annual_energy_gwh and peak_demand_mw are the core system: they exclude mw_start.
+    """
+    ll = a.get('large_load')
+    if not ll:
+        return None
+    g = a['system_needs'].get('dc_growth')
+    if (params.get('dc_load_mw_start') or 0) != 0 or (isinstance(g, dict) and any(float(v) for v in g.values())):
+        raise ValueError('large_load is set: dc_load_mw_start must be 0 and system_needs.dc_growth must add no MW '
+                         '(a large load goes in one place only)')
+    treat = ll.get('transmission_cost_treatment', 'shared')
+    if treat not in LARGE_LOAD_TX:
+        raise ValueError(f'transmission_cost_treatment {treat!r} must be one of {LARGE_LOAD_TX}')
+    dsh, csh = ll.get('distribution_connected_share') or 0.0, ll.get('tx_large_load_capex_share') or 0.0
+    for nm, v in (('distribution_connected_share', dsh), ('tx_large_load_capex_share', csh)):
+        if not 0.0 <= v <= 1.0:
+            raise ValueError(f'{nm} {v} must be between 0 and 1')
+    path = (ll.get('path_mw_added') or {}) if on else {}
+    mw = np.array([dc_path(ll.get('mw_start') or 0.0, path, y, t) if path else float(ll.get('mw_start') or 0.0)
+                   for t, y in enumerate(YEARS)])
+    grow = np.nonzero(np.abs(np.diff(mw)) > 1e-9)[0]
+    return dict(mw=mw, gwh=mw * 8.76 * ll['load_factor'], dist_mw=mw * dsh, treatment=treat, capex_share=csh,
+                last_growth_index=int(grow[-1]) + 1 if len(grow) else 0)
+
+
+def large_load_tx_index(idx, P, ll):
+    """
+    Core customers' transmission line index with large loads present (2026 = 1).
+
+    Inputs: idx = the index without large loads (transmission rate base per MW of core
+      peak, plan_paths()); P = core system peak, MW; ll = large_load_path() output.
+    The total transmission rate base is the published plan's (and its extension beyond
+    the plan), whatever the large-load path: R_t = idx_t x P_t / P_2026.
+      'shared'  every customer pays by share of peak: R_t / (P_t + L_t), so load growth
+                spreads the rate base over more MW;
+      'direct'  large loads pay for the rate base they cause: tx_large_load_capex_share of
+                the growth in R since 2026 is taken out, and the rest spread over core peak.
+                After the large-load path stops growing, core customers keep the same share of R.
+    With no large load, or 'direct' at a share of 0, idx is returned unchanged.
+    """
+    if ll['treatment'] == 'shared':
+        L = ll['mw']
+        return idx * (P / (P + L)) / (P[0] / (P[0] + L[0]))
+    s, k = ll['capex_share'], ll['last_growth_index']
+    if not s or not k:
+        return idx
+    R = idx * P / P[0]
+    keep = np.where(R > 1.0, 1 - s * (R - 1) / R, 1.0)          # core share of the rate base
+    keep[k + 1:] = keep[k]
+    return idx * keep
 
 
 def _program_spend0(utility_json, params):
@@ -748,6 +820,12 @@ def plan_paths(params, a, fa, sysdf, infl):
     if path not in BEYOND_PATHS:
         raise ValueError(f'beyond_path {path!r} must be one of {BEYOND_PATHS}')
     DN = sysdf['net_peak_mw'].values
+    # Distribution-connected large load (large_load block): its new MW count as load growth
+    # beyond the plan, measured against core network demand (the load the plan serves)
+    dLd = np.zeros(len(YEARS))
+    if 'large_load_distribution_mw' in sysdf:
+        DN = sysdf['core_net_peak_mw'].values
+        dLd = np.diff(sysdf['large_load_distribution_mw'].values, prepend=sysdf['large_load_distribution_mw'].iloc[0])
     P_sys = sysdf['peak_mw'].values
     shares = dict(zip(PLAN_CATEGORIES, bp['category_shares']))
     if abs(sum(shares.values()) - 1) > 1e-6:
@@ -774,7 +852,7 @@ def plan_paths(params, a, fa, sysdf, infl):
             for c in PLAN_CATEGORIES:
                 cats[c][t] = cp * shares[c] * (scale[t] if c == 'growth' else 1.0)
             continue
-        g_load = (DN[t] / DN[t - 1]) * (1 + infl) - 1
+        g_load = ((DN[t] + dLd[t]) / DN[t - 1]) * (1 + infl) - 1
         g = {'continue': g_plan, 'policy': g_load}.get(path) if path != 'taper' else _taper(g_plan, g_load, y, y_end, ty)
         for c in PLAN_CATEGORIES:                 # each category carried forward from the last plan year
             cats[c][t] = cats[c][t - 1] * (1 + g)
@@ -1027,6 +1105,19 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
     if on['system_needs'] and a.get('bau_plan'):
         a, load_cal = calibrate_load(params, a)
     sysdf = system_path(params, a, on['system_needs'])
+    # Large loads (optional block): outside core sales S and peak P; only the distribution-
+    # connected share adds to network demand DN (and to large-load requests, for the delay split)
+    LL = large_load_path(params, a, on['system_needs'])
+    fc_dc_new = sysdf['dc_dist_new_mw'].values           # core data-centre route: flexible connections
+    if LL:
+        core_dn = sysdf['net_peak_mw'].values
+        ll_new = np.maximum(0.0, LL['dist_mw'] - LL['dist_mw'][0])
+        core_new = np.maximum(0.0, core_dn - core_dn[0])
+        # core share of new network load: load waiting for an upgrade is split pro rata
+        core_wait = np.where(ll_new > 0, core_new / np.maximum(core_new + ll_new, 1e-12), 1.0)
+        sysdf = sysdf.assign(large_load_mw=LL['mw'], large_load_gwh=LL['gwh'],
+                             large_load_distribution_mw=LL['dist_mw'], core_net_peak_mw=core_dn, net_peak_mw=core_dn + LL['dist_mw'],
+                             dc_dist_new_mw=fc_dc_new + ll_new)
     S = sysdf['sales_gwh'].values
     P = sysdf['peak_mw'].values
     DN = sysdf['net_peak_mw'].values
@@ -1090,6 +1181,8 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
     sup0_kwh = sum(d['month'] for d in lines0 if d['category'] == 'supply_energy') / kwh_b
     tx_on_lines = tx.get('bill_basis', 'transmission_lines') == 'transmission_lines'
     tx_plan = plan['tx_index'] if plan_on else None
+    if LL and tx_plan is not None:                   # only a published transmission rate base can be spread or assigned
+        tx_plan = large_load_tx_index(tx_plan, P, LL)
     tx_idx = (lambda t: tx_plan[t]) if tx_plan is not None else (lambda t: _infl(pj['transmission_growth'], t))
     # Transmission formulation (METHODOLOGY 3.7a): 'single' (default) = firm MW x cost per
     # kW-yr x avoidable share; 'split' = (a) allocation effect (a lower peak lowers the
@@ -1103,6 +1196,8 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
     tx_split = tx_form == 'split'
     tx_zonal = tx_split and tx.get('allocation_effect', 'none') == 'zonal_share'
     tx_s = tx['utility_share_of_zone'] if tx_zonal else 1.0
+    # core customers' share of the zone: with large loads sharing transmission costs, their MW are others in the zone
+    tx_sh = tx_s * (P / (P + LL['mw']) if (LL and LL['treatment'] == 'shared') else np.ones(len(YEARS)))
     # (a) is a cost shift, not a saving: never in the pool; on the bill and in headline
     # customer savings only with allocation_in_headline (off by default, for comparison)
     tx_alloc_head = tx_zonal and bool(tx.get('allocation_in_headline', False))
@@ -1195,7 +1290,7 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
             ee_gwh = sum(g for (yy, g) in ee_vint if 0 <= y - yy < int(pr['ee_measure_life']))
             ee_cost = ee_gwh * pr['ee_levelised_cost_kwh'] * _infl(infl, t)
             ee_mw = ee_gwh * ee_kw_per_mwh
-            large_new = sysdf['dc_dist_new_mw'].iloc[t] + pr['ev_hub_share'] * sysdf['ev_peak_mw'].iloc[t]
+            large_new = fc_dc_new[t] + pr['ev_hub_share'] * sysdf['ev_peak_mw'].iloc[t]
             fc_mw = (large_new * pr['flex_conn_share'] * pr['flex_conn_peak_depth']) if active else 0.0
             fc_gwh = (large_new * pr['flex_conn_share'] * 8.76 * lf_new * pr['flex_conn_energy_curtailed']) if active else 0.0
             bau_spend = spend0 * (S[t] / S0) * _infl(pj['program_surcharge_growth'], t)
@@ -1345,7 +1440,9 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
             prev_enabled = max(prev_enabled, enabled_mw)
             # Load enabled: incremental cost of serving the newly connected load
             conn_capex = new_enabled * 1000 * le['connection_cost_kw'] * _infl(infl, t) / 1e6 if Le else 0.0
-            served_gwh_loss = waiting * 8.76 * lf_new
+            # large loads waiting are not core sales or core peak (large_load block)
+            waiting_core = waiting * core_wait[t] if LL else waiting
+            served_gwh_loss = waiting_core * 8.76 * lf_new
             # Access (not on the bill): connection costs avoided by new customers. Flexible
             # connections already count once, as headroom (deferral or load enabled), so
             # only MW actually connected sooner are credited here
@@ -1409,7 +1506,7 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
             price = _capacity_price(cap, t, y, infl, plan_on)
             # Load waiting for an upgrade buys no capacity. Efficiency and firm flexible
             # MW lower the obligation once each, in the capacity layer (off: no credit)
-            sys_peak = P[t] - (D - served)
+            sys_peak = P[t] - (D - served) * (core_wait[t] if LL else 1.0)
             cap_supp = obl_mw = 0.0
             if not obl_on:
                 mw_red = min(firm_flex + (ee_mw if active else 0.0), sys_peak) if Lc else 0.0
@@ -1463,8 +1560,8 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
                     # (a) the zonal ATRR is fixed (formula rate): a lower network service peak
                     # load lowers the customers' share and raises the zonal rate for the rest
                     rate = tx['cost_kw_yr'] * 1000 * tx_idx(t) / 1e6              # $M per MW-yr
-                    pz = P[t] / tx_s
-                    tx_alloc = rate * pz * mw_firm * (1 - tx_s) / (pz - mw_firm)
+                    pz = P[t] / tx_sh[t]
+                    tx_alloc = rate * pz * mw_firm * (1 - tx_sh[t]) / (pz - mw_firm)
                     # allocation_peak_factor (default 1): share of the annual-peak reduction that
                     # lowers the allocation basis (ISO-NE RNS is allocated on 12 monthly peaks)
                     tx_alloc *= tx.get('allocation_peak_factor', 1.0) or 0.0
@@ -1480,7 +1577,7 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
                     ar_open = tx_ar
                     tx_ar = tx_ar * (1 - RATE_BASE_DECAY) + tx_av_capex
                     b_rr = tx_ar * (wacc + ptr * (1 + infl * 0.5) ** t) + RATE_BASE_DECAY * ar_open
-                    tx_build, tx_build_oz = b_rr * tx_s, b_rr * (1 - tx_s)
+                    tx_build, tx_build_oz = b_rr * tx_sh[t], b_rr * (1 - tx_sh[t])
                 tx_av = tx_build + (tx_alloc if tx_alloc_head else 0.0)
             if Ll and active:      # marginal distribution losses avoided (above the average in retail rates)
                 loss_e = (ee_gwh * lo['avg_loss_pct'] * (lo['marginal_mult_energy'] - 1)) * sup_kwh
@@ -1670,7 +1767,9 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
                 advance_return_m=(adv_fin if (adv and adv['financing'] == 'utility_regulatory_asset') else 0.0),
                 utility_earnings_m=rb_earning * eq_roe + roe_cost + earnings,
                 allocation_pool_m=alloc_pool, allocation_residential_share=alloc_share,
-                allocation_adjustment_usd_month=alloc_adj))
+                allocation_adjustment_usd_month=alloc_adj,
+                **(dict(large_load_mw=LL['mw'][t], large_load_gwh=LL['gwh'][t],
+                        large_load_distribution_mw=LL['dist_mw'][t]) if LL else {})))
             if ss:
                 mw_rows.append(dict(year=y, **{f'{k}_bau_mw': mw_b[k] for k in FLEX_TYPES},
                                     **{f'{k}_ss_mw': mw_s[k] for k in FLEX_TYPES},

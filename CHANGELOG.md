@@ -6,7 +6,29 @@ One entry per commit on `main`, newest first, from the commits pushed on 31 Octo
 
 ---
 
-## 2026-11-06: README brought up to date (this commit)
+## 2026-12-27: Large-load block in the layered model (this commit)
+
+**Effect on results:** none for the six utilities. The block is optional and none of them uses it. All six exports, regenerated and compared field by field with e549e34, differ only in the metadata stamps. The 603 existing tests pass, with 19 new ones (622).
+
+**Why.** Data-centre load in the core path (`dc_growth`) acts as ordinary customers. At the scale now seen in Pennsylvania it produces artefacts. Pepco MD, Central, nominal $, with data centres equal to 100% of the 2026 peak added by 2030:
+
+| Case | Distribution capex 2030, $M | Customer savings 2026–50, $B undiscounted (NPV 3%) |
+|---|---:|---:|
+| As published | 259 | 4.187 (2.598) |
+| Before: core path, utility-forecast pace | 1,956 | 8.804 (5.482) |
+| Before: same, `dc_distribution_share` = 0 | 1,906 | 6.622 (4.187) |
+| Before: core path, state-policy pace | 5,457 | 22.854 (13.464) |
+| After: block at 0% / 100% / 200% of peak, `direct`, capex share 0 | 259 | 4.180 (2.595) in all three |
+| After: block at 100%, `shared` | 259 | 4.180 (2.595) |
+| After: block at 100%, 25% distribution-connected | 261 | 3.995 (2.490) |
+
+4.180 against 4.187: the block needs `dc_load_mw_start` 0, which takes out Pepco's 25 MW data-centre segment.
+
+**Engine** (`engine/layers.py`, additive): `forward_assumptions['large_load']` with `mw_start`, `path_mw_added`, `load_factor`, `distribution_connected_share`, `transmission_cost_treatment` (`shared` / `direct`) and `tx_large_load_capex_share` (METHODOLOGY 3.2a). Core sales and peak exclude large load, and so does everything built on them. Channels closed beyond those first listed: the flexible-connection MW and energy created by data-centre growth, core sales lost to large load waiting for an upgrade, the capacity peak net of waiting load, and the flexible MW ramp measured against peak. New columns `large_load_mw`, `large_load_gwh`, `large_load_distribution_mw`, only where the block is set.
+
+**Also:** register and export support for the block, METHODOLOGY 3.2a, glossary entries, `tests/test_large_load.py`.
+
+## 2026-11-06: README brought up to date
 
 **Effect on results:** none. No model code, JSON or export changed. Every figure changed or added in the README was read from a run of the current engine, or from the current exports where they carry it.
 
