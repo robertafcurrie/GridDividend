@@ -6,7 +6,35 @@ One entry per commit on `main`, newest first, from the commits pushed on 31 Octo
 
 ---
 
-## 2026-12-27: Large-load block in the layered model (this commit)
+## 2026-12-27: Pennsylvania added: PECO and PPL Electric (this commit)
+
+**Effect on results:** none for the six existing utilities. Their exports, regenerated and compared field by field with e549e34, differ only in the metadata stamps. The suite grows from 622 to 811 tests; all pass.
+
+**New results** (Central, Cautious–Ambitious in brackets; nominal $):
+
+| | PECO (700 kWh/month) | PPL Electric (1,000 kWh/month) |
+|---|---|---|
+| Customer savings 2026–50, $B undiscounted | 6.4 (1.5–14.3) | 6.8 (3.0–12.7) |
+| Customer savings, $B NPV 3% | 3.9 (0.9–8.7) | 4.2 (1.9–7.8) |
+| Monthly saving 2035 | 5.47 (1.55–11.01) | 7.09 (3.54–11.87) |
+| Monthly saving 2050 | 20.16 (5.47–40.61) | 20.83 (9.67–35.68) |
+| Shared savings earnings, $B undiscounted | 1.65 (0.63–3.96) | 0.77 (0.19–2.23) |
+
+**Added:**
+- `utilities/PECO.json`, `PPL.json` and their look-back files; PECO and PPL zones in `shared/capacity_markets/PJM.json`.
+- `notebooks/GridDividend_Pennsylvania.ipynb`. Its utility list is one dictionary in Section 0, so another Pennsylvania utility needs a JSON file and one line.
+- Data notes `docs/utilities/PECO.md` and `PPL.md`, with sensitivities (7.0% ROE, PECO capex −20%, capacity +5% a year, PPL large-load cases and the December transmission charge) and the `_VERIFY` inputs ranked by effect.
+- Both utilities use the `large_load` block. System-wide savings, the pool and earnings are the same at every large-load level (tested).
+
+**Points to know:**
+- The 10.05% ROE is a proxy. Neither settlement states a return.
+- PECO's capital plan predates the withdrawal of its 2026 rate case, so its BAU may be too high.
+- PPL's modelled rate base runs 11% above its published path by 2030.
+- PPL's transmission line starts at 3.326¢/kWh; it has been 4.295¢ since 1 December 2026.
+
+**Tests:** the transmission tests now count large loads that share the cost as other customers in the zone; look-back proceedings may be `withdrawn`, which keeps them out of the totals. No engine calculation changed.
+
+## 2026-12-27: Large-load block in the layered model (a35252c)
 
 **Effect on results:** none for the six utilities. The block is optional and none of them uses it. All six exports, regenerated and compared field by field with e549e34, differ only in the metadata stamps. The 603 existing tests pass, with 19 new ones (622).
 

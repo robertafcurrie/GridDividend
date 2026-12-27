@@ -34,6 +34,8 @@ UTILITIES = {  # key -> (json file, notebook holding UTILITY_BILL_PARAMS if not 
     'PepcoMD': ('Pepco_MD.json', 'GridDividend_Maryland.ipynb'),
     'EversourceCT': ('Eversource_CT.json', 'GridDividend_Connecticut.ipynb'),
     'UI_CT': ('UI_CT.json', 'GridDividend_Connecticut.ipynb'),
+    'PECO': ('PECO.json', 'GridDividend_Pennsylvania.ipynb'),
+    'PPL': ('PPL.json', 'GridDividend_Pennsylvania.ipynb'),
 }
 CATEGORIES = ('distribution_base', 'distribution_rider', 'program_surcharge', 'supply_energy',
               'capacity', 'transmission', 'taxes_and_fees')

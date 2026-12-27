@@ -10,6 +10,7 @@ import sys
 import matplotlib
 matplotlib.use('Agg')
 import numpy as np
+import pandas as pd
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,7 +25,8 @@ SETUP = ('# ============================================================\n# SECT
          'def load_utility(key):')
 UTILS = [('ConEd', 'GridDividend_NewYork.ipynb'), ('RGE', 'GridDividend_NewYork.ipynb'),
          ('DomVA', 'GridDividend_Virginia.ipynb'), ('PepcoMD', 'GridDividend_Maryland.ipynb'),
-         ('EversourceCT', 'GridDividend_Connecticut.ipynb'), ('UI_CT', 'GridDividend_Connecticut.ipynb')]
+         ('EversourceCT', 'GridDividend_Connecticut.ipynb'), ('UI_CT', 'GridDividend_Connecticut.ipynb'),
+         ('PECO', 'GridDividend_Pennsylvania.ipynb'), ('PPL', 'GridDividend_Pennsylvania.ipynb')]
 # Fixture tests pin outputs at earlier commits: only the utilities that existed then
 PINNED = ('ConEd', 'RGE', 'DomVA', 'PepcoMD')
 PINNED_UTILS = [u for u in UTILS if u[0] in PINNED]
@@ -46,6 +48,14 @@ def _ns(nb_name):
             os.chdir(cwd)
         _CACHE[nb_name] = ns
     return _CACHE[nb_name]
+
+
+def _core_share(uj, bau):
+    """Core customers' share of total peak: 1 without a large-load block or where large loads pay their own transmission."""
+    ll = uj['forward_assumptions'].get('large_load')
+    if not ll or ll['params']['transmission_cost_treatment']['value'] != 'shared':
+        return np.ones(len(bau))
+    return (bau['peak_mw'] / (bau['peak_mw'] + bau['large_load_mw'])).values
 
 
 def _utility(key, nb_name):
@@ -640,7 +650,10 @@ def test_flexible_connections_counted_once(key, nb):
     exp = (new * a['system_needs']['dist_upgrade_cost_per_mw'] * a['load_enabled']['customer_funded_share']
            * (1 + a['projection']['inflation_rate']) ** t)
     np.testing.assert_allclose(s['connection_cost_avoided_m'], exp, rtol=1e-9, atol=1e-9)
-    off = LY.project_layers(uj, p, enabled={'deferral': False, 'load_enabled': False})['ss']
+    # large loads outside the core path leave only EV hubs on flexible connections, and PPL's forecast has no
+    # electrification growth: use the state-policy pace there
+    ov = {('bau_plan', 'electrification_pace'): 'state_policy'} if 'large_load' in uj['forward_assumptions'] else None
+    off = LY.project_layers(uj, p, enabled={'deferral': False, 'load_enabled': False}, overrides=ov)['ss']
     assert (off['flex_conn_mw'] > 0).any()
     assert off['connection_cost_avoided_m'].abs().sum() == 0
 
@@ -788,7 +801,8 @@ def test_transmission_follows_its_own_plan(key, nb):
     yrs, rb = bp['transmission_plan_years']['value'], bp['transmission_plan_rate_base_m']['value']
     pk = r['system'].set_index('year')['peak_mw']
     y = yrs[-1]
-    exp = (rb[yrs.index(y)] / pk.loc[y]) / (rb[yrs.index(2026)] / pk.loc[2026])
+    cs = pd.Series(_core_share(uj, r['bau']), index=b.index)     # large loads that share the cost dilute the core line
+    exp = (rb[yrs.index(y)] / pk.loc[y]) / (rb[yrs.index(2026)] / pk.loc[2026]) * cs.loc[y] / cs.loc[2026]
     assert b.loc[y, 'bill_transmission'] / b.loc[2026, 'bill_transmission'] == pytest.approx(exp, rel=1e-9)
 
 
@@ -830,6 +844,11 @@ def test_plan_growth_capex_linked_to_load(key, nb):
     """Linked: plan-year growth capex = plan x growth share x cumulative model growth / cumulative plan growth; other categories on plan."""
     uj, p = _utility(key, nb)
     bp = uj['forward_assumptions']['bau_plan']['params']
+    if key == 'PPL':     # plan load growth is about zero, so a ratio to it is not meaningful: plan years stay on plan
+        assert bp['link_growth_to_load']['value'] is False and bp['plan_load_growth']['value'] < 0.002
+        b = LY.project_layers(uj, p)['bau'].set_index('year')
+        np.testing.assert_allclose(b.loc[bp['plan_years']['value'], 'capex_m'], bp['plan_dist_capex_m']['value'], rtol=1e-12)
+        return
     assert bp['link_growth_to_load']['value'] is True
     yrs, plan, g = bp['plan_years']['value'], bp['plan_dist_capex_m']['value'], bp['plan_load_growth']['value']
     sh = dict(zip(LY.PLAN_CATEGORIES, bp['category_shares']['value']))
@@ -1240,7 +1259,7 @@ def test_transmission_default_split_and_inputs(key, nb):
     assert (tp['planning_lag_years']['low'], tp['planning_lag_years']['central'], tp['planning_lag_years']['high']) == (5, 7, 10)
     assert fa['scenarios']['Cautious']['levels']['transmission.avoided_build_share'] == 'low'
     assert fa['scenarios']['Ambitious']['levels']['transmission.avoided_build_share'] == 'high'
-    assert tp['load_driven_share']['status'] == ('_VERIFY' if key == 'RGE' else 'derived')
+    assert tp['load_driven_share']['status'] == ('_VERIFY' if key in ('RGE', 'PECO', 'PPL') else 'derived')
     keys = LY.assumption_keys(fa)
     assert ('transmission', 'planning_lag_years') in keys and ('transmission', 'avoidable_share') not in keys
     fs = json.loads(json.dumps(fa))
@@ -1283,8 +1302,8 @@ def test_transmission_split_identities(key, nb):
     if tp['allocation_effect'] == 'zonal_share':
         # (a): the fixed zonal ATRR is re-shared; what these customers save, the rest of the zone pays
         assert np.allclose(s['transmission_cost_shifted_m'], s['transmission_allocation_m'])
-        assert s['transmission_allocation_m'].sum() > 0
-        sh = tp['utility_share_of_zone']
+        sh = tp['utility_share_of_zone'] * _core_share(uj, b)     # large loads that share the cost are others in the zone
+        assert (s['transmission_allocation_m'].sum() > 0) == bool((sh < 1).any())
         # gross charge avoided at the unchanged rate (single formulation, avoidable share 1) = firm MW x rate;
         # the customers' saving is the drop in their share of the fixed ATRR: gross x (1 - s) Pz / (Pz - d)
         gross = LY.project_layers(uj, p, overrides={**SINGLE_TX, ('transmission', 'avoidable_share'): 1.0})['ss']['transmission_avoided_m']

@@ -1,7 +1,7 @@
 """
 Results export for the web explorer.
 
-Writes exports/<utility>.json for the six utilities: every scenario (Cautious /
+Writes exports/<utility>.json for the eight utilities: every scenario (Cautious /
 Central / Ambitious) x electrification pace (utility forecast / state policy),
 from the layered model as it stands (no model changes here):
   - yearly 2026-2050: BAU and shared-savings average residential bill by bill
@@ -33,7 +33,7 @@ from the layered model as it stands (no model changes here):
     allocation;
   - metadata: source commit, date, dollar basis, pool setting.
 
-    python scripts/export_results.py            # all six utilities
+    python scripts/export_results.py            # all eight utilities
     python scripts/export_results.py ConEd      # one utility
 
 tests/test_export.py checks that each export's flows balance and its totals
@@ -59,7 +59,8 @@ from engine import lookback as LB  # noqa: E402
 OUT_DIR = os.path.join(ROOT, 'exports')
 UTILITIES = {'ConEd': 'GridDividend_NewYork.ipynb', 'RGE': 'GridDividend_NewYork.ipynb',
              'DomVA': 'GridDividend_Virginia.ipynb', 'PepcoMD': 'GridDividend_Maryland.ipynb',
-             'EversourceCT': 'GridDividend_Connecticut.ipynb', 'UI_CT': 'GridDividend_Connecticut.ipynb'}
+             'EversourceCT': 'GridDividend_Connecticut.ipynb', 'UI_CT': 'GridDividend_Connecticut.ipynb',
+             'PECO': 'GridDividend_Pennsylvania.ipynb', 'PPL': 'GridDividend_Pennsylvania.ipynb'}
 SETUP = ('# ============================================================\n# SECTION 0: SETUP',
          '# ============================================================\n# SECTION 1: USER-ADJUSTABLE',
          '# ============================================================\n# SECTION 1b: NEAR-TERM',

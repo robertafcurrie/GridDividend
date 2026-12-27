@@ -16,54 +16,58 @@ Status-tagged inputs of the layered model (`starting_bill` and `forward_assumpti
 | PepcoMD | 30 | 34 | 66 | 61 | 191 | 35% | 51% |
 | EversourceCT | 21 | 33 | 77 | 61 | 192 | 40% | 59% |
 | UI_CT | 20 | 32 | 77 | 61 | 190 | 41% | 60% |
+| PECO | 28 | 33 | 71 | 63 | 195 | 36% | 54% |
+| PPL | 29 | 29 | 71 | 63 | 192 | 37% | 55% |
 
 ## Status counts by layer
 
-All six utilities together.
+All eight utilities together.
 
 | Layer | sourced | derived | _VERIFY | setting | Total |
 |---|---:|---:|---:|---:|---:|
-| starting_bill | 74 | 11 | 18 | 0 | 103 |
-| projection | 6 | 2 | 18 | 0 | 26 |
-| system_needs | 6 | 17 | 19 | 0 | 42 |
-| programs | 27 | 38 | 189 | 12 | 266 |
-| deferral | 0 | 0 | 6 | 0 | 6 |
-| load_enabled | 0 | 0 | 18 | 18 | 36 |
-| capacity | 25 | 30 | 29 | 48 | 132 |
-| wholesale_energy | 6 | 6 | 30 | 6 | 48 |
-| transmission | 5 | 16 | 13 | 44 | 78 |
-| losses | 2 | 15 | 1 | 6 | 24 |
-| objective | 0 | 0 | 0 | 36 | 36 |
-| mechanism | 6 | 12 | 0 | 102 | 120 |
-| roe | 0 | 6 | 0 | 6 | 12 |
-| network | 8 | 23 | 65 | 30 | 126 |
-| bau_plan | 9 | 12 | 12 | 60 | 93 |
-| capacity_carve_out | 0 | 0 | 5 | 0 | 5 |
+| starting_bill | 93 | 14 | 19 | 0 | 126 |
+| projection | 8 | 2 | 24 | 0 | 34 |
+| system_needs | 8 | 21 | 25 | 2 | 56 |
+| programs | 39 | 52 | 249 | 16 | 356 |
+| deferral | 0 | 0 | 8 | 0 | 8 |
+| load_enabled | 0 | 0 | 24 | 24 | 48 |
+| capacity | 35 | 40 | 37 | 64 | 176 |
+| wholesale_energy | 8 | 10 | 38 | 8 | 64 |
+| transmission | 7 | 19 | 20 | 58 | 104 |
+| losses | 2 | 21 | 1 | 8 | 32 |
+| objective | 0 | 0 | 0 | 48 | 48 |
+| mechanism | 8 | 16 | 0 | 136 | 160 |
+| roe | 0 | 8 | 0 | 8 | 16 |
+| network | 10 | 29 | 89 | 40 | 168 |
+| bau_plan | 11 | 18 | 16 | 80 | 125 |
+| capacity_carve_out | 0 | 0 | 7 | 0 | 7 |
 | starting_adjustments | 1 | 0 | 0 | 0 | 1 |
+| large_load | 2 | 0 | 8 | 2 | 12 |
 
 ## Status counts by utility and layer
 
 _VERIFY / total status-tagged inputs.
 
-| Layer | ConEd | RGE | DomVA | PepcoMD | EversourceCT | UI_CT |
-|---|---:|---:|---:|---:|---:|---:|
-| starting_bill | 1 / 25 | 6 / 12 | 1 / 25 | 5 / 15 | 3 / 14 | 2 / 12 |
-| projection | 3 / 4 | 3 / 4 | 3 / 4 | 3 / 4 | 3 / 5 | 3 / 5 |
-| system_needs | 2 / 7 | 3 / 7 | 2 / 7 | 2 / 7 | 4 / 7 | 6 / 7 |
-| programs | 34 / 44 | 34 / 44 | 33 / 44 | 28 / 44 | 30 / 45 | 30 / 45 |
-| deferral | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
-| load_enabled | 3 / 6 | 3 / 6 | 3 / 6 | 3 / 6 | 3 / 6 | 3 / 6 |
-| capacity | 3 / 23 | 4 / 21 | 4 / 22 | 4 / 22 | 7 / 22 | 7 / 22 |
-| wholesale_energy | 5 / 8 | 5 / 8 | 4 / 8 | 4 / 8 | 6 / 8 | 6 / 8 |
-| transmission | 1 / 12 | 2 / 12 | 2 / 13 | 2 / 13 | 3 / 14 | 3 / 14 |
-| losses | 0 / 4 | 0 / 4 | 0 / 4 | 0 / 4 | 1 / 4 | 0 / 4 |
-| objective | 0 / 6 | 0 / 6 | 0 / 6 | 0 / 6 | 0 / 6 | 0 / 6 |
-| mechanism | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 |
-| roe | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 |
-| network | 10 / 21 | 12 / 21 | 7 / 21 | 12 / 21 | 12 / 21 | 12 / 21 |
-| bau_plan | 0 / 14 | 3 / 15 | 2 / 16 | 1 / 16 | 3 / 16 | 3 / 16 |
-| capacity_carve_out | – | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
-| starting_adjustments | – | – | – | 0 / 1 | – | – |
+| Layer | ConEd | RGE | DomVA | PepcoMD | EversourceCT | UI_CT | PECO | PPL |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| starting_bill | 1 / 25 | 6 / 12 | 1 / 25 | 5 / 15 | 3 / 14 | 2 / 12 | 0 / 13 | 1 / 10 |
+| projection | 3 / 4 | 3 / 4 | 3 / 4 | 3 / 4 | 3 / 5 | 3 / 5 | 3 / 4 | 3 / 4 |
+| system_needs | 2 / 7 | 3 / 7 | 2 / 7 | 2 / 7 | 4 / 7 | 6 / 7 | 3 / 7 | 3 / 7 |
+| programs | 34 / 44 | 34 / 44 | 33 / 44 | 28 / 44 | 30 / 45 | 30 / 45 | 30 / 45 | 30 / 45 |
+| deferral | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
+| load_enabled | 3 / 6 | 3 / 6 | 3 / 6 | 3 / 6 | 3 / 6 | 3 / 6 | 3 / 6 | 3 / 6 |
+| capacity | 3 / 23 | 4 / 21 | 4 / 22 | 4 / 22 | 7 / 22 | 7 / 22 | 4 / 22 | 4 / 22 |
+| wholesale_energy | 5 / 8 | 5 / 8 | 4 / 8 | 4 / 8 | 6 / 8 | 6 / 8 | 4 / 8 | 4 / 8 |
+| transmission | 1 / 12 | 2 / 12 | 2 / 13 | 2 / 13 | 3 / 14 | 3 / 14 | 3 / 13 | 4 / 13 |
+| losses | 0 / 4 | 0 / 4 | 0 / 4 | 0 / 4 | 1 / 4 | 0 / 4 | 0 / 4 | 0 / 4 |
+| objective | 0 / 6 | 0 / 6 | 0 / 6 | 0 / 6 | 0 / 6 | 0 / 6 | 0 / 6 | 0 / 6 |
+| mechanism | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 |
+| roe | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 |
+| network | 10 / 21 | 12 / 21 | 7 / 21 | 12 / 21 | 12 / 21 | 12 / 21 | 12 / 21 | 12 / 21 |
+| bau_plan | 0 / 14 | 3 / 15 | 2 / 16 | 1 / 16 | 3 / 16 | 3 / 16 | 2 / 16 | 2 / 16 |
+| capacity_carve_out | – | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
+| starting_adjustments | – | – | – | 0 / 1 | – | – | – | – |
+| large_load | – | – | – | – | – | – | 5 / 6 | 3 / 6 |
 
 ## ConEd
 
@@ -1437,6 +1441,473 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | residential_sales_share | 0.4395 | – | EIA Form 861, 2025 (Sales_Ult_Cust_2025.xlsx), United Illuminating Co (EIA utility 19497), CT: bundled (Part A) + delivery-only (Part C) ro… |
 | residential_customer_share | 0.9042 | – |  |
 
+## PECO
+
+Value is the single value or setting; ranges are low / central / high. Sources are truncated here; see the CSV for the full text.
+
+| Layer | Input | Value | Low | Central | High | Unit | Status | As of | Source |
+|---|---|---|---|---|---|---|---|---|---|
+| starting_bill | customer_charge | 11.29 |  |  |  | $/month | sourced | 2026-10-01 | PECO Electric Service Tariff, Pa. P.U.C. No. 8, Supplement 37 (effective 1 Oct 2026), Rate R |
+| starting_bill | distribution_kwh | 0.09465 |  |  |  | $/kWh | derived | 2026-10-01 | PECO Electric Service Tariff, Pa. P.U.C. No. 8, Supplement 37 (effective 1 Oct 2026), Rate R |
+| starting_bill | dsic | 1.05 |  |  |  | pct of delivery | sourced | 2026-10-01 | PECO Electric Service Tariff, Pa. P.U.C. No. 8, Supplement 37 (effective 1 Oct 2026), DSIC page |
+| starting_bill | eec_act129 | 0.00232 |  |  |  | $/kWh | sourced | 2026-06-01 | PECO Electric Service Tariff, Pa. P.U.C. No. 8, Supplement 37 (effective 1 Oct 2026), EEPC page |
+| starting_bill | usfc | 0.00287 |  |  |  | $/kWh | sourced | 2026-10-01 | PECO Electric Service Tariff, Pa. P.U.C. No. 8, Supplement 37 (effective 1 Oct 2026), USFC page |
+| starting_bill | ndca | -0.0006 |  |  |  | $/kWh | sourced | 2026-10-01 | PECO Electric Service Tariff, Pa. P.U.C. No. 8, Supplement 37 (effective 1 Oct 2026), NDCA clause |
+| starting_bill | icus_fars | -0.0001 |  |  |  | $/kWh | derived | 2026-10-01 | PECO Electric Service Tariff, Pa. P.U.C. No. 8, Supplement 37 (effective 1 Oct 2026), ICUS and FARS pages |
+| starting_bill | nbt | 0.00322 |  |  |  | $/kWh | sourced | 2026-10-01 | PECO Electric Service Tariff, Pa. P.U.C. No. 8, Supplement 37 (effective 1 Oct 2026), Non-Bypassable Transmission Charge page |
+| starting_bill | stas | -0.04 |  |  |  | pct of delivery | sourced | 2026-10-01 | PECO Electric Service Tariff, Pa. P.U.C. No. 8, Supplement 37 (effective 1 Oct 2026), STAS page |
+| starting_bill | gross_receipts | 0.0 |  |  |  | $/kWh | sourced | 2026-12-27 | 72 P.S. s. 8101 (gross receipts tax on electric distribution and supply, 59 mills); the tariffs quote rates that include it. Residential el… |
+| starting_bill | generation | 0.1197 |  |  |  | $/kWh | sourced | 2026-12-01 | PECO Residential Price to Compare table (updated 13 Nov 2026), rates from 1 Dec 2026 |
+| starting_bill | capacity |  |  |  |  | $/kWh | sourced | 2026-12-27 | PECO default service structure |
+| starting_bill | transmission | 0.00995 |  |  |  | $/kWh | sourced | 2026-12-01 | PECO Residential Price to Compare table (updated 13 Nov 2026), rates from 1 Dec 2026 |
+| projection | inflation_rate | 0.025 |  |  |  | per year | sourced | 2026-10-31 | notebooks/GridDividend_Pennsylvania.ipynb Section 1 INFLATION_RATE |
+| projection | supply_energy_growth |  | 0.015 | 0.025 | 0.04 | per year, nominal | _VERIFY | 2026-10-31 | Assumption: central = INFLATION_RATE (flat real energy prices) |
+| projection | transmission_growth |  | 0.015 | 0.025 | 0.05 | per year, nominal | _VERIFY | 2026-10-31 | Assumption: central = INFLATION_RATE; high reflects transmission build-out |
+| projection | program_surcharge_growth |  | 0.0 | 0.025 | 0.05 | per year, nominal $/kWh | _VERIFY | 2026-10-31 | Assumption: BAU surcharge rates grow with inflation (policy-driven) |
+| system_needs | baseline_energy_growth |  | -0.005 | 0.0 | 0.005 | per year | derived | 2026-12-27 | Derived from PJM 2026 Load Forecast Report (Jan 2026) data tables: PECO zone summer peak without large-load adjustments and EVs 8,468 MW (2… |
+| system_needs | electrification_growth |  | 0.00343 | 0.00686 | 0.01028 | per year, share of 2026 non-DC sales | derived | 2026-12-27 | Derived from PJM 2026 Load Forecast Report (Jan 2026) data tables, Table B-8c: PECO zone electric-vehicle summer peak 54 MW (2026) to 991 M… |
+| system_needs | ev_share_of_electrification | 0.8 |  |  |  | share of electrification energy | sourced | 2026-10-31 | NREL Electrification Futures Study: transportation is 1,424 of 1,782 TWh (80%) of the 2050 increase in the High scenario and 810 of 932 TWh… |
+| system_needs | dc_growth |  | 0.0 | 0.0 | 0.0 | per year | setting | 2026-12-27 | Setting: zero. Data centres and similar loads are in the large_load block, outside the core load path. |
+| system_needs | dc_load_factor |  | 0.6 | 0.75 | 0.9 | fraction | _VERIFY | 2026-10-31 | Assumption for data-centre energy from MW |
+| system_needs | peak_elasticity |  | 0.8 | 1.0 | 1.2 | peak growth / non-DC energy growth | _VERIFY | 2026-10-31 | Assumption: v1.0 grows peak with load one-for-one (central) |
+| system_needs | dist_upgrade_cost_per_mw |  | 1.74 | 2.2 | 3.08 | $M per MW of new peak | _VERIFY | 2026-12-27 | Proxy: Pepco MD range, White Flint $1.74-3.08M/MW (MD PSC Order No. 92607). No Pennsylvania project cost per MW located. |
+| programs | transition_year | 2028 |  |  |  | year | setting | 2026-12-27 | Setting (default 2028) |
+| programs | amortisation_years | 10 |  |  |  | years | sourced | 2026-10-31 | notebooks/GridDividend_Pennsylvania.ipynb Section 1 NWS_AMORTISATION_YEARS |
+| programs | existing_capitalised | 0.0 |  |  |  | share of today's surcharge-funded spend capitalis… | setting | 2026-12-27 | Setting: today's programs are expensed through surcharges |
+| programs | split_dr | 0.45 |  |  |  | share of flexible MW | _VERIFY | 2026-10-31 | Illustrative split pending a utility potential study (thermostats, water heaters, C&I DR) |
+| programs | split_ev | 0.25 |  |  |  | share of flexible MW | _VERIFY | 2026-10-31 | Illustrative split (managed EV charging) |
+| programs | split_storage | 0.2 |  |  |  | share of flexible MW | _VERIFY | 2026-10-31 | Illustrative split (behind-the-meter and distribution-connected batteries) |
+| programs | split_der | 0.1 |  |  |  | share of flexible MW | _VERIFY | 2026-10-31 | Illustrative split (distributed solar and other DER) |
+| programs | cost_kw_yr_dr |  | 80 | 60 | 40 | $ per kW-yr (2026 $) | _VERIFY | 2026-10-31 | Proxy: Pepco MD. Check: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, Docket M-2025-3052827)… |
+| programs | cost_kw_yr_ev |  | 100 | 60 | 30 | $ per kW-yr (2026 $) | _VERIFY | 2026-10-31 | Assumption for managed-charging incentives and platform |
+| programs | cost_kw_yr_storage |  | 250 | 150 | 100 | $ per kW-yr (2026 $) | _VERIFY | 2026-10-31 | Assumption for distributed battery capacity payments |
+| programs | cost_kw_yr_der |  | 100 | 60 | 40 | $ per kW-yr (2026 $) | _VERIFY | 2026-10-31 | Assumption for other DER dispatch payments |
+| programs | capitalised_dr |  | 0.5 | 0.0 | 0.0 | share capitalised | _VERIFY | 2026-10-31 | Assumption: DR incentives are mostly OPEX |
+| programs | capitalised_ev |  | 0.75 | 0.5 | 0.25 | share capitalised | _VERIFY | 2026-10-31 | Assumption: chargers/telemetry part capital |
+| programs | capitalised_storage |  | 1.0 | 0.75 | 0.5 | share capitalised | _VERIFY | 2026-10-31 | Assumption: utility-owned or capitalised contracts |
+| programs | capitalised_der |  | 0.5 | 0.25 | 0.0 | share capitalised | _VERIFY | 2026-10-31 | Assumption |
+| programs | derate_dr |  | 0.69 | 0.92 | 0.92 | capacity accreditation | sourced | 2026-10-31 | PJM 2027/2028 BRA report (Dec 2025): Demand Resource class rating 92% (69% in 2026/27) |
+| programs | derate_ev |  | 0.3 | 0.5 | 0.7 | capacity accreditation | _VERIFY | 2026-10-31 | Assumption: no ELCC class for managed charging |
+| programs | derate_storage | 0.59 |  |  |  | capacity accreditation | sourced | 2026-10-31 | PJM ELCC class ratings for the 2028/2029 BRA: 4-hour storage 59% |
+| programs | derate_der | 0.08 |  |  |  | capacity accreditation | sourced | 2026-10-31 | PJM 2027/2028 ELCC: fixed-tilt solar 7%, tracking 8% (as cited by NJ Rate Counsel, 5 Mar 2026) |
+| programs | ee_incremental_savings_pct |  | 0 | 0.002359 | 0.004765 | first-year savings above BAU, share of sales per… | derived | 2026-12-27 | Derived. BAU = the approved Act 129 Phase V plan, 289.9 GWh a year (Docket M-2025-3057328). Shared savings closes the gap to the state pote… |
+| programs | ee_levelised_cost_kwh |  | 0.0433 | 0.0278 | 0.02 | $ per kWh saved (levelised, 2026 $) | derived | 2026-12-27 | Derived from the Phase V plan: $427.386M / 18,007 GWh lifetime = $0.0237 per lifetime kWh undiscounted; levelised over 12.42 years at a 2.4… |
+| programs | ee_measure_life | 12 |  |  |  | years | derived | 2026-12-27 | Derived: Phase V plan lifetime / first-year savings = 18,007 / 1,449.6 GWh = 12.42 years, whole years used. |
+| programs | ee_capitalised |  | 1.0 | 0.5 | 0.0 | share capitalised | _VERIFY | 2026-10-31 | Assumption (EE regulatory asset, e.g. EmPOWER amortisation) |
+| programs | mw_start_dr | 8.9 |  |  |  | MW | _VERIFY | 2026-12-27 | Act 129 Phase V plan, daily load shifting in program year 18 (June 2026-May 2027), planned and not enrolled. No other utility-run demand re… |
+| programs | mw_2035_dr |  | 13.4 | 106.3 | 787.2 | MW nameplate | derived | 2026-12-27 | Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, Docket M-2025-3052827), realistic ach… |
+| programs | mw_2050_dr |  | 17.8 | 198.1 | 844.5 | MW nameplate | derived | 2026-12-27 | Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, Docket M-2025-3052827), realistic ach… |
+| programs | mw_start_ev | 0.0 |  |  |  | MW | _VERIFY | 2026-12-27 | No enrolment in MW located; managed charging planned under Act 129 is in bau_path_dr |
+| programs | mw_2035_ev |  | 0.0 | 20.3 | 437.3 | MW nameplate | derived | 2026-12-27 | Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, Docket M-2025-3052827), managed EV ch… |
+| programs | mw_2050_ev |  | 0.0 | 54.4 | 469.2 | MW nameplate | derived | 2026-12-27 | Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, Docket M-2025-3052827), managed EV ch… |
+| programs | mw_start_storage | 0.0 |  |  |  | MW | _VERIFY | 2026-12-27 | No utility-enrolled resource located |
+| programs | mw_2035_storage |  | 0.0 | 174.9 | 349.9 | MW nameplate | _VERIFY | 2026-12-27 | Central: no enacted Pennsylvania target. DOE low end (10% of peak) x storage split 0.2. Ambitious: DOE, Pathways to Commercial Liftoff: Vir… |
+| programs | mw_2050_storage |  | 0.0 | 187.7 | 375.3 | MW nameplate | _VERIFY | 2026-12-27 | Central: no enacted Pennsylvania target. DOE low end (10% of peak) x storage split 0.2. Ambitious: DOE, Pathways to Commercial Liftoff: Vir… |
+| programs | mw_start_der | 0.0 |  |  |  | MW | _VERIFY | 2026-12-27 | No utility-enrolled resource located |
+| programs | mw_2035_der |  | 0.0 | 87.5 | 174.9 | MW nameplate | _VERIFY | 2026-12-27 | Central: no enacted Pennsylvania target. DOE low end (10% of peak) x other DER split 0.1. Ambitious: DOE, Pathways to Commercial Liftoff: V… |
+| programs | mw_2050_der |  | 0.0 | 93.8 | 187.7 | MW nameplate | _VERIFY | 2026-12-27 | Central: no enacted Pennsylvania target. DOE low end (10% of peak) x other DER split 0.1. Ambitious: DOE, Pathways to Commercial Liftoff: V… |
+| programs | ev_hub_share | 0.2 |  |  |  | share of EV peak growth at large charging hubs | _VERIFY | 2026-10-31 | Assumption |
+| programs | flex_conn_share |  | 0.0 | 0.1 | 0.25 | share of new distribution-connected DC and EV-hub… | _VERIFY | 2026-10-31 | Duke University Nicholas Institute, "Rethinking Load Growth" (Feb 2025): 76 / 98 / 126 GW of new large load could connect to the US bulk sy… |
+| programs | flex_conn_peak_depth | 1.0 |  |  |  | share of a flexible connection curtailable at net… | _VERIFY | 2026-10-31 | Assumption: flexible connections accept full curtailment in constrained hours |
+| programs | flex_conn_energy_curtailed |  | 0.01 | 0.005 | 0.0025 | share of the flexible load's annual energy curtai… | sourced | 2026-10-31 | Duke University Nicholas Institute, "Rethinking Load Growth" (Feb 2025): 76 / 98 / 126 GW of new large load could connect to the US bulk sy… |
+| programs | ramp_pct_peak_dr |  | 0.004 | 0.0137 |  | maximum MW added per year, share of the utility's… | _VERIFY | 2026-10-31 | Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW… |
+| programs | ramp_pct_peak_ev |  | 0.004 | 0.0137 |  | maximum MW added per year, share of the utility's… | _VERIFY | 2026-10-31 | Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW… |
+| programs | ramp_pct_peak_storage |  | 0.004 | 0.0137 |  | maximum MW added per year, share of the utility's… | _VERIFY | 2026-10-31 | Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW… |
+| programs | ramp_pct_peak_der |  | 0.004 | 0.0137 |  | maximum MW added per year, share of the utility's… | _VERIFY | 2026-10-31 | Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW… |
+| programs | ee_kw_per_mwh |  | 0.0969 | 0.1093 | 0.1172 | kW summer peak saved per MWh/yr of first-year sav… | _VERIFY | 2026-12-27 | Proxy: EmPOWER Maryland evaluated ratios, as for every other utility. Check: the Phase V plan implies 253.5 MW / 1,449,612 MWh = 0.175 kW p… |
+| programs | bau_path_dr | {"2026":8.9,"2027":9.9,"2028":10.9,"2029":11.9,"2030":13.0} |  |  |  | MW by year (BAU; linear between years, flat after… | sourced | 2026-12-27 | PECO Act 129 Phase V plan (Docket M-2025-3057328), Table 3: daily load shifting 8.9 / 9.9 / 10.9 / 11.9 / 13.0 MW (thermostats, managed EV… |
+| deferral | locational_match |  | 0.2 | 0.4 | 0.6 | share of new firm MW located where growth capex i… | _VERIFY | 2026-10-31 | Assumption; feeder-level constraint data (e.g. COMAR 20.50.15 plans, DSIPs) should replace it |
+| load_enabled | enable_share |  | 0.5 | 1.0 | 1.0 | share of flexible headroom offered to waiting loa… | setting | 2026-12-27 | Setting: priority to connecting waiting load where the network is constrained |
+| load_enabled | connection_cost_kw |  | 300 | 150 | 50 | $ per kW connected, not covered by CIAC (2026 $) | _VERIFY | 2026-10-31 | Assumption: connection works not paid by the customer |
+| load_enabled | incremental_om_mwh |  | 5.0 | 2.0 | 0.0 | $ per MWh served to enabled load (2026 $) | _VERIFY | 2026-10-31 | Assumption |
+| load_enabled | uplift_mode | derived |  |  |  | 'derived' \| 'direct' | setting | 2026-12-27 | Setting. 'derived': headroom = firm flexible MW x locational match + flexible connections; 'direct': assumed % uplift in existing network c… |
+| load_enabled | direct_uplift_pct |  | 0.02 | 0.05 | 0.1 | uplift in existing network capacity (direct mode) | _VERIFY | 2026-10-31 | What-if lever, no source |
+| load_enabled | customer_funded_share | 1.0 |  |  |  | share of network upgrade cost per MW counted as c… | setting | 2026-12-27 | Setting: upper bound (all upgrade cost for MW connected sooner, at dist_upgrade_cost_per_mw). The share new customers pay through CIAC is t… |
+| capacity | price_m_per_mw_yr | 0.12014705 |  |  |  | $M per MW-yr (2026 anchor) | derived | 2026-12-27 | PECO zone 2026/27 BRA $329.17/MW-day (RTO-wide cap, PJM 2026/2027 BRA Report) x 365 / 1e6, the same price as capacity_carve_out, so the cap… |
+| capacity | price_growth |  | 0.0 | 0.025 | 0.05 | per year, nominal | derived | 2026-10-31 | central = INFLATION_RATE (flat real); high = market file growth (5%); low = flat nominal |
+| capacity | price_path | today |  |  |  | 'today' \| 'long_run' | setting | 2026-12-27 | Setting. 'today': the 2026 price grown at price_growth; 'long_run': linear ramp to the long-run cost of new entry by long_run_year (sensiti… |
+| capacity | long_run_price_m_per_mw_yr | 0.19272 |  |  |  | $M per MW-year (2025 $) | derived | 2026-12-27 | Brattle, 2025 CONE Report for PJM (Apr 2025): indicative Net CONE of the dual-fuel CT reference resource $528/MW-day UCAP x 365 = $192,720/… |
+| capacity | long_run_price_year | 2025 |  |  |  | year | setting | 2026-12-27 | Price year of long_run_price_m_per_mw_yr (study year), inflated at inflation_rate. |
+| capacity | long_run_year | 2040 |  |  |  | year | setting | 2026-12-27 | Setting: year the long-run price is reached (Brattle New York reference ~$200+/kW-year by 2040, as specified). |
+| capacity | published_prices | {"2027":0.1217056} |  |  |  | {year: $M per MW-year} | derived | 2026-10-31 | PJM 2027/2028 Base Residual Auction: RTO-wide clearing price at the FERC-approved cap $333.44/MW-day (2027/2028 BRA planning parameters and… |
+| capacity | formulation | avoided_obligation |  |  |  | 'embedded' \| 'avoided_obligation' | setting | 2026-12-27 | Setting. 'avoided_obligation' (default since 2 Nov 2026): avoided capacity obligation from the contribution to the RTO / NYCA peak, accredi… |
+| capacity | obligation_factor | 0.926 |  |  |  | UCAP MW per MW of coincident peak | sourced | 2026-11-01 | PJM, 2027/2028 RPM BRA Planning Period Parameters (26 Aug 2025), Table 1: Forecast Pool Requirement 0.926 = (1 + IRM 20.00%) x pool-wide ac… |
+| capacity | system_coincidence | 0.947 |  |  |  | share | derived | 2026-12-27 | Derived: PJM 2026 Load Forecast Report (Jan 2026) data tables, PECO zone 2026 summer peak at the RTO coincident peak 8,086 MW (Table B-10)… |
+| capacity | local_coincidence |  | 0.5 | 0.75 | 1.0 | share | _VERIFY | 2026-11-01 | Assumption (_VERIFY): share of a locally dispatched flexible MW's reduction (feeder or substation peak relief, the deferral layer's locatio… |
+| capacity | accr_dr | 0.91 |  |  |  | share | sourced | 2026-11-01 | PJM, ELCC Class Ratings for the 2028/2029 Base Residual Auction: Demand Resource 91% (92% in 2027/28). |
+| capacity | accr_storage_by_duration | {"4":0.59,"6":0.68,"8":0.71,"10":0.78} |  |  |  | {hours: share} | sourced | 2026-11-01 | PJM, ELCC Class Ratings for the 2028/2029 Base Residual Auction: 4-hr Storage 59%, 6-hr 68%, 8-hr 71%, 10-hr 78%. |
+| capacity | storage_duration_hr | 4 |  |  |  | hours | setting | 2026-12-27 | Setting: storage duration used to pick accr_storage from accr_storage_by_duration (4-hour, the duration of the existing storage cost and de… |
+| capacity | accr_der | 0.07 |  |  |  | share | sourced | 2026-11-01 | PJM, ELCC Class Ratings for the 2028/2029 Base Residual Auction: Fixed-Tilt Solar 7% (Tracking 10%). |
+| capacity | accr_ee | 1.0 |  |  |  | share of measured peak kW | _VERIFY | 2026-11-01 | Energy efficiency lowers the peak load forecast, so its measured peak kW (ee_kw_per_mwh, EmPOWER summer peak-period basis) reduces the obli… |
+| capacity | auction_lag_years |  | 3 | 3 | 1 | years | _VERIFY | 2026-11-01 | PJM RPM: the Base Residual Auction procures capacity about three years before the delivery year (PJM Manual 18; the 2026/27-2029/30 auction… |
+| capacity | avoided_price_path | long_run |  |  |  | 'long_run' \| 'today' | setting | 2026-12-27 | Setting ('avoided_obligation' formulation only). 'long_run' (default): avoided capacity is priced on the long-run path, from today's cleari… |
+| capacity | suppression_enabled | false |  |  |  | bool | setting | 2026-12-27 | Setting. Capacity price suppression (lower clearing price on the remaining obligation) as a separate sensitivity, 'avoided_obligation' form… |
+| capacity | suppression_elasticity | 16.7 |  |  |  | % price change per 1% of requirement | _VERIFY | 2026-11-01 | Derived (_VERIFY): slope of PJM's proposed RTO VRR curve (PJM MRC, 23 Jul 2025, VRR curve comparison, informational): price falls from 0.5… |
+| capacity | suppression_start_year | 2030 |  |  |  | year | setting | 2026-12-27 | Setting (_VERIFY): first delivery year without the FERC-approved cap and floor (in force for the 2026/27-2028/29 BRAs; secondary sources re… |
+| capacity | market_peak_mw | 164579 |  |  |  | MW | sourced | 2026-11-01 | PJM, 2027/2028 BRA Planning Period Parameters: forecast RTO peak load 164,579 MW (market size for price suppression). |
+| wholesale_energy | spread_mwh |  | 11.24 | 19.0 | 38.68 | $/MWh on-peak minus off-peak, 2026 (grows at supp… | derived | 2026-10-31 | Monitoring Analytics, 2025 State of the Market Report for PJM, Vol. 2 Sec. 3 (Mar 2026), Table 3-50: real-time average LMP 2025 on peak $57… |
+| wholesale_energy | offpeak_price_mwh | 38.08 |  |  |  | $/MWh off-peak price, 2026 (grows at supply_energ… | derived | 2026-10-31 | Monitoring Analytics, 2025 State of the Market Report for PJM, Vol. 2 Sec. 3 (Mar 2026), Table 3-50: real-time average LMP 2025 on peak $57… |
+| wholesale_energy | storage_rte | 0.85 |  |  |  | battery round-trip efficiency | sourced | 2026-10-31 | Potomac Economics, 2025 NYISO State of the Market Report, Appendix VII.D (energy storage net revenue assumptions): round-trip efficiency 85… |
+| wholesale_energy | mwh_per_mw_dr |  | 61 | 61 | 74 | MWh shifted per MW of demand response per year (e… | _VERIFY | 2026-10-31 | Potomac Economics, 2025 State of the Market Report for the NYISO Markets (May 2026), Appendix Table A-24: SCR/EDRP activations in 2025 tota… |
+| wholesale_energy | mwh_per_mw_ev |  | 500 | 900 | 1460 | MWh shifted per MW of managed EV charging per year | _VERIFY | 2026-10-31 | Assumption: managed MW is evening-peak charging moved overnight; low 2 h x 250 days, central 3 h x 300 days, high 4 h x 365 days. No utilit… |
+| wholesale_energy | mwh_per_mw_storage |  | 1000 | 1200 | 1460 | MWh discharged per MW of distributed storage per… | _VERIFY | 2026-10-31 | 4-hour duration (the NYISO 2025 State of the Market reference battery) x cycles a year: low 250, central 300, high 365 (daily). Cycle count… |
+| wholesale_energy | mwh_per_mw_der |  | 61 | 61 | 74 | MWh shifted per MW of other DER per year | _VERIFY | 2026-10-31 | Treated like demand response (event-based dispatch): Potomac Economics, 2025 State of the Market Report for the NYISO Markets (May 2026), A… |
+| wholesale_energy | in_pool | true |  |  |  | value counted in the shared-savings pool | setting | 2026-12-27 | Model setting |
+| transmission | cost_kw_yr | 29.54 |  |  |  | $/kW-yr, 2026 (grows at transmission_growth) | sourced | 2026-12-27 | PJM, Annual Transmission Revenue Requirements (ATRR) and NITS Rates, as of 1 Jun 2026: PECO zone $29,542.00/MW-yr (zonal ATRR / network ser… |
+| transmission | avoidable_share |  | 0.0 | 0.5 | 1.0 | share of that cost avoided by each kW of peak red… | _VERIFY | 2026-10-31 | PJM NITS is an average embedded rate: low 0 (cost shift within the zone), central 0.5, high 1.0 (embedded cost fully avoidable in the long… |
+| transmission | bill_basis | transmission_lines |  |  |  | 'transmission_lines' = lowers the transmission li… | setting | 2026-12-27 | Starting bill structure (starting_bill) |
+| transmission | in_pool | true |  |  |  | value counted in the shared-savings pool | setting | 2026-12-27 | Model setting |
+| transmission | formulation | split |  |  |  | single \| split | setting | 2026-12-27 | Setting. 'split' (default since 2 Nov 2026; METHODOLOGY 3.8a): (a) lower share of zonal transmission costs, reported separately and outside… |
+| transmission | avoided_build_enabled | true |  |  |  | bool | setting | 2026-12-27 | Setting (split formulation only): include (b), the avoided build. Off = (a) only. |
+| transmission | avoided_build_share |  | 0.0 | 0.5 | 1.0 | share of the load-driven investment deferral that… | _VERIFY | 2026-11-02 | Documented assumption by scenario: PJM plans regional transmission (RTEP), so the utility can only offer a lower peak for PJM to count. Cau… |
+| transmission | planning_lag_years |  | 5 | 7 | 10 | years | setting | 2026-12-27 | Setting (split formulation only): years between a planning-peak reduction and the transmission investment it defers (load forecast -> RTEP… |
+| transmission | allocation_effect | zonal_share |  |  |  | none \| zonal_share | setting | 2026-12-27 | Setting (split formulation only). 'zonal_share': PJM recovers each zone's fixed annual transmission revenue requirement (ATRR, FERC formula… |
+| transmission | zone_nspl_mw | 8379.4 |  |  |  | MW (zone network service peak load, 2026) | derived | 2026-12-27 | Derived: PJM, Annual Transmission Revenue Requirements (ATRR) and NITS Rates, as of 1 Jun 2026: PECO zone total ATRR $247,544,537 / NITS ra… |
+| transmission | utility_share_of_zone | 1.0 |  |  |  | share of zone network service peak load | derived | 2026-12-27 | Derived: PECO is the only utility in the PECO zone (2025 peak 8,379 MW = zone network service peak load). With a share of 1.0 a lower peak… |
+| transmission | load_driven_share |  | 0.0 | 0.0 | 0.3 | share of planned transmission investment that is… | _VERIFY | 2026-12-27 | Pepco MD values kept: no split of the utility's transmission plan by driver located. High = the PJM-wide supplemental customer-service shar… |
+| transmission | allocation_in_headline | false |  |  |  | bool | setting | 2026-12-27 | Setting (off by default, for comparison): include (a), the lower share of zonal transmission costs, on the bill and in headline customer sa… |
+| losses | avg_loss_pct | 0.0763 |  |  |  | average distribution (or T&D) energy losses, shar… | derived | 2026-12-27 | Derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), 2025 losses / (sales + losses) = 2,970,663 / (35,987,955 + 2… |
+| losses | marginal_mult_energy |  | 1.0 | 1.5 | 2.0 | marginal / average losses, energy | derived | 2026-10-31 | Lazar & Baldwin, Valuing the Contribution of Energy Efficiency to Avoided Marginal Line Losses and Reserve Requirements, RAP (Aug 2011), an… |
+| losses | marginal_mult_peak |  | 2.0 | 3.0 | 4.0 | marginal / average losses at the system peak | derived | 2026-10-31 | Lazar & Baldwin, Valuing the Contribution of Energy Efficiency to Avoided Marginal Line Losses and Reserve Requirements, RAP (Aug 2011), an… |
+| losses | in_pool | true |  |  |  | value counted in the shared-savings pool | setting | 2026-12-27 | Model setting |
+| objective | objective_pct |  | 0.0 | 0.0 | 0.1 | share of the objective base | setting | 2026-12-27 | Setting: savings objective as a share of the base, reached after the ramp. Default 0% (off); tornado low 0% / high 10%. Scenarios may set i… |
+| objective | objective_base | dist_revenue_requirement |  |  |  | 'dist_opex' \| 'capex_plan' \| 'dist_revenue_requ… | setting | 2026-12-27 | Setting: what the objective is a share of. 'dist_revenue_requirement' (default) and 'dist_opex' reduce the shared-savings distribution reve… |
+| objective | objective_start_year | 2027 |  |  |  | year | setting | 2026-12-27 | Setting: first year the objective applies. |
+| objective | objective_ramp_years | 3 |  |  |  | years | setting | 2026-12-27 | Setting: years over which the objective ramps linearly to its full level. |
+| objective | objective_persistence | persistent |  |  |  | 'persistent' or years | setting | 2026-12-27 | Setting: 'persistent' keeps the full level once reached; a number of years fades it linearly to zero over that period after the ramp. |
+| objective | objective_cost_to_achieve_pct | 0.2 |  |  |  | share of gross savings | setting | 2026-12-27 | Setting: cost of achieving the savings (programmes, process change, staff, systems), as a share of gross savings, netted off before the sav… |
+| mechanism | utility_share |  | 0.4 | 0.3 | 0.1 | share of savings pool (shared savings earnings) | derived | 2026-10-31 | notebooks/GridDividend_Pennsylvania.ipynb Section 1 UTILITY_SAVINGS_SHARE 0.30; guidance range 0.10-0.40 (low = larger utility share) |
+| mechanism | pool_basis | revenue_requirement |  |  |  | 'revenue_requirement' (the only basis in the laye… | setting | 2026-12-27 | Setting. 'revenue_requirement' = reduction in distribution RR + program surcharges + capacity cost vs BAU, plus value streams in the pool (… |
+| mechanism | fast_start | false |  |  |  | true \| false | setting | 2026-12-27 | Setting (fast start): true makes 2027 the first savings year (programs as core business, flexible MW and efficiency, value streams, plan ri… |
+| mechanism | near_term_ramp_capacity |  |  |  |  | {year: fraction} for 2026-2030, or null | setting | 2026-12-27 | Setting: near-term ramp of the capacity credit (fraction of the credit in each listed year, 2026-2030); null = full credit from the first s… |
+| mechanism | near_term_ramp_programs_mw |  |  |  |  | {year: fraction} for 2026-2030, or null | setting | 2026-12-27 | Setting: near-term programs MW, as the fraction of the way from today's MW to the 2035 target in each listed year (2026-2030), still subjec… |
+| mechanism | near_term_ramp_addressable |  |  |  |  | {year: fraction} for 2026-2030, or null | setting | 2026-12-27 | Setting: near-term ramp of the published plan's addressable shares (replaces the addressable_ramp_years ramp, and scales the growth cap, in… |
+| mechanism | advance_enabled | false |  |  |  | true \| false | setting | 2026-12-27 | Setting (customer dividend advance): true pays customers a level annual bill credit from advance_start_year, financed as a balance and reco… |
+| mechanism | advance_start_year | 2027 |  |  |  | year | setting | 2026-12-27 | Setting: first year of the advance credit. |
+| mechanism | advance_sizing_fraction | 0.5 |  |  |  | fraction | setting | 2026-12-27 | Setting: the advance as a fraction of the sizing scenario's recoverable savings, PV at the financing rate (advance_sizing_basis 'recoverabl… |
+| mechanism | advance_sizing_scenario | Cautious |  |  |  | 'Cautious' \| 'Central' | setting | 2026-12-27 | Setting: the scenario whose customer-savings NPV sizes the advance. Default Cautious. |
+| mechanism | advance_credit_years | 5 |  |  |  | years | setting | 2026-12-27 | Setting: years over which the level credit is paid (the model's choice; not specified in the request). |
+| mechanism | advance_financing | securitized |  |  |  | 'securitized' \| 'utility_regulatory_asset' | setting | 2026-12-27 | Setting: securitized (default) = the balance accrues at advance_securitized_rate (4%), interest paid to bondholders; utility_regulatory_ass… |
+| mechanism | advance_securitized_rate | 0.04 |  |  |  | per year | setting | 2026-12-27 | Setting: financing rate when the advance is securitized. |
+| mechanism | advance_cap | true |  |  |  | true \| false | setting | 2026-12-27 | Setting: recoveries are limited so that customers' net saving in any year (all customers, system level) is never negative: no year's shared… |
+| mechanism | advance_recovery_source | bill_savings |  |  |  | 'bill_savings' \| 'pool' | setting | 2026-12-27 | Setting: bill_savings (default) = recovered through a rider that withholds a share of each year's total customer saving compared with BAU (… |
+| mechanism | advance_sizing_basis | recoverable |  |  |  | 'recoverable' \| 'customer_savings' | setting | 2026-12-27 | Setting: recoverable (default) = size the advance on the sizing scenario's recoverable savings (the recovery base: positive customer saving… |
+| mechanism | customer_allocation | by_sales |  |  |  | 'by_sales' \| 'per_customer' \| 'custom' | setting | 2026-12-27 | Setting: how the customers' share of the shared savings pool is split between residential and non-residential customers. Costs follow the b… |
+| mechanism | custom_residential_share | 0.5 |  |  |  | share (0-1) | setting | 2026-12-27 | Setting: residential share of the pool's customer share under customer_allocation 'custom' (export allocation_sweep uses 0.5). |
+| mechanism | residential_customers | 1538993 |  |  |  | customers | sourced | 2026-12-27 | EIA Form 861, 2025 (PUDL core_eia861__yearly_sales), bundled + delivery-only rows: residential |
+| mechanism | nonresidential_customers | 169055 |  |  |  | customers | derived | 2026-12-27 | EIA Form 861, 2025 (PUDL core_eia861__yearly_sales), bundled + delivery-only rows: commercial, industrial and transportation |
+| roe | roe_delta |  | -0.006 | 0.0 | 0.006 | change in allowed ROE, shared savings vs BAU (0.0… | derived | 2026-10-31 | Illinois CEJA performance-based ratemaking: performance metrics may move the allowed ROE by +/- 20 to 60 basis points, symmetrical (Ameren,… |
+| roe | roe_in_pool | false |  |  |  | count the ROE change inside the shared-savings po… | setting | 2026-12-27 | Model setting |
+| network | band_mode | explicit |  |  |  | 'explicit' = the bands list; 'generated' = n_band… | setting | 2026-12-27 | Model setting |
+| network | bands | [{"name":"Most loaded","capacity_share":0.2,"loading":1.0},… |  |  |  | bands of substation loading, most to least loaded… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3: substation-trans… |
+| network | n_bands | 5 |  |  |  | number of bands (generated mode) | derived | 2026-10-31 | Same count as the explicit bands (quintiles of firm capacity) |
+| network | mean_utilisation |  |  |  |  | capacity-weighted mean starting planning utilisat… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3, Metric (i): subs… |
+| network | utilisation_spread | 0.37 |  |  |  | most minus least loaded band (generated mode; lin… | _VERIFY | 2026-10-31 | Derived from the explicit bands (1.00 - 0.63); the filing reports only the mean and the count of feeders above 100%, so the shape is assume… |
+| network | planning_limit_factor | 0.8 |  |  |  | planning capacity / feeder rating (planning utili… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Metric (iv): planning utilisa… |
+| network | operating_limit |  |  |  |  | operating limit as a multiple of planning capacit… | derived | 2026-10-31 | Derived: the full feeder rating relative to 0.80 x rating (contract reserves ignored) Dominion value used as a proxy until this utility's o… |
+| network | subband_enabled | true |  |  |  | per-utility switch: carve a constrained sub-band… | setting | 2026-12-27 | Model setting |
+| network | subband_load_share | 0.043 |  |  |  | share of network load in the constrained sub-band | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Metric (iv): 82 of ~1,900 fee… |
+| network | subband_utilisation | 1.125 |  |  |  | starting planning utilisation of the constrained… | _VERIFY | 2026-10-31 | Midpoint of the planning limit (1.00) and the operating limit (1.25); the filing gives only the count of feeders above 100%, not their load… |
+| network | upgrade_delay_ordinary_years |  | 0.5 | 1.5 | 3.0 | Upgrade Delay for Interconnection, ordinary new l… | _VERIFY | 2026-10-31 | No Pennsylvania utility timeline found; Pepco Maryland values kept: Maryland PSC, Electric System Planning report under PUA s. 7-802 (Dec 2… |
+| network | upgrade_delay_large_years |  | 2.0 | 3.0 | 6.0 | Upgrade Delay for Interconnection, large loads (d… | _VERIFY | 2026-10-31 | No Pennsylvania utility timeline found; Pepco Maryland values kept: Maryland PSC, Electric System Planning report under PUA s. 7-802 (Dec 2… |
+| network | backlog_clearance_pct |  | 0.06 | 0.2 | 0.33 | share of the outstanding constrained backlog (exi… | _VERIFY | 2026-10-31 | No utility publishes a clearance rate for constrained feeders. Low 6%/yr: Dominion Energy Virginia, Application for approval of large-load… |
+| network | constrained_build_priority | true |  |  |  | constrained areas get build-rate priority: their… | setting | 2026-12-27 | Model setting (overloaded feeders are relieved first for reliability) |
+| network | planning_headroom |  | 0.05 | 0.1 | 0.15 | firm network capacity above network peak, share | _VERIFY | 2026-10-31 | No published system-wide figure. Con Edison publishes feeder hosting/load-capacity maps (coned.com/en/business-partners/hosting-capacity);… |
+| network | reinforcement_lead_years |  | 2 | 3 | 5 | years from order to in service | _VERIFY | 2026-10-31 | Assumption: distribution feeder and substation reinforcement typically takes 2-5 years |
+| network | max_build_pct |  | 0.02 | 0.035 | 0.05 | maximum reinforcement ordered per year, share of… | _VERIFY | 2026-10-31 | Assumption (supply chain, outages, crews) |
+| network | seed_pipeline | derived |  |  |  | projects under way at 2026: 'derived' = the next… | derived | 2026-10-31 | Model calibration; no utility publishes its in-flight distribution capacity pipeline in MW |
+| network | constrained_loading | 1.0 |  |  |  | loading above which a band counts as constrained | sourced | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3: substation-trans… |
+| network | flex_targeting_enabled | false |  |  |  | site flexible headroom first in bands above their… | setting | 2026-12-27 | Model setting (policy lever: locational targeting of flexibility) |
+| network | flex_targeting_share | 1.0 |  |  |  | maximum share of flexible headroom sited in bands… | setting | 2026-12-27 | Model setting (policy lever) |
+| bau_plan | basis | published_plan |  |  |  | 'published_plan' \| 'model' | setting | 2026-10-31 | Setting. 'published_plan': BAU distribution capex follows the utility's published capital plan, and the network model estimates how much of… |
+| bau_plan | plan_years | [2026,2027,2028,2029] |  |  |  | years | derived | 2026-12-27 | Years covered by the published plan (see plan_dist_capex_m). |
+| bau_plan | plan_dist_capex_m | [1325,1125,1275,1475] |  |  |  | $M nominal per year (distribution) | _VERIFY | 2026-12-27 | Exelon Q1 2026 deck (6 May 2026), slide 25, PECO electric distribution: $1,325M / $1,125M / $1,275M / $1,475M (2026-2029). Published before… |
+| bau_plan | beyond_path | taper |  |  |  | 'continue' \| 'taper' \| 'policy' | setting | 2026-10-31 | Setting. Distribution capex beyond the plan horizon: 'continue' = plan CAGR; 'taper' = growth tapers linearly from the plan CAGR to load gr… |
+| bau_plan | taper_year |  | 2032 | 2035 | 2040 | year | setting | 2026-10-31 | Setting: year by which capex growth has tapered to load growth (taper path). |
+| bau_plan | category_shares | [0.2584,0.5304,0.083,0.1282] |  |  |  | shares of distribution capex: growth, replacement… | _VERIFY | 2026-12-27 | Proxy: RG&E's 2026 split (growth 25.8%, replacement 53.0%, grid modernisation 8.3%, other 12.8%; NYSEG/RG&E Q1 2026 variance report), as fo… |
+| bau_plan | addressable_growth |  | 0.5 | 0.8 | 1.0 | share of growth-driven capex | setting | 2026-10-31 | Setting. Cap on the share of the plan's growth-driven capex that flexibility, efficiency and better planning could defer; the share actuall… |
+| bau_plan | addressable_replacement |  | 0.1 | 0.2 | 0.3 | share of asset-replacement capex | setting | 2026-10-31 | Setting: share of asset-replacement capex right-sized when assets are replaced (smaller transformers, cables and substation equipment where… |
+| bau_plan | addressable_gridmod |  | 0.0 | 0.05 | 0.1 | share of grid modernisation / resilience capex | setting | 2026-10-31 | Setting: share of grid modernisation and resilience capex that better planning could avoid or right-size (most of it is reliability-driven… |
+| bau_plan | addressable_other | 0.0 |  |  |  | share of other capex | setting | 2026-10-31 | Setting: other capex (public works relocations, environmental, compliance, safety) is not addressable. |
+| bau_plan | addressable_ramp_years | 5 |  |  |  | years | setting | 2026-10-31 | Setting: years from the transition year over which right-sizing of replacement, grid modernisation and other capex ramps in (programmes and… |
+| bau_plan | transmission_plan_years | [2025,2026,2027,2028,2029] |  |  |  | years | derived | 2026-12-27 | Years of the published transmission rate base path. |
+| bau_plan | transmission_plan_rate_base_m | [1390.0,1791.3,2528.6,3265.1,4075.8] |  |  |  | $M (end of year) | derived | 2026-12-27 | Derived: Exelon Q1 2026 deck, slide 25: 2025 rate base $13.9B, 10% electric transmission = $1,390M; transmission capex $450M / $800M / $825… |
+| bau_plan | link_growth_to_load | true |  |  |  | true \| false | setting | 2026-11-01 | Setting. True (central): the growth-driven category of plan capex is scaled, year by year in the plan years, by the model's cumulative syst… |
+| bau_plan | plan_load_growth | 0.0048 |  |  |  | per year (summer peak) | derived | 2026-12-27 | Derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), Appendix D: PECO peak 8,379 MW (2025) to 9,117 MW (2030), le… |
+| bau_plan | electrification_pace | utility_forecast |  |  |  | 'utility_forecast' \| 'state_policy' | setting | 2026-11-01 | Setting (electrification pace). 'utility_forecast' (central): BAU load is calibrated to the load forecast behind the utility's published pl… |
+| large_load | mw_start | 0.0 |  |  |  | MW energised in 2026 | _VERIFY | 2026-12-27 | No large load energised at PECO located |
+| large_load | path_mw_added |  | {"2030":0} | {"2030":537} | {"2030":1074} | MW added since 2026, by year (linear between year… | _VERIFY | 2026-12-27 | Central derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), Appendix D: PECO industrial sales +3,997 GWh from 20… |
+| large_load | load_factor | 0.85 |  |  |  | share | _VERIFY | 2026-12-27 | Assumption, consistent with the industrial sales and peak growth in the utility forecasts filed with the PUC (PA PUC, Electric Power Outloo… |
+| large_load | distribution_connected_share | 0.0 |  |  |  | share of large-load MW | _VERIFY | 2026-12-27 | Assumed zero: served at transmission voltage; no split located |
+| large_load | transmission_cost_treatment | shared |  |  |  | 'shared' \| 'direct' | setting | 2026-12-27 | Setting. shared = today's tariffs: large loads take their peak-load share of the transmission revenue requirement. |
+| large_load | tx_large_load_capex_share |  | 0.25 | 0.5 | 0.75 | share of growth in transmission rate base paid by… | _VERIFY | 2026-12-27 | Assumption. No PECO proposal located; not used under shared. |
+| capacity_carve_out | capacity_carve_out | {"parents":[{"line":"generation","share":1.0}],"price_usd_p… |  |  |  | inputs to $/month (see method) | _VERIFY | 2026-12-27 | Price: PECO zone 2026/27 BRA $329.17/MW-day. Peak and residential share of sales: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030… |
+
+**PECO: earlier-model fields** (top level of the JSON; status `_VERIFY` where a `_..._VERIFY` note precedes the field, otherwise untagged).
+
+| Field | Value | Status | Note |
+|---|---|---|---|
+| residential_kwh_month | 700 | – | WIRES-ONLY: transmission is FERC formula-rate base, billed by the Transmission Service Charge in the supply section. In PECO's case the tra… |
+| rate_base_start_m | 9035 | _VERIFY | Exelon Q1 2026 deck (6 May 2026), slide 25: PECO 2025 rate base $13.9B, of which electric distribution 65% = $9,035M (gas 25%, electric tra… |
+| annual_capex_m | 1300 | _VERIFY | Exelon Q1 2026 deck, slide 25: PECO electric distribution capex $1,325M (2026), $1,125M (2027), $1,275M (2028), $1,475M (2029); average $1,… |
+| total_revenue_m | 3828 | _VERIFY | Derived. total_revenue_m = 2025 electric operating revenues, FERC Form 1 ($3,827.9M; supply and transmission included where PECO bills them… |
+| roe | 0.1005 | _VERIFY | PUC equity return for the electric Distribution System Improvement Charge (DSIC), 10.05% effective 27 Aug 2026 (PPL Q3 2026 Investor Update… |
+| equity_ratio | 0.546 | _VERIFY | Transmission formula-rate equity share 54.60% (Exelon Q2 2026 deck) used for distribution; the settlement states no capital structure. FERC… |
+| electric_customers | 1706342 | – | PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026): 1,706,342 customers (2025) |
+| peak_demand_mw | 8379 | – | PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026): PECO 2025 summer peak 8,379 MW (2024: 8,651 MW). Core peak: no large… |
+| annual_energy_gwh | 35988 | – | PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026): 2025 sales 35,988 GWh (residential 14,078; commercial 7,537; industri… |
+| delivery_rate_kwh | 0.09465 | – | Rate R. The published distribution charge folds in program and transmission riders; delivery_rate_kwh is the base charge only. |
+| supply_rate_kwh | 0.12965 | – | Generation + transmission charges of the starting bill. |
+| basic_charge_month | 11.29 | – |  |
+| delivery_share_rr | 0.5522 | _VERIFY | Derived: distribution revenue requirement $2,114M / total_revenue_m $3,828M = 0.5522. |
+| property_tax_rate | 0.0012 | – | FERC Form 1 2025, page 262: property tax $19.25M / net utility plant $15,932M (all departments) = 0.12%. Pennsylvania utilities pay little… |
+| income_tax_rate_combined | 0.2692 | – | Derived: federal 21% + Pennsylvania corporate net income tax 7.49% (tax year 2026, Act 53 of 2022 schedule) x (1 - 0.21) = 26.92%. Recorded… |
+| dc_load_growth_annual | 0.0 | – |  |
+| dc_load_mw_start | 0 | – | Zero by design: data centres and similar loads are in forward_assumptions.large_load, outside the core load path. |
+| dc_load_growth_rate | 0.0 | – |  |
+| dc_distribution_share | 0.25 | – |  |
+| dc_flexibility_share | 0.2 | – |  |
+| der_storage_mw_start | 0 | _VERIFY | No distribution-connected storage enrolled with the utility was located; 0 MW. |
+| ev_territory_share | 0.276 | _VERIFY | Share of Pennsylvania residential customers (EIA-861 2025: 1,538,993 of 5,565,993), applied to statewide EVs. No county-level match to the… |
+| ev_managed_charging_pct_bau | 0.05 | _VERIFY | Placeholder 5% (Pepco MD value). No Pennsylvania enrolment figure was located: PPL's EV charging pilot had 137 participants in program year… |
+| nws_eligible_capex_share_start | 0.18 | _VERIFY | Pepco MD proxy (18% rising to 30%). No split of capex by driver was located. |
+| nws_eligible_capex_share_max | 0.3 | _VERIFY | No feeder-loading data located; Dominion's grid-utilization filing is the proxy. |
+| dist_upgrade_cost_per_mw | 2.2 | _VERIFY | Pepco MD proxy, $2.2M/MW (White Flint range $1.74-3.08M/MW). |
+| residential_sales_share | 0.3893 | – | EIA Form 861, 2025 (PUDL core_eia861__yearly_sales), bundled + delivery-only rows: residential sales 14,097,163 of 36,208,375 MWh; resident… |
+| residential_customer_share | 0.901 | – |  |
+
+## PPL
+
+Value is the single value or setting; ranges are low / central / high. Sources are truncated here; see the CSV for the full text.
+
+| Layer | Input | Value | Low | Central | High | Unit | Status | As of | Source |
+|---|---|---|---|---|---|---|---|---|---|
+| starting_bill | customer_charge | 15.0 |  |  |  | $/month | sourced | 2026-07-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), Rate Schedule RS |
+| starting_bill | distribution_kwh | 0.04782 |  |  |  | $/kWh | derived | 2026-07-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), Rate Schedule RS |
+| starting_bill | dsic | 0.0 |  |  |  | pct of delivery | sourced | 2026-10-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), DSIC page |
+| starting_bill | sder | 0.0019 |  |  |  | $/kWh | sourced | 2026-10-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), SDER page |
+| starting_bill | acr_act129 | 0.00179 |  |  |  | $/kWh | sourced | 2026-06-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), ACR page |
+| starting_bill | usr | 0.01024 |  |  |  | $/kWh | sourced | 2026-07-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), USR page |
+| starting_bill | gross_receipts | 0.0 |  |  |  | $/kWh | sourced | 2026-12-27 | 72 P.S. s. 8101 (gross receipts tax on electric distribution and supply, 59 mills); the tariffs quote rates that include it. Residential el… |
+| starting_bill | generation | 0.10133 |  |  |  | $/kWh | sourced | 2026-12-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), GSC-1 page |
+| starting_bill | capacity |  |  |  |  | $/kWh | sourced | 2026-12-27 | PPL Electric default service structure |
+| starting_bill | transmission | 0.03326 |  |  |  | $/kWh | _VERIFY | 2026-07-01 | PPL Electric tariff, Transmission Service Charge, July-November 2026 |
+| projection | inflation_rate | 0.025 |  |  |  | per year | sourced | 2026-10-31 | notebooks/GridDividend_Pennsylvania.ipynb Section 1 INFLATION_RATE |
+| projection | supply_energy_growth |  | 0.015 | 0.025 | 0.04 | per year, nominal | _VERIFY | 2026-10-31 | Assumption: central = INFLATION_RATE (flat real energy prices) |
+| projection | transmission_growth |  | 0.015 | 0.025 | 0.05 | per year, nominal | _VERIFY | 2026-10-31 | Assumption: central = INFLATION_RATE; high reflects transmission build-out |
+| projection | program_surcharge_growth |  | 0.0 | 0.025 | 0.05 | per year, nominal $/kWh | _VERIFY | 2026-10-31 | Assumption: BAU surcharge rates grow with inflation (policy-driven) |
+| system_needs | baseline_energy_growth |  | -0.002 | 0.003 | 0.008 | per year | derived | 2026-12-27 | Derived from PJM 2026 Load Forecast Report (Jan 2026) data tables: PL zone summer peak without large-load adjustments and EVs 7,150 MW (202… |
+| system_needs | electrification_growth |  | 0.00195 | 0.00391 | 0.00586 | per year, share of 2026 non-DC sales | derived | 2026-12-27 | Derived from PJM 2026 Load Forecast Report (Jan 2026) data tables, Table B-8c: PL zone electric-vehicle summer peak 20 MW (2026) to 480 MW… |
+| system_needs | ev_share_of_electrification | 0.8 |  |  |  | share of electrification energy | sourced | 2026-10-31 | NREL Electrification Futures Study: transportation is 1,424 of 1,782 TWh (80%) of the 2050 increase in the High scenario and 810 of 932 TWh… |
+| system_needs | dc_growth |  | 0.0 | 0.0 | 0.0 | per year | setting | 2026-12-27 | Setting: zero. Data centres and similar loads are in the large_load block, outside the core load path. |
+| system_needs | dc_load_factor |  | 0.6 | 0.75 | 0.9 | fraction | _VERIFY | 2026-10-31 | Assumption for data-centre energy from MW |
+| system_needs | peak_elasticity |  | 0.8 | 1.0 | 1.2 | peak growth / non-DC energy growth | _VERIFY | 2026-10-31 | Assumption: v1.0 grows peak with load one-for-one (central) |
+| system_needs | dist_upgrade_cost_per_mw |  | 1.74 | 2.2 | 3.08 | $M per MW of new peak | _VERIFY | 2026-12-27 | Proxy: Pepco MD range, White Flint $1.74-3.08M/MW (MD PSC Order No. 92607). No Pennsylvania project cost per MW located. |
+| programs | transition_year | 2028 |  |  |  | year | setting | 2026-12-27 | Setting (default 2028) |
+| programs | amortisation_years | 10 |  |  |  | years | sourced | 2026-10-31 | notebooks/GridDividend_Pennsylvania.ipynb Section 1 NWS_AMORTISATION_YEARS |
+| programs | existing_capitalised | 0.0 |  |  |  | share of today's surcharge-funded spend capitalis… | setting | 2026-12-27 | Setting: today's programs are expensed through surcharges |
+| programs | split_dr | 0.45 |  |  |  | share of flexible MW | _VERIFY | 2026-10-31 | Illustrative split pending a utility potential study (thermostats, water heaters, C&I DR) |
+| programs | split_ev | 0.25 |  |  |  | share of flexible MW | _VERIFY | 2026-10-31 | Illustrative split (managed EV charging) |
+| programs | split_storage | 0.2 |  |  |  | share of flexible MW | _VERIFY | 2026-10-31 | Illustrative split (behind-the-meter and distribution-connected batteries) |
+| programs | split_der | 0.1 |  |  |  | share of flexible MW | _VERIFY | 2026-10-31 | Illustrative split (distributed solar and other DER) |
+| programs | cost_kw_yr_dr |  | 80 | 60 | 40 | $ per kW-yr (2026 $) | _VERIFY | 2026-10-31 | Proxy: Pepco MD. Check: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, Docket M-2025-3052827)… |
+| programs | cost_kw_yr_ev |  | 100 | 60 | 30 | $ per kW-yr (2026 $) | _VERIFY | 2026-10-31 | Assumption for managed-charging incentives and platform |
+| programs | cost_kw_yr_storage |  | 250 | 150 | 100 | $ per kW-yr (2026 $) | _VERIFY | 2026-10-31 | Assumption for distributed battery capacity payments |
+| programs | cost_kw_yr_der |  | 100 | 60 | 40 | $ per kW-yr (2026 $) | _VERIFY | 2026-10-31 | Assumption for other DER dispatch payments |
+| programs | capitalised_dr |  | 0.5 | 0.0 | 0.0 | share capitalised | _VERIFY | 2026-10-31 | Assumption: DR incentives are mostly OPEX |
+| programs | capitalised_ev |  | 0.75 | 0.5 | 0.25 | share capitalised | _VERIFY | 2026-10-31 | Assumption: chargers/telemetry part capital |
+| programs | capitalised_storage |  | 1.0 | 0.75 | 0.5 | share capitalised | _VERIFY | 2026-10-31 | Assumption: utility-owned or capitalised contracts |
+| programs | capitalised_der |  | 0.5 | 0.25 | 0.0 | share capitalised | _VERIFY | 2026-10-31 | Assumption |
+| programs | derate_dr |  | 0.69 | 0.92 | 0.92 | capacity accreditation | sourced | 2026-10-31 | PJM 2027/2028 BRA report (Dec 2025): Demand Resource class rating 92% (69% in 2026/27) |
+| programs | derate_ev |  | 0.3 | 0.5 | 0.7 | capacity accreditation | _VERIFY | 2026-10-31 | Assumption: no ELCC class for managed charging |
+| programs | derate_storage | 0.59 |  |  |  | capacity accreditation | sourced | 2026-10-31 | PJM ELCC class ratings for the 2028/2029 BRA: 4-hour storage 59% |
+| programs | derate_der | 0.08 |  |  |  | capacity accreditation | sourced | 2026-10-31 | PJM 2027/2028 ELCC: fixed-tilt solar 7%, tracking 8% (as cited by NJ Rate Counsel, 5 Mar 2026) |
+| programs | ee_incremental_savings_pct |  | 0.002665 | 0.005162 | 0.007658 | first-year savings above BAU, share of sales per… | derived | 2026-12-27 | Derived. BAU = the approved Act 129 Phase V plan, 212.4 GWh a year (Docket M-2025-3057329). Shared savings closes the gap to the state pote… |
+| programs | ee_levelised_cost_kwh |  | 0.0449 | 0.026 | 0.02 | $ per kWh saved (levelised, 2026 $) | derived | 2026-12-27 | Derived from the Phase V plan: $307.507M / 13,985 GWh lifetime = $0.0220 per lifetime kWh undiscounted; levelised over 13.17 years at a 2.4… |
+| programs | ee_measure_life | 13 |  |  |  | years | derived | 2026-12-27 | Derived: Phase V plan lifetime / first-year savings = 13,985 / 1,061.9 GWh = 13.17 years, whole years used. |
+| programs | ee_capitalised |  | 1.0 | 0.5 | 0.0 | share capitalised | _VERIFY | 2026-10-31 | Assumption (EE regulatory asset, e.g. EmPOWER amortisation) |
+| programs | mw_start_dr | 9.0 |  |  |  | MW | _VERIFY | 2026-12-27 | Act 129 Phase V plan, daily load shifting in program year 18 (June 2026-May 2027), planned and not enrolled. No other utility-run demand re… |
+| programs | mw_2035_dr |  | 13.5 | 101.1 | 683.2 | MW nameplate | derived | 2026-12-27 | Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, Docket M-2025-3052827), realistic ach… |
+| programs | mw_2050_dr |  | 18.0 | 195.9 | 688.3 | MW nameplate | derived | 2026-12-27 | Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, Docket M-2025-3052827), realistic ach… |
+| programs | mw_start_ev | 0.0 |  |  |  | MW | _VERIFY | 2026-12-27 | No enrolment in MW located; managed charging planned under Act 129 is in bau_path_dr |
+| programs | mw_2035_ev |  | 0.0 | 12.5 | 379.6 | MW nameplate | derived | 2026-12-27 | Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, Docket M-2025-3052827), managed EV ch… |
+| programs | mw_2050_ev |  | 0.0 | 39.0 | 382.4 | MW nameplate | derived | 2026-12-27 | Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, Docket M-2025-3052827), managed EV ch… |
+| programs | mw_start_storage | 0.0 |  |  |  | MW | _VERIFY | 2026-12-27 | No utility-enrolled resource located |
+| programs | mw_2035_storage |  | 0.0 | 151.8 | 303.6 | MW nameplate | _VERIFY | 2026-12-27 | Central: no enacted Pennsylvania target. DOE low end (10% of peak) x storage split 0.2. Ambitious: DOE, Pathways to Commercial Liftoff: Vir… |
+| programs | mw_2050_storage |  | 0.0 | 153.0 | 305.9 | MW nameplate | _VERIFY | 2026-12-27 | Central: no enacted Pennsylvania target. DOE low end (10% of peak) x storage split 0.2. Ambitious: DOE, Pathways to Commercial Liftoff: Vir… |
+| programs | mw_start_der | 0.0 |  |  |  | MW | _VERIFY | 2026-12-27 | No utility-enrolled resource located |
+| programs | mw_2035_der |  | 0.0 | 75.9 | 151.8 | MW nameplate | _VERIFY | 2026-12-27 | Central: no enacted Pennsylvania target. DOE low end (10% of peak) x other DER split 0.1. Ambitious: DOE, Pathways to Commercial Liftoff: V… |
+| programs | mw_2050_der |  | 0.0 | 76.5 | 153.0 | MW nameplate | _VERIFY | 2026-12-27 | Central: no enacted Pennsylvania target. DOE low end (10% of peak) x other DER split 0.1. Ambitious: DOE, Pathways to Commercial Liftoff: V… |
+| programs | ev_hub_share | 0.2 |  |  |  | share of EV peak growth at large charging hubs | _VERIFY | 2026-10-31 | Assumption |
+| programs | flex_conn_share |  | 0.0 | 0.1 | 0.25 | share of new distribution-connected DC and EV-hub… | _VERIFY | 2026-10-31 | Duke University Nicholas Institute, "Rethinking Load Growth" (Feb 2025): 76 / 98 / 126 GW of new large load could connect to the US bulk sy… |
+| programs | flex_conn_peak_depth | 1.0 |  |  |  | share of a flexible connection curtailable at net… | _VERIFY | 2026-10-31 | Assumption: flexible connections accept full curtailment in constrained hours |
+| programs | flex_conn_energy_curtailed |  | 0.01 | 0.005 | 0.0025 | share of the flexible load's annual energy curtai… | sourced | 2026-10-31 | Duke University Nicholas Institute, "Rethinking Load Growth" (Feb 2025): 76 / 98 / 126 GW of new large load could connect to the US bulk sy… |
+| programs | ramp_pct_peak_dr |  | 0.004 | 0.0137 |  | maximum MW added per year, share of the utility's… | _VERIFY | 2026-10-31 | Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW… |
+| programs | ramp_pct_peak_ev |  | 0.004 | 0.0137 |  | maximum MW added per year, share of the utility's… | _VERIFY | 2026-10-31 | Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW… |
+| programs | ramp_pct_peak_storage |  | 0.004 | 0.0137 |  | maximum MW added per year, share of the utility's… | _VERIFY | 2026-10-31 | Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW… |
+| programs | ramp_pct_peak_der |  | 0.004 | 0.0137 |  | maximum MW added per year, share of the utility's… | _VERIFY | 2026-10-31 | Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW… |
+| programs | ee_kw_per_mwh |  | 0.0969 | 0.1093 | 0.1172 | kW summer peak saved per MWh/yr of first-year sav… | _VERIFY | 2026-12-27 | Proxy: EmPOWER Maryland evaluated ratios, as for every other utility. Check: the Phase V plan implies 166.88 MW / 1,061,921 MWh = 0.157 kW… |
+| programs | bau_path_dr | {"2026":9.0,"2027":13.1,"2028":19.0,"2029":14.9,"2030":9.0} |  |  |  | MW by year (BAU; linear between years, flat after… | sourced | 2026-12-27 | PPL Electric Act 129 Phase V plan (final, 22 May 2026, Docket M-2025-3057329), Table 5: daily load shifting 9.00 / 13.08 / 19.02 / 14.86 /… |
+| deferral | locational_match |  | 0.2 | 0.4 | 0.6 | share of new firm MW located where growth capex i… | _VERIFY | 2026-10-31 | Assumption; feeder-level constraint data (e.g. COMAR 20.50.15 plans, DSIPs) should replace it |
+| load_enabled | enable_share |  | 0.5 | 1.0 | 1.0 | share of flexible headroom offered to waiting loa… | setting | 2026-12-27 | Setting: priority to connecting waiting load where the network is constrained |
+| load_enabled | connection_cost_kw |  | 300 | 150 | 50 | $ per kW connected, not covered by CIAC (2026 $) | _VERIFY | 2026-10-31 | Assumption: connection works not paid by the customer |
+| load_enabled | incremental_om_mwh |  | 5.0 | 2.0 | 0.0 | $ per MWh served to enabled load (2026 $) | _VERIFY | 2026-10-31 | Assumption |
+| load_enabled | uplift_mode | derived |  |  |  | 'derived' \| 'direct' | setting | 2026-12-27 | Setting. 'derived': headroom = firm flexible MW x locational match + flexible connections; 'direct': assumed % uplift in existing network c… |
+| load_enabled | direct_uplift_pct |  | 0.02 | 0.05 | 0.1 | uplift in existing network capacity (direct mode) | _VERIFY | 2026-10-31 | What-if lever, no source |
+| load_enabled | customer_funded_share | 1.0 |  |  |  | share of network upgrade cost per MW counted as c… | setting | 2026-12-27 | Setting: upper bound (all upgrade cost for MW connected sooner, at dist_upgrade_cost_per_mw). The share new customers pay through CIAC is t… |
+| capacity | price_m_per_mw_yr | 0.12014705 |  |  |  | $M per MW-yr (2026 anchor) | derived | 2026-12-27 | PPL zone 2026/27 BRA $329.17/MW-day (RTO-wide cap, PJM 2026/2027 BRA Report) x 365 / 1e6, the same price as capacity_carve_out, so the capa… |
+| capacity | price_growth |  | 0.0 | 0.025 | 0.05 | per year, nominal | derived | 2026-10-31 | central = INFLATION_RATE (flat real); high = market file growth (5%); low = flat nominal |
+| capacity | price_path | today |  |  |  | 'today' \| 'long_run' | setting | 2026-12-27 | Setting. 'today': the 2026 price grown at price_growth; 'long_run': linear ramp to the long-run cost of new entry by long_run_year (sensiti… |
+| capacity | long_run_price_m_per_mw_yr | 0.19272 |  |  |  | $M per MW-year (2025 $) | derived | 2026-12-27 | Brattle, 2025 CONE Report for PJM (Apr 2025): indicative Net CONE of the dual-fuel CT reference resource $528/MW-day UCAP x 365 = $192,720/… |
+| capacity | long_run_price_year | 2025 |  |  |  | year | setting | 2026-12-27 | Price year of long_run_price_m_per_mw_yr (study year), inflated at inflation_rate. |
+| capacity | long_run_year | 2040 |  |  |  | year | setting | 2026-12-27 | Setting: year the long-run price is reached (Brattle New York reference ~$200+/kW-year by 2040, as specified). |
+| capacity | published_prices | {"2027":0.1217056} |  |  |  | {year: $M per MW-year} | derived | 2026-10-31 | PJM 2027/2028 Base Residual Auction: RTO-wide clearing price at the FERC-approved cap $333.44/MW-day (2027/2028 BRA planning parameters and… |
+| capacity | formulation | avoided_obligation |  |  |  | 'embedded' \| 'avoided_obligation' | setting | 2026-12-27 | Setting. 'avoided_obligation' (default since 2 Nov 2026): avoided capacity obligation from the contribution to the RTO / NYCA peak, accredi… |
+| capacity | obligation_factor | 0.926 |  |  |  | UCAP MW per MW of coincident peak | sourced | 2026-11-01 | PJM, 2027/2028 RPM BRA Planning Period Parameters (26 Aug 2025), Table 1: Forecast Pool Requirement 0.926 = (1 + IRM 20.00%) x pool-wide ac… |
+| capacity | system_coincidence | 0.9611 |  |  |  | share | derived | 2026-12-27 | Derived: PJM 2026 Load Forecast Report (Jan 2026) data tables, PL zone 2026 summer peak at the RTO coincident peak 7,073 MW (Table B-10) /… |
+| capacity | local_coincidence |  | 0.5 | 0.75 | 1.0 | share | _VERIFY | 2026-11-01 | Assumption (_VERIFY): share of a locally dispatched flexible MW's reduction (feeder or substation peak relief, the deferral layer's locatio… |
+| capacity | accr_dr | 0.91 |  |  |  | share | sourced | 2026-11-01 | PJM, ELCC Class Ratings for the 2028/2029 Base Residual Auction: Demand Resource 91% (92% in 2027/28). |
+| capacity | accr_storage_by_duration | {"4":0.59,"6":0.68,"8":0.71,"10":0.78} |  |  |  | {hours: share} | sourced | 2026-11-01 | PJM, ELCC Class Ratings for the 2028/2029 Base Residual Auction: 4-hr Storage 59%, 6-hr 68%, 8-hr 71%, 10-hr 78%. |
+| capacity | storage_duration_hr | 4 |  |  |  | hours | setting | 2026-12-27 | Setting: storage duration used to pick accr_storage from accr_storage_by_duration (4-hour, the duration of the existing storage cost and de… |
+| capacity | accr_der | 0.07 |  |  |  | share | sourced | 2026-11-01 | PJM, ELCC Class Ratings for the 2028/2029 Base Residual Auction: Fixed-Tilt Solar 7% (Tracking 10%). |
+| capacity | accr_ee | 1.0 |  |  |  | share of measured peak kW | _VERIFY | 2026-11-01 | Energy efficiency lowers the peak load forecast, so its measured peak kW (ee_kw_per_mwh, EmPOWER summer peak-period basis) reduces the obli… |
+| capacity | auction_lag_years |  | 3 | 3 | 1 | years | _VERIFY | 2026-11-01 | PJM RPM: the Base Residual Auction procures capacity about three years before the delivery year (PJM Manual 18; the 2026/27-2029/30 auction… |
+| capacity | avoided_price_path | long_run |  |  |  | 'long_run' \| 'today' | setting | 2026-12-27 | Setting ('avoided_obligation' formulation only). 'long_run' (default): avoided capacity is priced on the long-run path, from today's cleari… |
+| capacity | suppression_enabled | false |  |  |  | bool | setting | 2026-12-27 | Setting. Capacity price suppression (lower clearing price on the remaining obligation) as a separate sensitivity, 'avoided_obligation' form… |
+| capacity | suppression_elasticity | 16.7 |  |  |  | % price change per 1% of requirement | _VERIFY | 2026-11-01 | Derived (_VERIFY): slope of PJM's proposed RTO VRR curve (PJM MRC, 23 Jul 2025, VRR curve comparison, informational): price falls from 0.5… |
+| capacity | suppression_start_year | 2030 |  |  |  | year | setting | 2026-12-27 | Setting (_VERIFY): first delivery year without the FERC-approved cap and floor (in force for the 2026/27-2028/29 BRAs; secondary sources re… |
+| capacity | market_peak_mw | 164579 |  |  |  | MW | sourced | 2026-11-01 | PJM, 2027/2028 BRA Planning Period Parameters: forecast RTO peak load 164,579 MW (market size for price suppression). |
+| wholesale_energy | spread_mwh |  | 11.24 | 19.0 | 38.68 | $/MWh on-peak minus off-peak, 2026 (grows at supp… | derived | 2026-10-31 | Monitoring Analytics, 2025 State of the Market Report for PJM, Vol. 2 Sec. 3 (Mar 2026), Table 3-50: real-time average LMP 2025 on peak $57… |
+| wholesale_energy | offpeak_price_mwh | 38.08 |  |  |  | $/MWh off-peak price, 2026 (grows at supply_energ… | derived | 2026-10-31 | Monitoring Analytics, 2025 State of the Market Report for PJM, Vol. 2 Sec. 3 (Mar 2026), Table 3-50: real-time average LMP 2025 on peak $57… |
+| wholesale_energy | storage_rte | 0.85 |  |  |  | battery round-trip efficiency | sourced | 2026-10-31 | Potomac Economics, 2025 NYISO State of the Market Report, Appendix VII.D (energy storage net revenue assumptions): round-trip efficiency 85… |
+| wholesale_energy | mwh_per_mw_dr |  | 61 | 61 | 74 | MWh shifted per MW of demand response per year (e… | _VERIFY | 2026-10-31 | Potomac Economics, 2025 State of the Market Report for the NYISO Markets (May 2026), Appendix Table A-24: SCR/EDRP activations in 2025 tota… |
+| wholesale_energy | mwh_per_mw_ev |  | 500 | 900 | 1460 | MWh shifted per MW of managed EV charging per year | _VERIFY | 2026-10-31 | Assumption: managed MW is evening-peak charging moved overnight; low 2 h x 250 days, central 3 h x 300 days, high 4 h x 365 days. No utilit… |
+| wholesale_energy | mwh_per_mw_storage |  | 1000 | 1200 | 1460 | MWh discharged per MW of distributed storage per… | _VERIFY | 2026-10-31 | 4-hour duration (the NYISO 2025 State of the Market reference battery) x cycles a year: low 250, central 300, high 365 (daily). Cycle count… |
+| wholesale_energy | mwh_per_mw_der |  | 61 | 61 | 74 | MWh shifted per MW of other DER per year | _VERIFY | 2026-10-31 | Treated like demand response (event-based dispatch): Potomac Economics, 2025 State of the Market Report for the NYISO Markets (May 2026), A… |
+| wholesale_energy | in_pool | true |  |  |  | value counted in the shared-savings pool | setting | 2026-12-27 | Model setting |
+| transmission | cost_kw_yr | 112.97 |  |  |  | $/kW-yr, 2026 (grows at transmission_growth) | sourced | 2026-12-27 | PJM, Annual Transmission Revenue Requirements (ATRR) and NITS Rates, as of 1 Jun 2026: PPL zone $112,973.00/MW-yr (zonal ATRR / network ser… |
+| transmission | avoidable_share |  | 0.0 | 0.5 | 1.0 | share of that cost avoided by each kW of peak red… | _VERIFY | 2026-10-31 | PJM NITS is an average embedded rate: low 0 (cost shift within the zone), central 0.5, high 1.0 (embedded cost fully avoidable in the long… |
+| transmission | bill_basis | transmission_lines |  |  |  | 'transmission_lines' = lowers the transmission li… | setting | 2026-12-27 | Starting bill structure (starting_bill) |
+| transmission | in_pool | true |  |  |  | value counted in the shared-savings pool | setting | 2026-12-27 | Model setting |
+| transmission | formulation | split |  |  |  | single \| split | setting | 2026-12-27 | Setting. 'split' (default since 2 Nov 2026; METHODOLOGY 3.8a): (a) lower share of zonal transmission costs, reported separately and outside… |
+| transmission | avoided_build_enabled | true |  |  |  | bool | setting | 2026-12-27 | Setting (split formulation only): include (b), the avoided build. Off = (a) only. |
+| transmission | avoided_build_share |  | 0.0 | 0.5 | 1.0 | share of the load-driven investment deferral that… | _VERIFY | 2026-11-02 | Documented assumption by scenario: PJM plans regional transmission (RTEP), so the utility can only offer a lower peak for PJM to count. Cau… |
+| transmission | planning_lag_years |  | 5 | 7 | 10 | years | setting | 2026-12-27 | Setting (split formulation only): years between a planning-peak reduction and the transmission investment it defers (load forecast -> RTEP… |
+| transmission | allocation_effect | zonal_share |  |  |  | none \| zonal_share | setting | 2026-12-27 | Setting (split formulation only). 'zonal_share': PJM recovers each zone's fixed annual transmission revenue requirement (ATRR, FERC formula… |
+| transmission | zone_nspl_mw | 8024.3 |  |  |  | MW (zone network service peak load, 2026) | derived | 2026-12-27 | Derived: PJM, Annual Transmission Revenue Requirements (ATRR) and NITS Rates, as of 1 Jun 2026: PPL zone total ATRR $906,528,971 / NITS rat… |
+| transmission | utility_share_of_zone | 0.942 |  |  |  | share of zone network service peak load | _VERIFY | 2026-12-27 | Derived: PPL Electric 2025 peak 7,557 MW / zone network service peak load 8,024 MW. The rest is AEC and UGI. |
+| transmission | load_driven_share |  | 0.0 | 0.0 | 0.0 | share of planned transmission investment that is… | _VERIFY | 2026-12-27 | Assumption: zero at every level. Core peak is forecast flat (EPO: about 0.05% a year without large loads), so load growth in the transmissi… |
+| transmission | allocation_in_headline | false |  |  |  | bool | setting | 2026-12-27 | Setting (off by default, for comparison): include (a), the lower share of zonal transmission costs, on the bill and in headline customer sa… |
+| losses | avg_loss_pct | 0.0672 |  |  |  | average distribution (or T&D) energy losses, shar… | derived | 2026-12-27 | Derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), 2025 losses / (sales + losses) = 2,669,690 / (37,032,468 + 2… |
+| losses | marginal_mult_energy |  | 1.0 | 1.5 | 2.0 | marginal / average losses, energy | derived | 2026-10-31 | Lazar & Baldwin, Valuing the Contribution of Energy Efficiency to Avoided Marginal Line Losses and Reserve Requirements, RAP (Aug 2011), an… |
+| losses | marginal_mult_peak |  | 2.0 | 3.0 | 4.0 | marginal / average losses at the system peak | derived | 2026-10-31 | Lazar & Baldwin, Valuing the Contribution of Energy Efficiency to Avoided Marginal Line Losses and Reserve Requirements, RAP (Aug 2011), an… |
+| losses | in_pool | true |  |  |  | value counted in the shared-savings pool | setting | 2026-12-27 | Model setting |
+| objective | objective_pct |  | 0.0 | 0.0 | 0.1 | share of the objective base | setting | 2026-12-27 | Setting: savings objective as a share of the base, reached after the ramp. Default 0% (off); tornado low 0% / high 10%. Scenarios may set i… |
+| objective | objective_base | dist_revenue_requirement |  |  |  | 'dist_opex' \| 'capex_plan' \| 'dist_revenue_requ… | setting | 2026-12-27 | Setting: what the objective is a share of. 'dist_revenue_requirement' (default) and 'dist_opex' reduce the shared-savings distribution reve… |
+| objective | objective_start_year | 2027 |  |  |  | year | setting | 2026-12-27 | Setting: first year the objective applies. |
+| objective | objective_ramp_years | 3 |  |  |  | years | setting | 2026-12-27 | Setting: years over which the objective ramps linearly to its full level. |
+| objective | objective_persistence | persistent |  |  |  | 'persistent' or years | setting | 2026-12-27 | Setting: 'persistent' keeps the full level once reached; a number of years fades it linearly to zero over that period after the ramp. |
+| objective | objective_cost_to_achieve_pct | 0.2 |  |  |  | share of gross savings | setting | 2026-12-27 | Setting: cost of achieving the savings (programmes, process change, staff, systems), as a share of gross savings, netted off before the sav… |
+| mechanism | utility_share |  | 0.4 | 0.3 | 0.1 | share of savings pool (shared savings earnings) | derived | 2026-10-31 | notebooks/GridDividend_Pennsylvania.ipynb Section 1 UTILITY_SAVINGS_SHARE 0.30; guidance range 0.10-0.40 (low = larger utility share) |
+| mechanism | pool_basis | revenue_requirement |  |  |  | 'revenue_requirement' (the only basis in the laye… | setting | 2026-12-27 | Setting. 'revenue_requirement' = reduction in distribution RR + program surcharges + capacity cost vs BAU, plus value streams in the pool (… |
+| mechanism | fast_start | false |  |  |  | true \| false | setting | 2026-12-27 | Setting (fast start): true makes 2027 the first savings year (programs as core business, flexible MW and efficiency, value streams, plan ri… |
+| mechanism | near_term_ramp_capacity |  |  |  |  | {year: fraction} for 2026-2030, or null | setting | 2026-12-27 | Setting: near-term ramp of the capacity credit (fraction of the credit in each listed year, 2026-2030); null = full credit from the first s… |
+| mechanism | near_term_ramp_programs_mw |  |  |  |  | {year: fraction} for 2026-2030, or null | setting | 2026-12-27 | Setting: near-term programs MW, as the fraction of the way from today's MW to the 2035 target in each listed year (2026-2030), still subjec… |
+| mechanism | near_term_ramp_addressable |  |  |  |  | {year: fraction} for 2026-2030, or null | setting | 2026-12-27 | Setting: near-term ramp of the published plan's addressable shares (replaces the addressable_ramp_years ramp, and scales the growth cap, in… |
+| mechanism | advance_enabled | false |  |  |  | true \| false | setting | 2026-12-27 | Setting (customer dividend advance): true pays customers a level annual bill credit from advance_start_year, financed as a balance and reco… |
+| mechanism | advance_start_year | 2027 |  |  |  | year | setting | 2026-12-27 | Setting: first year of the advance credit. |
+| mechanism | advance_sizing_fraction | 0.5 |  |  |  | fraction | setting | 2026-12-27 | Setting: the advance as a fraction of the sizing scenario's recoverable savings, PV at the financing rate (advance_sizing_basis 'recoverabl… |
+| mechanism | advance_sizing_scenario | Cautious |  |  |  | 'Cautious' \| 'Central' | setting | 2026-12-27 | Setting: the scenario whose customer-savings NPV sizes the advance. Default Cautious. |
+| mechanism | advance_credit_years | 5 |  |  |  | years | setting | 2026-12-27 | Setting: years over which the level credit is paid (the model's choice; not specified in the request). |
+| mechanism | advance_financing | securitized |  |  |  | 'securitized' \| 'utility_regulatory_asset' | setting | 2026-12-27 | Setting: securitized (default) = the balance accrues at advance_securitized_rate (4%), interest paid to bondholders; utility_regulatory_ass… |
+| mechanism | advance_securitized_rate | 0.04 |  |  |  | per year | setting | 2026-12-27 | Setting: financing rate when the advance is securitized. |
+| mechanism | advance_cap | true |  |  |  | true \| false | setting | 2026-12-27 | Setting: recoveries are limited so that customers' net saving in any year (all customers, system level) is never negative: no year's shared… |
+| mechanism | advance_recovery_source | bill_savings |  |  |  | 'bill_savings' \| 'pool' | setting | 2026-12-27 | Setting: bill_savings (default) = recovered through a rider that withholds a share of each year's total customer saving compared with BAU (… |
+| mechanism | advance_sizing_basis | recoverable |  |  |  | 'recoverable' \| 'customer_savings' | setting | 2026-12-27 | Setting: recoverable (default) = size the advance on the sizing scenario's recoverable savings (the recovery base: positive customer saving… |
+| mechanism | customer_allocation | by_sales |  |  |  | 'by_sales' \| 'per_customer' \| 'custom' | setting | 2026-12-27 | Setting: how the customers' share of the shared savings pool is split between residential and non-residential customers. Costs follow the b… |
+| mechanism | custom_residential_share | 0.5 |  |  |  | share (0-1) | setting | 2026-12-27 | Setting: residential share of the pool's customer share under customer_allocation 'custom' (export allocation_sweep uses 0.5). |
+| mechanism | residential_customers | 1311251 |  |  |  | customers | sourced | 2026-12-27 | EIA Form 861, 2025 (PUDL core_eia861__yearly_sales), bundled + delivery-only rows: residential |
+| mechanism | nonresidential_customers | 192768 |  |  |  | customers | derived | 2026-12-27 | EIA Form 861, 2025 (PUDL core_eia861__yearly_sales), bundled + delivery-only rows: commercial, industrial and transportation |
+| roe | roe_delta |  | -0.006 | 0.0 | 0.006 | change in allowed ROE, shared savings vs BAU (0.0… | derived | 2026-10-31 | Illinois CEJA performance-based ratemaking: performance metrics may move the allowed ROE by +/- 20 to 60 basis points, symmetrical (Ameren,… |
+| roe | roe_in_pool | false |  |  |  | count the ROE change inside the shared-savings po… | setting | 2026-12-27 | Model setting |
+| network | band_mode | explicit |  |  |  | 'explicit' = the bands list; 'generated' = n_band… | setting | 2026-12-27 | Model setting |
+| network | bands | [{"name":"Most loaded","capacity_share":0.2,"loading":1.0},… |  |  |  | bands of substation loading, most to least loaded… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3: substation-trans… |
+| network | n_bands | 5 |  |  |  | number of bands (generated mode) | derived | 2026-10-31 | Same count as the explicit bands (quintiles of firm capacity) |
+| network | mean_utilisation |  |  |  |  | capacity-weighted mean starting planning utilisat… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3, Metric (i): subs… |
+| network | utilisation_spread | 0.37 |  |  |  | most minus least loaded band (generated mode; lin… | _VERIFY | 2026-10-31 | Derived from the explicit bands (1.00 - 0.63); the filing reports only the mean and the count of feeders above 100%, so the shape is assume… |
+| network | planning_limit_factor | 0.8 |  |  |  | planning capacity / feeder rating (planning utili… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Metric (iv): planning utilisa… |
+| network | operating_limit |  |  |  |  | operating limit as a multiple of planning capacit… | derived | 2026-10-31 | Derived: the full feeder rating relative to 0.80 x rating (contract reserves ignored) Dominion value used as a proxy until this utility's o… |
+| network | subband_enabled | true |  |  |  | per-utility switch: carve a constrained sub-band… | setting | 2026-12-27 | Model setting |
+| network | subband_load_share | 0.043 |  |  |  | share of network load in the constrained sub-band | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Metric (iv): 82 of ~1,900 fee… |
+| network | subband_utilisation | 1.125 |  |  |  | starting planning utilisation of the constrained… | _VERIFY | 2026-10-31 | Midpoint of the planning limit (1.00) and the operating limit (1.25); the filing gives only the count of feeders above 100%, not their load… |
+| network | upgrade_delay_ordinary_years |  | 0.5 | 1.5 | 3.0 | Upgrade Delay for Interconnection, ordinary new l… | _VERIFY | 2026-10-31 | No Pennsylvania utility timeline found; Pepco Maryland values kept: Maryland PSC, Electric System Planning report under PUA s. 7-802 (Dec 2… |
+| network | upgrade_delay_large_years |  | 2.0 | 3.0 | 6.0 | Upgrade Delay for Interconnection, large loads (d… | _VERIFY | 2026-10-31 | No Pennsylvania utility timeline found; Pepco Maryland values kept: Maryland PSC, Electric System Planning report under PUA s. 7-802 (Dec 2… |
+| network | backlog_clearance_pct |  | 0.06 | 0.2 | 0.33 | share of the outstanding constrained backlog (exi… | _VERIFY | 2026-10-31 | No utility publishes a clearance rate for constrained feeders. Low 6%/yr: Dominion Energy Virginia, Application for approval of large-load… |
+| network | constrained_build_priority | true |  |  |  | constrained areas get build-rate priority: their… | setting | 2026-12-27 | Model setting (overloaded feeders are relieved first for reliability) |
+| network | planning_headroom |  | 0.05 | 0.1 | 0.15 | firm network capacity above network peak, share | _VERIFY | 2026-10-31 | No published system-wide figure. Con Edison publishes feeder hosting/load-capacity maps (coned.com/en/business-partners/hosting-capacity);… |
+| network | reinforcement_lead_years |  | 2 | 3 | 5 | years from order to in service | _VERIFY | 2026-10-31 | Assumption: distribution feeder and substation reinforcement typically takes 2-5 years |
+| network | max_build_pct |  | 0.02 | 0.035 | 0.05 | maximum reinforcement ordered per year, share of… | _VERIFY | 2026-10-31 | Assumption (supply chain, outages, crews) |
+| network | seed_pipeline | derived |  |  |  | projects under way at 2026: 'derived' = the next… | derived | 2026-10-31 | Model calibration; no utility publishes its in-flight distribution capacity pipeline in MW |
+| network | constrained_loading | 1.0 |  |  |  | loading above which a band counts as constrained | sourced | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3: substation-trans… |
+| network | flex_targeting_enabled | false |  |  |  | site flexible headroom first in bands above their… | setting | 2026-12-27 | Model setting (policy lever: locational targeting of flexibility) |
+| network | flex_targeting_share | 1.0 |  |  |  | maximum share of flexible headroom sited in bands… | setting | 2026-12-27 | Model setting (policy lever) |
+| bau_plan | basis | published_plan |  |  |  | 'published_plan' \| 'model' | setting | 2026-10-31 | Setting. 'published_plan': BAU distribution capex follows the utility's published capital plan, and the network model estimates how much of… |
+| bau_plan | plan_years | [2026,2027,2028,2029,2030] |  |  |  | years | derived | 2026-12-27 | Years covered by the published plan (see plan_dist_capex_m). |
+| bau_plan | plan_dist_capex_m | [1100,1025,900,875,925] |  |  |  | $M nominal per year (distribution) | sourced | 2026-12-27 | PPL Q3 2026 Investor Update (6 Nov 2026), PPL Electric capital plan: distribution $1,100M / $1,025M / $900M / $875M / $925M (2026-2030). Pu… |
+| bau_plan | beyond_path | taper |  |  |  | 'continue' \| 'taper' \| 'policy' | setting | 2026-10-31 | Setting. Distribution capex beyond the plan horizon: 'continue' = plan CAGR; 'taper' = growth tapers linearly from the plan CAGR to load gr… |
+| bau_plan | taper_year |  | 2032 | 2035 | 2040 | year | setting | 2026-10-31 | Setting: year by which capex growth has tapered to load growth (taper path). |
+| bau_plan | category_shares | [0.2584,0.5304,0.083,0.1282] |  |  |  | shares of distribution capex: growth, replacement… | _VERIFY | 2026-12-27 | Proxy: RG&E's 2026 split (growth 25.8%, replacement 53.0%, grid modernisation 8.3%, other 12.8%; NYSEG/RG&E Q1 2026 variance report), as fo… |
+| bau_plan | addressable_growth |  | 0.5 | 0.8 | 1.0 | share of growth-driven capex | setting | 2026-10-31 | Setting. Cap on the share of the plan's growth-driven capex that flexibility, efficiency and better planning could defer; the share actuall… |
+| bau_plan | addressable_replacement |  | 0.1 | 0.2 | 0.3 | share of asset-replacement capex | setting | 2026-10-31 | Setting: share of asset-replacement capex right-sized when assets are replaced (smaller transformers, cables and substation equipment where… |
+| bau_plan | addressable_gridmod |  | 0.0 | 0.05 | 0.1 | share of grid modernisation / resilience capex | setting | 2026-10-31 | Setting: share of grid modernisation and resilience capex that better planning could avoid or right-size (most of it is reliability-driven… |
+| bau_plan | addressable_other | 0.0 |  |  |  | share of other capex | setting | 2026-10-31 | Setting: other capex (public works relocations, environmental, compliance, safety) is not addressable. |
+| bau_plan | addressable_ramp_years | 5 |  |  |  | years | setting | 2026-10-31 | Setting: years from the transition year over which right-sizing of replacement, grid modernisation and other capex ramps in (programmes and… |
+| bau_plan | transmission_plan_years | [2025,2026,2027,2028,2029,2030] |  |  |  | years | derived | 2026-12-27 | Years of the published transmission rate base path. |
+| bau_plan | transmission_plan_rate_base_m | [6200,6700,7400,8000,8800,9500] |  |  |  | $M (end of year) | sourced | 2026-12-27 | PPL Q3 2026 Investor Update (6 Nov 2026), PPL Electric capital plan: year-end transmission rate base $6.7B / $7.4B / $8.0B / $8.8B / $9.5B… |
+| bau_plan | link_growth_to_load | false |  |  |  | true \| false | setting | 2026-12-27 | Setting: off for PPL. The link divides by the plan's core load growth, which is close to zero here (0.05% a year), so any faster load path… |
+| bau_plan | plan_load_growth | 0.0005 |  |  |  | per year (summer peak) | _VERIFY | 2026-12-27 | Derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), Appendix D: PPL peak growth 2025-2030 less industrial load g… |
+| bau_plan | electrification_pace | utility_forecast |  |  |  | 'utility_forecast' \| 'state_policy' | setting | 2026-11-01 | Setting (electrification pace). 'utility_forecast' (central): BAU load is calibrated to the load forecast behind the utility's published pl… |
+| large_load | mw_start | 300.0 |  |  |  | MW energised in 2026 | sourced | 2026-12-27 | PPL Q3 2026 Investor Update: about 300 MW energised, contracted to ramp to 2 GW |
+| large_load | path_mw_added |  | {"2027":0} | {"2027":1425,"2028":3786,"2029":5846,"2030":6981,"2032":8200} | {"2027":1425,"2028":3800,"2029":7500,"2030":10000,"2031":11100} | MW added since 2026, by year (linear between year… | _VERIFY | 2026-12-27 | MW added since 2026. Low none. Central: growth of PPL's own filed peak, 8,170 MW (2026) to 9,595 / 11,956 / 14,016 / 15,151 MW (2027-2030;… |
+| large_load | load_factor | 0.85 |  |  |  | share | _VERIFY | 2026-12-27 | Assumption, consistent with the industrial sales and peak growth in the utility forecasts filed with the PUC (PA PUC, Electric Power Outloo… |
+| large_load | distribution_connected_share | 0.0 |  |  |  | share of large-load MW | sourced | 2026-12-27 | Rate Schedule LP-6 (50 MW and above) is served at transmission voltage (settlement, Docket R-2025-3057164) |
+| large_load | transmission_cost_treatment | shared |  |  |  | 'shared' \| 'direct' | setting | 2026-12-27 | Setting. shared = today's tariffs: large loads take their peak-load share of the transmission revenue requirement. 'direct' is a named sens… |
+| large_load | tx_large_load_capex_share |  | 0.25 | 0.5 | 0.75 | share of growth in transmission rate base paid by… | _VERIFY | 2026-12-27 | Assumption. The petition gives no split (PPL Electric petition for a large-load transmission rider (CPTR), Docket P-2026-3065185, 14 Sep 20… |
+| capacity_carve_out | capacity_carve_out | {"parents":[{"line":"generation","share":1.0}],"price_usd_p… |  |  |  | inputs to $/month (see method) | _VERIFY | 2026-12-27 | Price: PPL zone 2026/27 BRA $329.17/MW-day. Peak and residential share of sales: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030… |
+
+**PPL: earlier-model fields** (top level of the JSON; status `_VERIFY` where a `_..._VERIFY` note precedes the field, otherwise untagged).
+
+| Field | Value | Status | Note |
+|---|---|---|---|
+| residential_kwh_month | 1000 | – | WIRES-ONLY: transmission is FERC formula-rate base, billed by the Transmission Service Charge in the supply section.  |
+| rate_base_start_m | 4900 | _VERIFY | PPL Q4 2025 Investor Update: year-end 2025 distribution rate base $4.9B. The July 2026 settlement states no rate base. |
+| annual_capex_m | 965 | – | PPL Q3 2026 Investor Update (6 Nov 2026): PPL Electric distribution capex $1,100M (2026), $1,025M (2027), $900M (2028), $875M (2029), $925M… |
+| total_revenue_m | 3608 | _VERIFY | Derived. Distribution base revenue at the July 2026 rates: $1,281.6M (Docket R-2025-3057164 settlement, Appendix C proof of revenue; $1,006… |
+| roe | 0.1005 | _VERIFY | PUC equity return for the electric Distribution System Improvement Charge (DSIC), 10.05% effective 27 Aug 2026 (PPL Q3 2026 Investor Update… |
+| equity_ratio | 0.56 | – | PPL Q3 2026 Investor Update: PPL Electric equity ratio 56% (2025); FERC Form 1 2025: 56.2%. The settlement states no capital structure. |
+| electric_customers | 1495756 | – | PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026): 1,495,756 customers (2025) |
+| peak_demand_mw | 7557 | – | PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026): PPL 2025 summer peak 7,557 MW. Treated as the core peak: PPL's own fo… |
+| annual_energy_gwh | 37032 | – | PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026): 2025 sales 37,032 GWh (residential 14,685; commercial 13,966; industr… |
+| delivery_rate_kwh | 0.04782 | – | Rate RS. The published distribution charge folds in program and storm riders; delivery_rate_kwh is the base charge only. |
+| supply_rate_kwh | 0.13459 | – | Generation + transmission charges of the starting bill. |
+| basic_charge_month | 15.0 | – |  |
+| delivery_share_rr | 0.3552 | _VERIFY | Derived: distribution base revenue $1,281.6M / total_revenue_m $3,608M = 0.3552. |
+| property_tax_rate | 0.00045 | – | FERC Form 1 2025, page 262: property and public utility realty taxes $6.76M / net utility plant $15,076M = 0.045%. Pennsylvania utilities p… |
+| income_tax_rate_combined | 0.2692 | – | Derived: federal 21% + Pennsylvania corporate net income tax 7.49% (tax year 2026, Act 53 of 2022 schedule) x (1 - 0.21) = 26.92%. Recorded… |
+| dc_load_growth_annual | 0.0 | – |  |
+| dc_load_mw_start | 0 | – | Zero by design: data centres and similar loads are in forward_assumptions.large_load, outside the core load path. |
+| dc_load_growth_rate | 0.0 | – |  |
+| dc_distribution_share | 0.25 | – |  |
+| dc_flexibility_share | 0.2 | – |  |
+| der_storage_mw_start | 0 | _VERIFY | No distribution-connected storage enrolled with the utility was located; 0 MW. |
+| ev_territory_share | 0.236 | _VERIFY | Share of Pennsylvania residential customers (EIA-861 2025: 1,311,251 of 5,565,993), applied to statewide EVs. No county-level match to the… |
+| ev_managed_charging_pct_bau | 0.05 | _VERIFY | Placeholder 5% (Pepco MD value). No Pennsylvania enrolment figure was located: PPL's EV charging pilot had 137 participants in program year… |
+| nws_eligible_capex_share_start | 0.18 | _VERIFY | Pepco MD proxy (18% rising to 30%). No split of capex by driver was located. |
+| nws_eligible_capex_share_max | 0.3 | _VERIFY | No feeder-loading data located; Dominion's grid-utilization filing is the proxy. |
+| dist_upgrade_cost_per_mw | 2.2 | _VERIFY | Pepco MD proxy, $2.2M/MW (White Flint range $1.74-3.08M/MW). |
+| residential_sales_share | 0.3987 | – | EIA Form 861, 2025 (PUDL core_eia861__yearly_sales), bundled + delivery-only rows: residential sales 14,822,647 of 37,177,053 MWh; resident… |
+| residential_customer_share | 0.8718 | – |  |
+
 ## Look-back module (2021-2026)
 
 Figures in `utilities/<utility>_lookback.json` (engine/lookback.py; METHODOLOGY section 12). They are not inputs to the forward model and are not counted above.
@@ -1449,6 +1920,8 @@ Figures in `utilities/<utility>_lookback.json` (engine/lookback.py; METHODOLOGY 
 | PepcoMD | 91 | 56 | 14 | 2 | 163 |
 | EversourceCT | 99 | 38 | 28 | 13 | 178 |
 | UI_CT | 88 | 36 | 33 | 2 | 159 |
+| PECO | 93 | 42 | 17 | 2 | 154 |
+| PPL | 91 | 41 | 9 | 2 | 143 |
 
 ### ConEd: look-back
 
@@ -2654,3 +3127,310 @@ Figures in `utilities/<utility>_lookback.json` (engine/lookback.py; METHODOLOGY 
 | class_allocation | residential_share_of_sales | 0.4273 | share | derived | EIA Form 861, 2023, CT: residential / total retail sales, Parts A + C |
 | class_allocation | customer_charge_before |  | None | _VERIFY | Not located |
 | class_allocation | customer_charge_after |  | None | _VERIFY | Not located |
+
+### PECO: look-back
+
+| Block | Figure | Value | Unit | Status | Source |
+|---|---|---|---|---|---|
+| bill | 2021/categories/distribution_base |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/distribution_rider |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/program_surcharge |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/supply_energy |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/capacity |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/transmission |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/taxes_and_fees |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/unitemised/delivery | 50.45 | $/month | derived | Derived: EIA Form 861, 2021, PECO residential average revenue per kWh x 700 kWh (Part C delivery-only revenue per kWh) |
+| bill | 2021/unitemised/supply | 37.74 | $/month | derived | Derived: EIA Form 861, 2021, PECO residential average revenue per kWh x 700 kWh (Part A bundled minus Part C delivery-only) |
+| bill | 2021/total | 88.19 | $/month | derived | Derived: EIA Form 861, 2021, PECO residential average revenue per kWh x 700 kWh (Part A bundled) |
+| bill | eia_series/2021/bundled_cents_kwh | 12.598 | cents/kWh nominal | derived | EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service) |
+| bill | eia_series/2021/delivery_only_cents_kwh | 7.2068 | cents/kWh nominal | derived | EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: cu… |
+| bill | eia_series/2021/total_retail_mwh | 36374874.0 | MWh | sourced | EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C |
+| bill | eia_series/2021/residential_mwh_share | 0.3931 | share | derived | EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C |
+| bill | eia_series/2022/bundled_cents_kwh | 14.3825 | cents/kWh nominal | derived | EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service) |
+| bill | eia_series/2022/delivery_only_cents_kwh | 8.0312 | cents/kWh nominal | derived | EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: cu… |
+| bill | eia_series/2022/total_retail_mwh | 36620968.0 | MWh | sourced | EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C |
+| bill | eia_series/2022/residential_mwh_share | 0.3896 | share | derived | EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C |
+| bill | eia_series/2023/bundled_cents_kwh | 16.1757 | cents/kWh nominal | derived | EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service) |
+| bill | eia_series/2023/delivery_only_cents_kwh | 8.5177 | cents/kWh nominal | derived | EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: cu… |
+| bill | eia_series/2023/total_retail_mwh | 34870804.0 | MWh | sourced | EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C |
+| bill | eia_series/2023/residential_mwh_share | 0.3818 | share | derived | EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C |
+| bill | eia_series/2024/bundled_cents_kwh | 16.1641 | cents/kWh nominal | derived | EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service) |
+| bill | eia_series/2024/delivery_only_cents_kwh | 9.584 | cents/kWh nominal | derived | EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: cu… |
+| bill | eia_series/2024/total_retail_mwh | 35411743.0 | MWh | sourced | EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C |
+| bill | eia_series/2024/residential_mwh_share | 0.3903 | share | derived | EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C |
+| bill | eia_series/2025/bundled_cents_kwh | 18.016 | cents/kWh nominal | derived | EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service) |
+| bill | eia_series/2025/delivery_only_cents_kwh | 10.49 | cents/kWh nominal | derived | EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: cu… |
+| bill | eia_series/2025/total_retail_mwh | 36208376.0 | MWh | sourced | EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C |
+| bill | eia_series/2025/residential_mwh_share | 0.3893 | share | derived | EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C |
+| bill | line_items_start/lines[0] | 10.51 | $/month | sourced | Pennsylvania utility rate comparison, May 2022 (filed with the Kentucky PSC): PECO fixed charge $10.51 a month |
+| bill | line_items_start/lines[1] | 0.067561 | $/kWh | _VERIFY | Derived: PA PUC press release, 18 November 2021 (Docket R-2021-3024601): 700 kWh residential bill rises from $100.29 to $106.95, less the f… |
+| bill | line_items_start/lines[2] | 0.07021 | $/kWh | sourced | PECO residential Price to Compare table, December 2021 to February 2022: 7.021 cents/kWh (transmission included) |
+| rr_bridge | scope/jurisdiction_share/2021 | 1.0 | share | sourced | All electric distribution is in Pennsylvania |
+| rr_bridge | scope/jurisdiction_share/2025 | 1.0 | share | sourced | All electric distribution is in Pennsylvania |
+| rr_bridge | allowed_return/2021/roe | 0.1005 | share | _VERIFY | Proxy: PA PUC benchmark equity return for the electric DSIC, 10.05% (PPL Q3 2026 Investor Update; FirstEnergy 2026 FactBook). Not an author… |
+| rr_bridge | allowed_return/2021/equity_ratio | 0.537 | share | derived | Derived: FERC Form 1 2021 (PUDL): proprietary capital / (proprietary capital + long-term debt) |
+| rr_bridge | allowed_return/2021/cost_of_debt | 0.0367 | share | derived | Derived: FERC Form 1 2021 (PUDL): interest on long-term debt and associated-company debt / long-term debt |
+| rr_bridge | allowed_return/2025/roe | 0.1005 | share | _VERIFY | Proxy: PA PUC benchmark equity return for the electric DSIC, 10.05% (PPL Q3 2026 Investor Update; FirstEnergy 2026 FactBook). Not an author… |
+| rr_bridge | allowed_return/2025/equity_ratio | 0.536 | share | derived | Derived: FERC Form 1 2025 (PUDL): proprietary capital / (proprietary capital + long-term debt) |
+| rr_bridge | allowed_return/2025/cost_of_debt | 0.0403 | share | derived | Derived: FERC Form 1 2025 (PUDL): interest on long-term debt and associated-company debt / long-term debt |
+| rr_bridge | form1/2021/dep_common | 41.41 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2021/dep_distribution | 158.588 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2021/dep_general | 21.214 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2021/dep_intangible | 18.14 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2021/dep_total | 266.851 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2021/dep_transmission | 27.499 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2021/income_taxes | 53.586 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched11… |
+| rr_bridge | form1/2021/net_adit | -1723.913 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base, stable release,… |
+| rr_bridge | form1/2021/net_plant_total_company | 11119.892 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, page 200 (Summary of Utility Plant), net utility plant, total of all departments, via PUDL core_fer… |
+| rr_bridge | form1/2021/net_working_capital | 251.314 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base, stable release,… |
+| rr_bridge | form1/2021/np_distribution | 5913.756 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending… |
+| rr_bridge | form1/2021/np_general | 207.961 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending… |
+| rr_bridge | form1/2021/np_intangible | 225.913 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending… |
+| rr_bridge | form1/2021/np_production | 0.0 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending… |
+| rr_bridge | form1/2021/np_transmission | 1231.08 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending… |
+| rr_bridge | form1/2021/om_admin_general | 173.123 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2021/om_ag_employee_pensions_benefits | 26.55 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, electric O&M account 926 (employee pensions and benefits, inside administrative and general), via P… |
+| rr_bridge | form1/2021/om_customer_accounts | 119.669 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2021/om_customer_service | 70.577 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2021/om_distribution | 358.282 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2021/om_production | 744.706 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2021/om_purchased_power | 743.752 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2021/om_regional_market | 0.032 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2021/om_sales | 0.75 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2021/om_transmission | 209.297 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2021/operating_revenues | 2657.953 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched11… |
+| rr_bridge | form1/2021/property_tax_total_company | 17.924 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, page 262 (Taxes Accrued, Prepaid and Charged During Year), taxes charged, all utility departments:… |
+| rr_bridge | form1/2021/taxes_other_than_income | 174.067 | $M nominal | sourced | FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched11… |
+| rr_bridge | form1/2025/dep_common | 48.517 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2025/dep_distribution | 252.579 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2025/dep_general | 15.416 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2025/dep_intangible | 0.0 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2025/dep_total | 357.116 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2025/dep_transmission | 40.605 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sche… |
+| rr_bridge | form1/2025/income_taxes | 25.857 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched11… |
+| rr_bridge | form1/2025/net_adit | -1870.006 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base, stable release,… |
+| rr_bridge | form1/2025/net_plant_total_company | 15932.362 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, page 200 (Summary of Utility Plant), net utility plant, total of all departments, via PUDL core_fer… |
+| rr_bridge | form1/2025/net_working_capital | 157.667 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base, stable release,… |
+| rr_bridge | form1/2025/np_distribution | 8945.566 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending… |
+| rr_bridge | form1/2025/np_general | 125.07 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending… |
+| rr_bridge | form1/2025/np_intangible | 7.077 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending… |
+| rr_bridge | form1/2025/np_production | 0.0 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending… |
+| rr_bridge | form1/2025/np_transmission | 1550.742 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending… |
+| rr_bridge | form1/2025/om_admin_general | 236.708 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2025/om_ag_employee_pensions_benefits | 30.109 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, electric O&M account 926 (employee pensions and benefits, inside administrative and general), via P… |
+| rr_bridge | form1/2025/om_customer_accounts | 189.857 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2025/om_customer_service | 104.186 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2025/om_distribution | 400.001 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2025/om_production | 1220.704 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2025/om_purchased_power | 1133.435 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2025/om_regional_market | 0.058 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2025/om_sales | 0.854 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2025/om_transmission | 285.912 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched3… |
+| rr_bridge | form1/2025/operating_revenues | 3827.875 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched11… |
+| rr_bridge | form1/2025/property_tax_total_company | 19.25 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, page 262 (Taxes Accrued, Prepaid and Charged During Year), taxes charged, all utility departments:… |
+| rr_bridge | form1/2025/taxes_other_than_income | 231.558 | $M nominal | sourced | FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched11… |
+| rr_bridge | step_2026 | 64.0 | $M a year | derived | PA PUC Docket R-2024-3046931: the one-time $64M credit ended on 1 January 2026, so the 2024 increase rises from $290M to $354M. No new 2026… |
+| rr_bridge | property_tax_attribution/ratio/2021 | 0.00161189 | share of net plant a year | derived | Derived: Form 1 2021 property_tax_total_company / net_plant_total_company (both in rr_bridge.form1) |
+| rr_bridge | property_tax_attribution/ratio/2025 | 0.00120823 | share of net plant a year | derived | Derived: Form 1 2025 property_tax_total_company / net_plant_total_company (both in rr_bridge.form1) |
+| rr_bridge | om_normalisation/non_service_benefits_electric/2021 | 0.0 | $M nominal | setting | Check: Form 1 account 926 is 26.6 (2021) and 30.1 (2025) $M; not credit-driven, so no normalisation is applied |
+| rr_bridge | om_normalisation/non_service_benefits_electric/2025 | 0.0 | $M nominal | setting | Check: Form 1 account 926 is 26.6 (2021) and 30.1 (2025) $M; not credit-driven, so no normalisation is applied |
+| supply_side | capacity_prices/pjm[2021/2022] | 165.73 | $/MW-day (UCAP) | derived | PJM 2021/2022 BRA Report (May 2018); shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2022/2023] | 97.86 | $/MW-day (UCAP) | derived | PJM 2022/2023 BRA Report (May 2021); shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2023/2024] | 49.49 | $/MW-day (UCAP) | derived | PJM 2023/2024 BRA Report (June 2022); shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2024/2025] | 53.6 | $/MW-day (UCAP) | derived | PJM 2024/2025 BRA Report (Dec 2022); shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2025/2026] | 269.92 | $/MW-day (UCAP) | sourced | PJM 2025/2026 BRA Report; shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2026/2027] | 329.17 | $/MW-day (UCAP) | sourced | PJM 2026/2027 BRA Report; shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2027/2028] | 333.44 | $/MW-day (UCAP) | sourced | PJM 2027/2028 BRA Report; shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2028/2029] | 325.0 | $/MW-day (UCAP) | sourced | PJM 2028/2029 BRA Report; shared/capacity_markets/PJM.json bra_history |
+| supply_side | energy_supply_cents_kwh[2021] | 5.3912 | cents/kWh nominal | derived | EIA Form 861, 2021, PECO (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part… |
+| supply_side | energy_supply_cents_kwh[2022] | 6.3513 | cents/kWh nominal | derived | EIA Form 861, 2022, PECO (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part… |
+| supply_side | energy_supply_cents_kwh[2023] | 7.658 | cents/kWh nominal | derived | EIA Form 861, 2023, PECO (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part… |
+| supply_side | energy_supply_cents_kwh[2024] | 6.5801 | cents/kWh nominal | derived | EIA Form 861, 2024, PECO (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part… |
+| supply_side | energy_supply_cents_kwh[2025] | 7.526 | cents/kWh nominal | derived | EIA Form 861, 2025, PECO (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part… |
+| supply_side | transmission[2022] | 159.022702 | $M a year, zonal revenue requirement | sourced | PJM Network Integration Transmission Service rates, January 2022 |
+| supply_side | transmission[2026] | 247.5 | $M a year, zonal revenue requirement | sourced | PJM Network Integration Transmission Service rates, June 2026 |
+| supply_side | transmission[2022] | 19.517 | $/kW-year, zone rate | sourced | PJM Network Integration Transmission Service rates, January 2022 |
+| supply_side | transmission[2026] | 29.542 | $/kW-year, zone rate | sourced | PJM Network Integration Transmission Service rates, June 2026 |
+| supply_side | transmission[2024] | 0.00858 | $/kWh, residential Transmission Service… | sourced | PECO tariff, December 2024 |
+| supply_side | transmission[2026] | 0.009957 | $/kWh, residential Transmission Service… | derived | utilities/PECO.json starting_bill (December 2026) |
+| supply_side | transmission[2021] |  | None | _VERIFY | Not located: PECO residential Transmission Service Charge in 2021 |
+| proceedings | filed | 2021-03-30 | date | sourced | PA PUC order and press release, Docket R-2021-3024601 (18 Nov 2021) |
+| proceedings | decided | 2021-11-18 | date | sourced | PA PUC order and press release, Docket R-2021-3024601 (18 Nov 2021) |
+| proceedings | revenue_requested_m | 246.0 | $M a year | sourced | PA PUC order and press release, Docket R-2021-3024601 (18 Nov 2021) |
+| proceedings | revenue_approved_m | 132.0 | $M a year | sourced | PA PUC order and press release, Docket R-2021-3024601 (18 Nov 2021): $132M net; $35.7M of DSIC revenue rolled into base rates |
+| proceedings | roe_requested |  | share | _VERIFY | Not located: requested ROE |
+| proceedings | roe_granted |  | share | sourced | Settlement states no return on equity (black-box settlement) |
+| proceedings | comparison/requested_m | 246.0 | $M a year (nominal) | derived | Derived from revenue_requested_m of R-2021-3024601 |
+| proceedings | comparison/approved_m | 132.0 | $M a year (nominal) | derived | Derived from revenue_approved_m of R-2021-3024601 |
+| proceedings | filed | 2024-03-28 | date | sourced | PA PUC opinion and order, Docket R-2024-3046931 (12 Dec 2024), https://www.puc.pa.gov/pcdocs/1851331.pdf |
+| proceedings | decided | 2024-12-12 | date | sourced | PA PUC opinion and order, Docket R-2024-3046931 (12 Dec 2024), https://www.puc.pa.gov/pcdocs/1851331.pdf |
+| proceedings | revenue_requested_m | 464.0 | $M a year | sourced | PA PUC opinion and order, Docket R-2024-3046931 (12 Dec 2024), https://www.puc.pa.gov/pcdocs/1851331.pdf |
+| proceedings | revenue_approved_m | 354.0 | $M a year | sourced | PA PUC opinion and order, Docket R-2024-3046931 (12 Dec 2024), https://www.puc.pa.gov/pcdocs/1851331.pdf: approximately $354 million, exclu… |
+| proceedings | roe_requested | 0.1095 | share | sourced | Exelon Form 10-Q, Q3 2024, pending distribution base rate case table (SEC XBRL R44) |
+| proceedings | roe_granted |  | share | sourced | Settlement states no return on equity (black-box settlement) |
+| proceedings | comparison/requested_m | 464.0 | $M a year (nominal) | derived | Derived from revenue_requested_m of R-2024-3046931 |
+| proceedings | comparison/approved_m | 354.0 | $M a year (nominal) | derived | Derived from revenue_approved_m of R-2024-3046931 |
+| proceedings | filed | 2026-03-30 | date | sourced | Exelon Q1 and Q2 2026 earnings decks; PA PUC Docket R-2026-3060859 |
+| proceedings | decided | 2026-04-30 | date | sourced | Exelon Q1 and Q2 2026 earnings decks; PA PUC Docket R-2026-3060859 |
+| proceedings | revenue_requested_m | 429.0 | $M a year | sourced | Exelon Q1 and Q2 2026 earnings decks; PA PUC Docket R-2026-3060859 |
+| proceedings | revenue_approved_m |  | $M a year | sourced | None: PECO withdrew the filing on 16 April 2026; the docket closed on 30 April 2026 |
+| proceedings | roe_requested |  | share | _VERIFY | Not located: requested ROE |
+| proceedings | roe_granted |  | share | sourced | None: the filing was withdrawn |
+| proceedings | comparison/requested_m | 429.0 | $M a year (nominal) | derived | Derived from revenue_requested_m of R-2026-3060859 |
+| proceedings | comparison/approved_m |  | $M a year (nominal) | _VERIFY | None: the filing was withdrawn |
+| class_allocation | residential_share_of_increase |  | share | _VERIFY | Not located: class allocation of the settled increase |
+| class_allocation | residential_share_of_sales | 0.3931 | share | derived | EIA Form 861, 2021, PA part: residential / total retail sales, Parts A + C |
+| class_allocation | customer_charge_before |  | $/month | _VERIFY | Not located: Rate R fixed charge before January 2022 |
+| class_allocation | customer_charge_after | 10.51 | $/month | sourced | Pennsylvania utility rate comparison, May 2022 (filed with the Kentucky PSC) |
+| class_allocation | residential_share_of_increase |  | share | _VERIFY | Not located: class allocation of the settled increase |
+| class_allocation | residential_share_of_sales | 0.3903 | share | derived | EIA Form 861, 2024, PA part: residential / total retail sales, Parts A + C |
+| class_allocation | customer_charge_before | 10.54 | $/month | sourced | PECO tariff, December 2024, Rate R |
+| class_allocation | customer_charge_after | 11.29 | $/month | sourced | PECO tariff, January 2025, Rate R (+$0.75; +$3.78 requested) |
+
+### PPL: look-back
+
+| Block | Figure | Value | Unit | Status | Source |
+|---|---|---|---|---|---|
+| bill | 2021/categories/distribution_base |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/distribution_rider |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/program_surcharge |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/supply_energy |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/capacity |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/transmission |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/categories/taxes_and_fees |  | $/month | _VERIFY | Not itemised on the EIA-861 basis; see bill.line_items_start |
+| bill | 2021/unitemised/delivery | 56.75 | $/month | derived | Derived: EIA Form 861, 2021, PPL residential average revenue per kWh x 1000 kWh (Part C delivery-only revenue per kWh) |
+| bill | 2021/unitemised/supply | 79.14 | $/month | derived | Derived: EIA Form 861, 2021, PPL residential average revenue per kWh x 1000 kWh (Part A bundled minus Part C delivery-only) |
+| bill | 2021/total | 135.9 | $/month | derived | Derived: EIA Form 861, 2021, PPL residential average revenue per kWh x 1000 kWh (Part A bundled) |
+| bill | eia_series/2021/bundled_cents_kwh | 13.5897 | cents/kWh nominal | derived | EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service) |
+| bill | eia_series/2021/delivery_only_cents_kwh | 5.6754 | cents/kWh nominal | derived | EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: cu… |
+| bill | eia_series/2021/total_retail_mwh | 37003434.0 | MWh | sourced | EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C |
+| bill | eia_series/2021/residential_mwh_share | 0.3985 | share | derived | EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C |
+| bill | eia_series/2022/bundled_cents_kwh | 16.8594 | cents/kWh nominal | derived | EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service) |
+| bill | eia_series/2022/delivery_only_cents_kwh | 5.6929 | cents/kWh nominal | derived | EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: cu… |
+| bill | eia_series/2022/total_retail_mwh | 37590363.0 | MWh | sourced | EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C |
+| bill | eia_series/2022/residential_mwh_share | 0.3988 | share | derived | EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C |
+| bill | eia_series/2023/bundled_cents_kwh | 19.546 | cents/kWh nominal | derived | EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service) |
+| bill | eia_series/2023/delivery_only_cents_kwh | 6.3012 | cents/kWh nominal | derived | EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: cu… |
+| bill | eia_series/2023/total_retail_mwh | 35706872.0 | MWh | sourced | EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C |
+| bill | eia_series/2023/residential_mwh_share | 0.3835 | share | derived | EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C |
+| bill | eia_series/2024/bundled_cents_kwh | 16.9901 | cents/kWh nominal | derived | EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service) |
+| bill | eia_series/2024/delivery_only_cents_kwh | 6.1448 | cents/kWh nominal | derived | EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: cu… |
+| bill | eia_series/2024/total_retail_mwh | 36623946.0 | MWh | sourced | EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C |
+| bill | eia_series/2024/residential_mwh_share | 0.3885 | share | derived | EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C |
+| bill | eia_series/2025/bundled_cents_kwh | 18.5988 | cents/kWh nominal | derived | EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service) |
+| bill | eia_series/2025/delivery_only_cents_kwh | 6.5077 | cents/kWh nominal | derived | EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: cu… |
+| bill | eia_series/2025/total_retail_mwh | 37177053.0 | MWh | sourced | EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C |
+| bill | eia_series/2025/residential_mwh_share | 0.3987 | share | derived | EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C |
+| bill | line_items_start/lines[0] | 14.09 | $/month | derived | PPL Electric tariff, Electric Pa. P.U.C. No. 201, Supplement No. 313 (Rate RS, effective 1 April 2021): $18.68 less Smart Meter Rider Phase… |
+| bill | line_items_start/lines[1] | 4.52 | $/month | sourced | PPL Electric tariff, Electric Pa. P.U.C. No. 201, Supplement No. 313 (Rate RS, effective 1 April 2021) |
+| bill | line_items_start/lines[2] | 0.07 | $/month | sourced | PPL Electric tariff, Electric Pa. P.U.C. No. 201, Supplement No. 313 (Rate RS, effective 1 April 2021) |
+| bill | line_items_start/lines[3] | 0.03534 | $/kWh | derived | PPL Electric tariff, Electric Pa. P.U.C. No. 201, Supplement No. 313 (Rate RS, effective 1 April 2021): 4.320 cents less the riders inside… |
+| bill | line_items_start/lines[4] | 3e-05 | $/kWh | sourced | PPL Electric tariff, Electric Pa. P.U.C. No. 201, Supplement No. 313 (Rate RS, effective 1 April 2021) |
+| bill | line_items_start/lines[5] | 0.00129 | $/kWh | sourced | PPL Electric tariff, Electric Pa. P.U.C. No. 201, Supplement No. 313 (Rate RS, effective 1 April 2021) |
+| bill | line_items_start/lines[6] | 0.00654 | $/kWh | sourced | PPL Electric tariff, Electric Pa. P.U.C. No. 201, Supplement No. 313 (Rate RS, effective 1 April 2021) |
+| bill | line_items_start/lines[7] | 0.1238 | $/month | derived | PPL Electric tariff, Electric Pa. P.U.C. No. 201, Supplement No. 313 (Rate RS, effective 1 April 2021): 0.20% of $61.88 distribution charges |
+| bill | line_items_start/lines[8] | -4.3316 | $/month | derived | PPL Electric tariff, Electric Pa. P.U.C. No. 201, Supplement No. 313 (Rate RS, effective 1 April 2021): -7.00% of $61.88 distribution charg… |
+| bill | line_items_start/lines[9] | 0.02591 | $/kWh | sourced | PPL Electric tariff, Electric Pa. P.U.C. No. 201, Supplement No. 313 (Rate RS, effective 1 April 2021) |
+| bill | line_items_start/lines[10] | 0.04726 | $/kWh | sourced | PPL Electric tariff, Electric Pa. P.U.C. No. 201, Supplement No. 313 (Rate RS, effective 1 April 2021) |
+| rr_bridge | scope/jurisdiction_share/2021 | 1.0 | share | sourced | All electric distribution is in Pennsylvania |
+| rr_bridge | scope/jurisdiction_share/2025 | 1.0 | share | sourced | All electric distribution is in Pennsylvania |
+| rr_bridge | allowed_return/2021/roe | 0.1005 | share | _VERIFY | Proxy: PA PUC benchmark equity return for the electric DSIC, 10.05% (PPL Q3 2026 Investor Update; FirstEnergy 2026 FactBook). Not an author… |
+| rr_bridge | allowed_return/2021/equity_ratio | 0.56 | share | derived | Derived: FERC Form 1 2021 (PUDL): proprietary capital / (proprietary capital + long-term debt) |
+| rr_bridge | allowed_return/2021/cost_of_debt | 0.0351 | share | derived | Derived: FERC Form 1 2021 (PUDL): interest on long-term debt and associated-company debt / long-term debt |
+| rr_bridge | allowed_return/2025/roe | 0.1005 | share | _VERIFY | Proxy: PA PUC benchmark equity return for the electric DSIC, 10.05% (PPL Q3 2026 Investor Update; FirstEnergy 2026 FactBook). Not an author… |
+| rr_bridge | allowed_return/2025/equity_ratio | 0.562 | share | derived | Derived: FERC Form 1 2025 (PUDL): proprietary capital / (proprietary capital + long-term debt) |
+| rr_bridge | allowed_return/2025/cost_of_debt | 0.0446 | share | derived | Derived: FERC Form 1 2025 (PUDL): interest on long-term debt and associated-company debt / long-term debt |
+| rr_bridge | form1/2021/dep_distribution | 157.764 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciati… |
+| rr_bridge | form1/2021/dep_general | 55.864 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciati… |
+| rr_bridge | form1/2021/dep_intangible | 60.356 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciati… |
+| rr_bridge | form1/2021/dep_total | 430.337 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciati… |
+| rr_bridge | form1/2021/dep_transmission | 156.354 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciati… |
+| rr_bridge | form1/2021/income_taxes | 154.304 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_sta… |
+| rr_bridge | form1/2021/net_adit | -1667.685 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base,… |
+| rr_bridge | form1/2021/net_plant_total_company | 11835.225 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, page 200 (Summary of Utility Plant), net utility plant, total of all departments, vi… |
+| rr_bridge | form1/2021/net_working_capital | 221.428 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base,… |
+| rr_bridge | form1/2021/np_distribution | 4447.458 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (… |
+| rr_bridge | form1/2021/np_general | 452.292 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (… |
+| rr_bridge | form1/2021/np_intangible | 223.229 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (… |
+| rr_bridge | form1/2021/np_production | 0.0 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (… |
+| rr_bridge | form1/2021/np_transmission | 6122.235 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (… |
+| rr_bridge | form1/2021/om_admin_general | 165.133 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2021/om_ag_employee_pensions_benefits | 9.135 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, electric O&M account 926 (employee pensions and benefits, inside administrative and… |
+| rr_bridge | form1/2021/om_customer_accounts | 59.906 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2021/om_customer_service | 81.891 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2021/om_distribution | 192.709 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2021/om_production | 552.204 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2021/om_purchased_power | 551.029 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2021/om_regional_market | 0.106 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2021/om_sales | 1.454 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2021/om_transmission | 276.826 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2021/operating_revenues | 2708.838 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_sta… |
+| rr_bridge | form1/2021/property_tax_total_company | 6.441 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, page 262 (Taxes Accrued, Prepaid and Charged During Year), taxes charged, all utilit… |
+| rr_bridge | form1/2021/taxes_other_than_income | 124.159 | $M nominal | sourced | FERC Form 1, 2021, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_sta… |
+| rr_bridge | form1/2025/dep_distribution | 178.258 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciati… |
+| rr_bridge | form1/2025/dep_general | 69.745 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciati… |
+| rr_bridge | form1/2025/dep_intangible | 0.005 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciati… |
+| rr_bridge | form1/2025/dep_total | 434.589 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciati… |
+| rr_bridge | form1/2025/dep_transmission | 186.549 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciati… |
+| rr_bridge | form1/2025/income_taxes | 207.481 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_sta… |
+| rr_bridge | form1/2025/net_adit | -1797.707 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base,… |
+| rr_bridge | form1/2025/net_plant_total_company | 15076.201 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, page 200 (Summary of Utility Plant), net utility plant, total of all departments, vi… |
+| rr_bridge | form1/2025/net_working_capital | 371.561 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base,… |
+| rr_bridge | form1/2025/np_distribution | 5351.703 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (… |
+| rr_bridge | form1/2025/np_general | 573.172 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (… |
+| rr_bridge | form1/2025/np_intangible | 0.642 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (… |
+| rr_bridge | form1/2025/np_production | 0.0 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (… |
+| rr_bridge | form1/2025/np_transmission | 7854.244 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (… |
+| rr_bridge | form1/2025/om_admin_general | 170.767 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2025/om_ag_employee_pensions_benefits | 12.209 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, electric O&M account 926 (employee pensions and benefits, inside administrative and… |
+| rr_bridge | form1/2025/om_customer_accounts | 83.759 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2025/om_customer_service | 107.127 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2025/om_distribution | 183.978 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2025/om_production | 862.521 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2025/om_purchased_power | 802.146 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2025/om_regional_market | 0.243 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2025/om_sales | 1.797 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2025/om_transmission | 321.879 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_… |
+| rr_bridge | form1/2025/operating_revenues | 3410.113 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_sta… |
+| rr_bridge | form1/2025/property_tax_total_company | 6.762 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, page 262 (Taxes Accrued, Prepaid and Charged During Year), taxes charged, all utilit… |
+| rr_bridge | form1/2025/taxes_other_than_income | 160.308 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_sta… |
+| rr_bridge | step_2026 | 275.0 | $M a year | sourced | PA PUC Docket R-2025-3057164, approved 4 June 2026, effective 1 July 2026 (annual amount) |
+| rr_bridge | property_tax_attribution/ratio/2021 | 0.00054422 | share of net plant a year | derived | Derived: Form 1 2021 property_tax_total_company / net_plant_total_company (both in rr_bridge.form1) |
+| rr_bridge | property_tax_attribution/ratio/2025 | 0.00044852 | share of net plant a year | derived | Derived: Form 1 2025 property_tax_total_company / net_plant_total_company (both in rr_bridge.form1) |
+| rr_bridge | om_normalisation/non_service_benefits_electric/2021 | 0.0 | $M nominal | setting | Check: Form 1 account 926 is 9.1 (2021) and 12.2 (2025) $M; not credit-driven, so no normalisation is applied |
+| rr_bridge | om_normalisation/non_service_benefits_electric/2025 | 0.0 | $M nominal | setting | Check: Form 1 account 926 is 9.1 (2021) and 12.2 (2025) $M; not credit-driven, so no normalisation is applied |
+| supply_side | capacity_prices/pjm[2021/2022] | 140.0 | $/MW-day (UCAP) | derived | PJM 2021/2022 BRA Report (May 2018); shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2022/2023] | 95.79 | $/MW-day (UCAP) | derived | PJM 2022/2023 BRA Report (May 2021); shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2023/2024] | 49.49 | $/MW-day (UCAP) | derived | PJM 2023/2024 BRA Report (June 2022); shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2024/2025] | 49.49 | $/MW-day (UCAP) | derived | PJM 2024/2025 BRA Report (Dec 2022); shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2025/2026] | 269.92 | $/MW-day (UCAP) | sourced | PJM 2025/2026 BRA Report; shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2026/2027] | 329.17 | $/MW-day (UCAP) | sourced | PJM 2026/2027 BRA Report; shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2027/2028] | 333.44 | $/MW-day (UCAP) | sourced | PJM 2027/2028 BRA Report; shared/capacity_markets/PJM.json bra_history |
+| supply_side | capacity_prices/pjm[2028/2029] | 325.0 | $/MW-day (UCAP) | sourced | PJM 2028/2029 BRA Report; shared/capacity_markets/PJM.json bra_history |
+| supply_side | energy_supply_cents_kwh[2021] | 7.9143 | cents/kWh nominal | derived | EIA Form 861, 2021, PPL (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part C) |
+| supply_side | energy_supply_cents_kwh[2022] | 11.1665 | cents/kWh nominal | derived | EIA Form 861, 2022, PPL (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part C) |
+| supply_side | energy_supply_cents_kwh[2023] | 13.2448 | cents/kWh nominal | derived | EIA Form 861, 2023, PPL (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part C) |
+| supply_side | energy_supply_cents_kwh[2024] | 10.8453 | cents/kWh nominal | derived | EIA Form 861, 2024, PPL (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part C) |
+| supply_side | energy_supply_cents_kwh[2025] | 12.0911 | cents/kWh nominal | derived | EIA Form 861, 2025, PPL (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part C) |
+| supply_side | transmission[2022] | 659.208324 | $M a year, zonal revenue requirement | sourced | PJM Network Integration Transmission Service rates, January 2022 |
+| supply_side | transmission[2026] | 889.9 | $M a year, PPL Electric revenue require… | sourced | PJM Network Integration Transmission Service rates, June 2026 |
+| supply_side | transmission[2022] | 90.836 | $/kW-year, zone rate | sourced | PJM Network Integration Transmission Service rates, January 2022 |
+| supply_side | transmission[2026] | 112.973 | $/kW-year, zone rate | sourced | PJM Network Integration Transmission Service rates, June 2026 |
+| supply_side | transmission[2021] | 0.02591 | $/kWh, residential Transmission Service… | sourced | PPL Electric tariff, April 2021, Supplement 313 |
+| supply_side | transmission[2022] | 0.01512 | $/kWh, residential Transmission Service… | sourced | PPL Electric tariff, April 2022 |
+| supply_side | transmission[2023] | 0.02357 | $/kWh, residential Transmission Service… | sourced | PPL Electric tariff, August 2023 |
+| supply_side | transmission[2025] | 0.03343 | $/kWh, residential Transmission Service… | sourced | PPL Electric tariff, December 2025 |
+| supply_side | transmission[2026] | 0.03326 | $/kWh, residential Transmission Service… | sourced | PPL Electric tariff, July to November 2026 |
+| supply_side | transmission[2026] | 0.04295 | $/kWh, residential Transmission Service… | sourced | PPL Electric tariff, from 1 December 2026 |
+| proceedings | filed | 2025-09-30 | date | sourced | PA PUC Docket R-2025-3057164, joint petition for settlement (13 Mar 2026), approved 4 June 2026 |
+| proceedings | decided | 2026-06-04 | date | sourced | PA PUC Docket R-2025-3057164, joint petition for settlement (13 Mar 2026), approved 4 June 2026 |
+| proceedings | revenue_requested_m | 356.27 | $M a year | sourced | PA PUC Docket R-2025-3057164, joint petition for settlement (13 Mar 2026), approved 4 June 2026 |
+| proceedings | revenue_approved_m | 275.0 | $M a year | sourced | PA PUC Docket R-2025-3057164, joint petition for settlement (13 Mar 2026), approved 4 June 2026 |
+| proceedings | roe_requested | 0.113 | share | sourced | PPL news release and rate filing, 30 September 2025: 11.3% |
+| proceedings | roe_granted |  | share | sourced | Settlement states no return on equity (black-box settlement) |
+| proceedings | comparison/requested_m | 356.27 | $M a year (nominal) | derived | Derived from revenue_requested_m of R-2025-3057164 |
+| proceedings | comparison/approved_m | 275.0 | $M a year (nominal) | derived | Derived from revenue_approved_m of R-2025-3057164 |
+| class_allocation | residential_share_of_increase | 0.7025 | share | derived | PA PUC Docket R-2025-3057164, joint petition for settlement (13 Mar 2026), revenue allocation: Rate RS $190,354,730 and RTS $2,834,797 of $… |
+| class_allocation | residential_share_of_sales | 0.3987 | share | derived | EIA Form 861, 2025, PA part: residential / total retail sales, Parts A + C |
+| class_allocation | customer_charge_before | 14.09 | $/month | sourced | PPL Electric tariff, Rate RS base customer charge since 2016 ($15.58 with riders before the case) |
+| class_allocation | customer_charge_after | 15.0 | $/month | sourced | PA PUC Docket R-2025-3057164, joint petition for settlement (13 Mar 2026), revenue allocation |

@@ -11,13 +11,20 @@ CORE = ('sales_gwh', 'peak_mw', 'network_demand_mw', 'capex_m', 'plan_capex_m', 
         'wires_rate_base_m', 'bill_distribution_base', 'bill_distribution_rider', 'bill_program_surcharge',
         'bill_supply_energy', 'bill_capacity', 'ee_gwh', 'ee_mw', 'program_spend_m', 'capacity_cost_m',
         'savings_pool_m', 'shared_savings_earnings_m', 'upgrade_wait_mw', 'enabled_mw', 'flex_conn_mw', 'firm_flex_mw')
-PJM = [u for u in UTILS if u[0] in ('DomVA', 'PepcoMD')]
+# PECO's DSIC is a percentage of the whole distribution charge, which includes a small non-bypassable transmission
+# charge, so that rider line moves with transmission by tariff.
+def _cols(key):
+    return tuple(c for c in CORE if not (key == 'PECO' and c == 'bill_distribution_rider'))
+
+
+PJM = [u for u in UTILS if u[0] in ('DomVA', 'PepcoMD', 'PECO', 'PPL')]
 
 
 def _core(key, nb):
     """The utility with no data-centre load in the core path (a large load goes in one place only)."""
     uj, p = _utility(key, nb)
     uj, p = copy.deepcopy(uj), {**p, 'dc_load_mw_start': 0}
+    uj['forward_assumptions'].pop('large_load', None)     # Pennsylvania: the tests put in their own block
     g = uj['forward_assumptions']['layers']['system_needs']['params']['dc_growth']
     g.update({k: 0.0 for k in ('low', 'central', 'high') if k in g})
     return uj, p
@@ -63,7 +70,7 @@ def test_shared_moves_only_the_transmission_line(key, nb):
     off = {('transmission', 'load_driven_share'): 0.0}
     a = LY.project_layers(_with(uj, p, 0, treat='shared'), p, overrides=off)
     b = LY.project_layers(_with(uj, p, 1, treat='shared'), p, overrides=off)
-    _same(a, b, CORE)
+    _same(a, b, _cols(key))
     share = a['bau']['peak_mw'].values / (a['bau']['peak_mw'] + b['bau']['large_load_mw']).values
     np.testing.assert_allclose(b['bau']['bill_transmission'] / a['bau']['bill_transmission'], share, rtol=1e-12)
     on = {('transmission', 'load_driven_share'): 0.3}
@@ -82,7 +89,7 @@ def test_direct_takes_large_load_capex_out(key, nb):
     uj, p = _core(key, nb)
     runs = [LY.project_layers(_with(uj, p, 1, capex_share=s), p) for s in (0.0, 0.25, 0.75)]
     for r in runs[1:]:
-        _same(runs[0], r, CORE)
+        _same(runs[0], r, _cols(key))
     t30 = [r['bau'].set_index('year').loc[2030, 'bill_transmission'] for r in runs]
     assert t30[0] > t30[1] > t30[2]
     _same(runs[0], LY.project_layers(_with(uj, p, 0, start=300, capex_share=0.75), p),
@@ -117,3 +124,30 @@ def test_large_load_goes_in_one_place_only():
         LY.project_layers(_with(uj, p, 1, share=1.5), p)
     keys = LY.assumption_keys(_with(uj, p, 1)['forward_assumptions'])
     assert ('large_load', 'path_mw_added') not in keys              # equal levels: nothing to vary
+
+
+@pytest.mark.parametrize('key,nb', [u for u in UTILS if u[0] in ('PECO', 'PPL')])
+def test_pennsylvania_large_load_outside_core(key, nb):
+    """The Pennsylvania block is outside the core data, and with no load-driven transmission deferred (Central) the
+    whole customer saving, pool and earnings are the same at every large-load level and treatment."""
+    uj, p = _utility(key, nb)
+    ll = uj['forward_assumptions']['large_load']['params']
+    assert p['dc_load_mw_start'] == 0 and ll['transmission_cost_treatment']['value'] == 'shared'
+    ref = None
+    for treat in ('shared', 'direct'):
+        for lv in LY.LEVELS:
+            r = LY.project_layers(uj, p, overrides={('large_load', 'path_mw_added'): lv,
+                                                    ('large_load', 'transmission_cost_treatment'): treat})
+            m = [c for c in _cols(key) if c in r['bau'].columns]
+            tot = LY.system_summary(r)['Customer savings ($B, undiscounted nominal)']
+            if ref is None:
+                ref, tot0 = r, tot
+            _same(ref, r, m)
+            assert tot == pytest.approx(tot0, rel=1e-12)
+
+
+def test_peco_cost_shift_is_zero_without_large_load():
+    """PECO is the whole PECO zone: with no large loads there is nobody else to shift transmission cost to."""
+    uj, p = _utility(*next(u for u in UTILS if u[0] == 'PECO'))
+    r = LY.project_layers(uj, p, overrides={('large_load', 'path_mw_added'): 'low'})
+    assert (r['ss']['transmission_allocation_m'] == 0).all()

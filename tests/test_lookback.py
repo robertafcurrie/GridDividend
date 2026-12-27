@@ -76,7 +76,7 @@ def test_every_figure_has_source_or_status(key):
     for p in lb['proceedings']:
         for f in ('filed', 'decided', 'revenue_requested_m', 'revenue_approved_m', 'roe_requested', 'roe_granted'):
             assert isinstance(p[f], dict) and p[f].get('status') in LB.STATUSES, (p['docket'], f)
-        assert p['status'] in ('decided', 'pending'), p['docket']
+        assert p['status'] in ('decided', 'pending', 'withdrawn'), p['docket']
         for adj in p.get('capital_adjustments', []):
             assert adj.get('source') and adj.get('status') in LB.STATUSES, (p['docket'], adj['item'])
         for r in p.get('commission_reasons', []):
@@ -146,7 +146,7 @@ def test_bill_trend_like_for_like(key):
     for y, d in lb['bill']['eia_series'].items():
         assert t.loc[int(y), 'total'] == pytest.approx(d['bundled_cents_kwh']['value'] * kwh / 100, rel=1e-12)
         # the series is the utility's own state (Virginia for Dominion, Maryland for Pepco, Connecticut)
-        st = {'DomVA': 'VA', 'PepcoMD': 'MD', 'EversourceCT': 'CT', 'UI_CT': 'CT'}.get(key, 'NY')
+        st = {'DomVA': 'VA', 'PepcoMD': 'MD', 'EversourceCT': 'CT', 'UI_CT': 'CT', 'PECO': 'PA', 'PPL': 'PA'}.get(key, 'NY')
         assert f' {st} part' in d['bundled_cents_kwh']['source']
     if key == 'DomVA':
         assert t['delivery'].isna().all()
@@ -192,8 +192,8 @@ def test_asked_granted_totals(key):
     assert 0 < tot['approved_pct_of_requested'] < 100
     for p in lb['proceedings']:
         assert p['comparison']['requested_m']['status'] in LB.STATUSES and p['comparison']['basis']
-        # pending cases never count as decided; temporary rates are labelled
-        if p['status'] == 'pending':
+        # pending and withdrawn cases never count as decided; temporary rates are labelled
+        if p['status'] in ('pending', 'withdrawn'):
             assert not p['comparison']['included_in_totals']
     if key == 'RGE':
         p = next(p for p in lb['proceedings'] if p['docket'] == 'Case 25-E-0379')

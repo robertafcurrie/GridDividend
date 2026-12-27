@@ -39,15 +39,15 @@ engine/
                        headroom_sweep_figure(), TIGHT_NETWORK
   roe_sweep.py         ROE sweep for the earlier model (Section 8b)
   markets.py           loader for shared/capacity_markets/*.json
-  lookback.py          look-back 2021-2026 (LOOKBACK_FILES: all six utilities): EIA bill trend and 2026 tariff bill, Form 1 revenue-requirement bridge
+  lookback.py          look-back 2021-2026 (LOOKBACK_FILES: all eight utilities): EIA bill trend and 2026 tariff bill, Form 1 revenue-requirement bridge
                        (detailed and grouped: capital, cost of capital, normalised O&M), supply side, Dominion riders
                        and bill bridge, asked against granted with totals, class allocation (reads utilities/*_lookback.json;
                        METHODOLOGY 12)
 utilities/
-  ConEd.json, RGE.json, Dominion_VA.json, Pepco_MD.json, Eversource_CT.json, UI_CT.json   one file per utility
+  ConEd.json, RGE.json, Dominion_VA.json, Pepco_MD.json, Eversource_CT.json, UI_CT.json, PECO.json, PPL.json   one file per utility
   TEMPLATE.json        structure for a new utility (earlier-model fields only)
   ConEd_lookback.json, RGE_lookback.json, Dominion_VA_lookback.json, Pepco_MD_lookback.json,
-  Eversource_CT_lookback.json, UI_CT_lookback.json   look-back data (not read by the forward model)
+  Eversource_CT_lookback.json, UI_CT_lookback.json, PECO_lookback.json, PPL_lookback.json   look-back data (not read by the forward model)
   calibration/Pepco_MD.csv   2026 reconciliation against Pepco's Case 9820 record
 shared/capacity_markets/NYISO.json, PJM.json, ISONE.json   capacity prices and sources (ISONE: zone CT, FCA history, FCA 18 ICR)
 notebooks/
@@ -55,6 +55,7 @@ notebooks/
   GridDividend_Virginia.ipynb   Dominion Energy Virginia
   GridDividend_Maryland.ipynb   Pepco MD (adds Section 12, Maryland-specific checks)
   GridDividend_Connecticut.ipynb   Eversource CT (CL&P) and United Illuminating (no Section 12; Section 9 compares the two)
+  GridDividend_Pennsylvania.ipynb   PECO and PPL Electric (built from PA_UTILITY_FILES in Section 0: a new Pennsylvania utility is one JSON, one line there and its key in utilities_to_run)
 GridDividend_v1.0.ipynb  self-contained earlier model (inline engine; kept for compatibility)
 scripts/check_starting_bill.py   validates starting_bill (python scripts/check_starting_bill.py [--json])
 scripts/build_assumptions_register.py   writes docs/assumptions_register.csv and docs/ASSUMPTIONS.md from the JSON
@@ -64,7 +65,7 @@ tests/test_layers.py       layered model
 tests/test_assumptions_register.py   the assumptions register matches the JSON; every layered input has a status
 tests/test_large_load.py   large-load block: core outputs do not move with large load; shared, direct and distribution-connected treatments
 tests/test_export.py       exports balance and match the headline figures (regenerate exports after any model or JSON change)
-tests/test_lookback.py     look-back (all six utilities): bridge sums (detailed, grouped), O&M normalisation check, bill trend, Dominion riders reproduce
+tests/test_lookback.py     look-back (all eight utilities): bridge sums (detailed, grouped), O&M normalisation check, bill trend, Dominion riders reproduce
                            the SCC bills, asked-against-granted totals, every figure has source and status, export block
 tests/fixtures/            layers_single_pool_ebb0c04.json, layers_1b09e20.json, layers_23fec60_model_bau.json, layers_212efce_capacity.json, layers_fe90816_transmission.json (pinned layer outputs)
 reports/                   HTML reports (gitignored; written by Section 11 of each state notebook)
@@ -82,7 +83,7 @@ exports/                   generated JSON for the web explorer (do not edit by h
 ## Running and testing
 
 ```bash
-python -m pytest tests/                       # full suite (622 tests)
+python -m pytest tests/                       # full suite (811 tests)
 python scripts/build_assumptions_register.py  # after any JSON change (the test fails otherwise)
 python scripts/export_results.py              # after any model or JSON change (test_export checks the totals)
 cd notebooks && jupyter nbconvert --to notebook --execute --inplace \
@@ -119,6 +120,8 @@ Sections 0-11 are the earlier model; Section 13 is the layered model. Do not rem
 | `'PepcoMD'` | Potomac Electric Power Co, Maryland | MD PSC Case 9820, Order No. 92607 (Aug 2026) | PJM PEPCO |
 | `'EversourceCT'` | Connecticut Light and Power (Eversource) | PURA Docket 17-10-46 (2018 settlement) in force; Docket 26-05-10 (PBMRP) pending, decision mid-2027 | ISO-NE (CT, Rest-of-Pool) |
 | `'UI_CT'` | United Illuminating | PURA Docket 24-10-04 (Oct 2025; reconsideration Mar 2026) | ISO-NE (CT, Rest-of-Pool) |
+| `'PECO'` | PECO Energy | PA PUC Docket R-2024-3046931 (settlement, rates from Jan 2025); 2026 filing R-2026-3060859 withdrawn | PJM PECO |
+| `'PPL'` | PPL Electric Utilities | PA PUC Docket R-2025-3057164 (settlement, rates from Jul 2026) | PJM PPL |
 
 ## Key domain concepts
 
@@ -140,7 +143,7 @@ A separate, additive model; v1.0 and CORRECTED do not use it. Year zero is `star
 
 **Published-plan BAU (`forward_assumptions['bau_plan']['params']`, default).** BAU distribution capex follows the utility's published capital plan (`plan_years`, `plan_dist_capex_m`: Con Edison 10-K 2026-2030; RG&E Case 25-E-0379 proposal 2026-2031 (2028-31 equal split of the $5.06B total); Dominion Q4 2025 slides; Pepco Exelon Q4 2025 slides x 46.3% MD share). Beyond the plan, `beyond_path` 'continue' (plan CAGR; RG&E `plan_cagr_override` 0%, its 2028-31 years are flat), 'taper' (central: to nominal network peak growth by `taper_year`, 2032 / 2035 / 2040) or 'policy' (high electrification). `category_shares` growth / replacement / gridmod / other; `addressable_*` shares (growth 0.5/0.8/1.0 capped by the network model's deferrable share; replacement 0.10/0.20/0.30; gridmod 0/0.05/0.10; other 0; ramp over `addressable_ramp_years` from the transition year; scenario levels Cautious low, Ambitious high); applied only with deferral on. PJM transmission line follows `transmission_plan_rate_base_m` per MW of peak, then tapers to `transmission_growth`. The network model no longer generates BAU capex in this basis; `basis: 'model'` restores it and reproduces 23fec60 exactly (`tests/fixtures/layers_23fec60_model_bau.json`, with Con Edison's and RG&E's data-centre growth at their earlier 6% and 5%, and electrification pace 'state_policy': `DATA_SINCE_7C9B`, `MODEL_BAU` in the tests). Connecticut (no published distribution plan located): CL&P linear from its 2025 capex ($549M) to $800M in 2029; UI its 2025 Form 1 additions grown at inflation (both `_VERIFY`); UI's transmission path is scaled to the ISO-NE RNS forecast. Con Edison's layered `system_needs.dc_growth` is 0 / 0 / 6% (CECONY 0.7%/yr peak forecast; Zone J flat in the Gold Book); the earlier model's 6% is unchanged. Dominion and Pepco category splits are New York proxies. 2026 RR is recalibrated with the plan's 2026 capex. `link_growth_to_load` (setting, central true) scales plan-year growth capex by (model peak_t/peak_2026 - 1) / ((1 + `plan_load_growth`)^t - 1) (Con Edison 0.7% 10-K; Pepco 0.33% Ten-Year Plan; Dominion 1.88% DOM LSE Company Load Forecast, 2025 IRP Update; RG&E 3.03% Gold Book Zone B, proxy). `electrification_pace` 'utility_forecast' (central) calibrates BAU load to `plan_load_growth` over the plan years (`calibrate_load()`: electrification multiplier >= 0, then baseline), so the scale factor is 1.0 at plan end; 'state_policy' = the model's electrification. `electrification_pace_table()` reports both and the additional opportunity; categories carried forward separately after the plan; false = plan fixed. `system_needs.dc_growth` may be a rate or {year: MW added since 2026} (RG&E: Gold Book Zone B large loads x 57% zone share). Capacity: `published_prices` (PJM 2027/28 cap) in plan basis; `price_path` 'long_run' sensitivity to the long-run Net CONE by `long_run_year` 2040. `engine.layers.plan_paths()`.
 
-**Large-load block (`forward_assumptions['large_load']['params']`, optional; METHODOLOGY 3.2a).** Keeps data centres and similar loads out of the core load path. Absent = off (the six utilities before Pennsylvania do not use it). `mw_start`, `path_mw_added` (low / central / high, each {year: MW added since 2026}), `load_factor`, `distribution_connected_share` (adds to network demand DN only), `transmission_cost_treatment` (setting: `shared` = transmission rate base over total peak including large load; `direct` = large loads pay `tx_large_load_capex_share` of the growth in transmission rate base, the rest over core peak). Core sales, peak, load calibration, growth link, efficiency, program spend and the capacity obligation exclude large load; `peak_demand_mw` and `annual_energy_gwh` must exclude `mw_start`; `dc_load_mw_start` must be 0 or the engine raises an error. Large-load bills and savings are in no headline figure; columns `large_load_mw`, `large_load_gwh`, `large_load_distribution_mw`. With `direct`, share 0 and no distribution connection, no core output moves with large load (`tests/test_large_load.py`).
+**Large-load block (`forward_assumptions['large_load']['params']`, optional; METHODOLOGY 3.2a).** Keeps data centres and similar loads out of the core load path. Absent = off (PECO and PPL use it; the six earlier utilities do not). `mw_start`, `path_mw_added` (low / central / high, each {year: MW added since 2026}), `load_factor`, `distribution_connected_share` (adds to network demand DN only), `transmission_cost_treatment` (setting: `shared` = transmission rate base over total peak including large load; `direct` = large loads pay `tx_large_load_capex_share` of the growth in transmission rate base, the rest over core peak). Core sales, peak, load calibration, growth link, efficiency, program spend and the capacity obligation exclude large load; `peak_demand_mw` and `annual_energy_gwh` must exclude `mw_start`; `dc_load_mw_start` must be 0 or the engine raises an error. Large-load bills and savings are in no headline figure; columns `large_load_mw`, `large_load_gwh`, `large_load_distribution_mw`. With `direct`, share 0 and no distribution connection, no core output moves with large load (`tests/test_large_load.py`).
 
 **Network block (`forward_assumptions['network']['params']`).** Every existing-headroom input, each with `source`, `as_of`, `status` (`sourced` / `derived` / `_VERIFY`; on/off switches and mode choices are `setting`):
 
@@ -333,11 +336,12 @@ The self-contained v1.0 notebook (36 cells). Cell indices are 0-based (matching 
 ## What to be careful about
 
 - **Not a forecast.** Direction and order of magnitude only.
-- **About half the layered inputs are `_VERIFY`** (Con Edison 47%, Dominion 45%, Pepco 51%, RG&E 63%, Eversource CT 59%, UI 60% of measured inputs, i.e. excluding settings; 32 / 32 / 35 / 42 / 40 / 41% of all status-tagged inputs; `docs/ASSUMPTIONS.md` has the counts). Network loading, upgrade delays for ordinary load and most MW paths use proxies for the utilities without their own data.
+- **About half the layered inputs are `_VERIFY`** (Con Edison 47%, Dominion 45%, Pepco 51%, RG&E 63%, Eversource CT 59%, UI 60%, PECO 54%, PPL 55% of measured inputs, i.e. excluding settings; 32 / 32 / 35 / 42 / 40 / 41 / 36 / 37% of all status-tagged inputs; `docs/ASSUMPTIONS.md` has the counts). Network loading, upgrade delays for ordinary load and most MW paths use proxies for the utilities without their own data.
 - **Spatially aggregate.** Loading bands approximate the network; real outcomes depend on feeder-level constraints and where flexibility is sited. Prefer published grid-utilization data wherever it exists (`_grid_utilization_VERIFY`).
 - **Avoided transmission is a range** (PJM NITS is an average embedded cost), and **ROE is a separate lever** outside the pool.
 - **RG&E data is provisional** until the final order in Case 25-E-0379. **Property tax rates are estimates.**
 - **Connecticut** (`docs/utilities/Eversource_CT.md`, `UI_CT.md`): rate bases are derived from FERC Form 1 (no rate-order figure in this build), capex plans are derived paths, bills are read from the OCC bill page. From May 2027 the public-benefits credit (May 2026) moves toward its pre-credit level by `projection.public_benefits_revert_share` (`revert` on the NBFMCC and SBC lines; low 0 persists, central = the bonded amount, high 1 = full). Energy Storage Solutions is BAU (`programs.bau_path_storage`, 580 MW by 2030 × customer share); shared-savings storage is incremental to it, costed from the ESS incentives ($308/kW-yr central). `transmission.allocation_peak_factor` (ISO-NE 0.25 / 0.5 / 1.0; default 1.0 elsewhere) scales the RNS cost shift to 12CP. Both transmission paths follow the ISO-NE RNS forecast. The look-back carries a January 2022 line-item bill (`bill.line_items_start`, `line_item_bridge()`) and normalises C&LM / SBC programme O&M (account 908) out of operating (`programme_normalisation`, group `programme_outside_base_rates`). UI's pool is negative at Cautious and Central (no shared savings earnings); tests that need a positive pool accept that case. The model is summer-peak based; Connecticut moves toward winter peaks in the 2030s.
+- **Pennsylvania** (`docs/utilities/PECO.md`, `PPL.md`): settlements state no ROE, so 10.05% (the PUC's DSIC benchmark) is a `_VERIFY` proxy, not an authorised return. Data centres sit in `large_load` (`shared`); `peak_demand_mw` and `annual_energy_gwh` exclude them. Act 129 Phase V is BAU (`programs.bau_path_dr`; efficiency counts only above the approved plans). `link_growth_to_load` is false for PPL (its core growth is about zero). PPL's transmission line starts at 3.326¢/kWh (`_VERIFY`); it has been 4.295¢ since 1 Dec 2026. PECO's DSIC applies to the whole distribution charge, including the non-bypassable transmission charge, so that rider line moves slightly with transmission. A look-back proceeding may have status `withdrawn` (excluded from totals).
 - **FRONTLOADED** (earlier model) is a timing mechanism: the utility earns 0% in years 1-3 and the 25-year outcome equals BASE.
 
 ## Coding conventions

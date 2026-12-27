@@ -8,7 +8,7 @@ and runs code to build an interactive explorer from them. Give it the export fil
 ## The prompt
 
 Build an interactive explorer for the GridDividend results in exports/<utility>.json
-(ConEd, RGE, DomVA, PepcoMD, EversourceCT, UI_CT).
+(ConEd, RGE, DomVA, PepcoMD, EversourceCT, UI_CT, PECO, PPL).
 Use only figures from those files: don't estimate, round away or invent any number.
 Read docs/GLOSSARY.md for the terms, and each file's metadata notes (flows_note,
 share_sweep_note, objective_sweep_note, objective_sweep_run_note, fast_start_note,
@@ -30,6 +30,9 @@ The data, per utility file:
     shared_savings_earnings_m, earnings_total_m, earnings_per_rate_base, and,
     reported separately, lower_share_of_zonal_transmission_costs_m and
     cost_shifted_to_other_zone_customers_m;
+  - in the Pennsylvania files, yearly also has large_load_mw, large_load_gwh and
+    core_peak_mw: data centres and similar loads, which are outside every bill,
+    saving and peak figure in the file. Show them apart;
   - waterfall_usd_month: each layer's effect on the 2035 and 2050 bill, from BAU
     to Shared savings;
   - value_flows_m: money-flow sources, program_costs, net_value, to and links,
@@ -61,7 +64,9 @@ The data, per utility file:
   allocation (class_allocation), Dominion's riders (riders, Dominion file only), and
   Connecticut's line-item bill bridge from January 2022 to 2026 by category
   (bill_bridge_line_items: rows with usd_month_start, usd_month_2026,
-  change_usd_month; Connecticut files only). In Connecticut's grouped bridge,
+  change_usd_month; Connecticut and Pennsylvania files only, each with its own
+  start_label and basis). A rate case with status withdrawn had no decision: list it,
+  but keep it out of any total. In Connecticut's grouped bridge,
   programme_outside_base_rates is programme O&M recovered through public-benefits
   charges, not base rates; show it apart from operating costs.
 - Ignore the advance blocks (runs[...].advance and advance_fast_start, the top-level

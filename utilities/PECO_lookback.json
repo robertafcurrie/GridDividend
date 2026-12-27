@@ -1,0 +1,1271 @@
+{
+  "_note": "Look-back module (engine/lookback.py): the starting point 2021-2026. Every figure carries a source, an as_of date and a status (sourced / derived / _VERIFY / setting). The forward model does not read this file. Dollar figures are nominal and undiscounted. Built 27 Dec 2026 on the same structure as the other utilities.",
+  "utility": "PECO",
+  "name": "PECO Energy Company, electric distribution",
+  "as_of": "2026-12-27",
+  "period": [
+    2021,
+    2026
+  ],
+  "benchmark_kwh_month": 700,
+  "bill": {
+    "2021": {
+      "basis": "EIA-861 2021 average revenue per kWh at the benchmark usage (kept as the trend anchor; the earliest line-item bill is in line_items_start)",
+      "categories": {
+        "distribution_base": {
+          "value": null,
+          "unit": "$/month",
+          "source": "Not itemised on the EIA-861 basis; see bill.line_items_start",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        },
+        "distribution_rider": {
+          "value": null,
+          "unit": "$/month",
+          "source": "Not itemised on the EIA-861 basis; see bill.line_items_start",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        },
+        "program_surcharge": {
+          "value": null,
+          "unit": "$/month",
+          "source": "Not itemised on the EIA-861 basis; see bill.line_items_start",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        },
+        "supply_energy": {
+          "value": null,
+          "unit": "$/month",
+          "source": "Not itemised on the EIA-861 basis; see bill.line_items_start",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        },
+        "capacity": {
+          "value": null,
+          "unit": "$/month",
+          "source": "Not itemised on the EIA-861 basis; see bill.line_items_start",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        },
+        "transmission": {
+          "value": null,
+          "unit": "$/month",
+          "source": "Not itemised on the EIA-861 basis; see bill.line_items_start",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        },
+        "taxes_and_fees": {
+          "value": null,
+          "unit": "$/month",
+          "source": "Not itemised on the EIA-861 basis; see bill.line_items_start",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        }
+      },
+      "unitemised": {
+        "delivery": {
+          "value": 50.45,
+          "unit": "$/month",
+          "source": "Derived: EIA Form 861, 2021, PECO residential average revenue per kWh x 700 kWh (Part C delivery-only revenue per kWh)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "supply": {
+          "value": 37.74,
+          "unit": "$/month",
+          "source": "Derived: EIA Form 861, 2021, PECO residential average revenue per kWh x 700 kWh (Part A bundled minus Part C delivery-only)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        }
+      },
+      "total": {
+        "value": 88.19,
+        "unit": "$/month",
+        "source": "Derived: EIA Form 861, 2021, PECO residential average revenue per kWh x 700 kWh (Part A bundled)",
+        "as_of": "2026-12-27",
+        "status": "derived"
+      }
+    },
+    "2026": {
+      "basis": "utilities/PECO.json starting_bill (line by line, statuses there), by category via engine.layers.starting_lines() with the capacity carve-out"
+    },
+    "eia_series": {
+      "2021": {
+        "bundled_cents_kwh": {
+          "value": 12.598,
+          "unit": "cents/kWh nominal",
+          "source": "EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "delivery_only_cents_kwh": {
+          "value": 7.2068,
+          "unit": "cents/kWh nominal",
+          "source": "EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: customers of retail suppliers)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "total_retail_mwh": {
+          "value": 36374874.0,
+          "unit": "MWh",
+          "source": "EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "residential_mwh_share": {
+          "value": 0.3931,
+          "unit": "share",
+          "source": "EIA Form 861, 2021, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        }
+      },
+      "2022": {
+        "bundled_cents_kwh": {
+          "value": 14.3825,
+          "unit": "cents/kWh nominal",
+          "source": "EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "delivery_only_cents_kwh": {
+          "value": 8.0312,
+          "unit": "cents/kWh nominal",
+          "source": "EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: customers of retail suppliers)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "total_retail_mwh": {
+          "value": 36620968.0,
+          "unit": "MWh",
+          "source": "EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "residential_mwh_share": {
+          "value": 0.3896,
+          "unit": "share",
+          "source": "EIA Form 861, 2022, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        }
+      },
+      "2023": {
+        "bundled_cents_kwh": {
+          "value": 16.1757,
+          "unit": "cents/kWh nominal",
+          "source": "EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "delivery_only_cents_kwh": {
+          "value": 8.5177,
+          "unit": "cents/kWh nominal",
+          "source": "EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: customers of retail suppliers)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "total_retail_mwh": {
+          "value": 34870804.0,
+          "unit": "MWh",
+          "source": "EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "residential_mwh_share": {
+          "value": 0.3818,
+          "unit": "share",
+          "source": "EIA Form 861, 2023, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        }
+      },
+      "2024": {
+        "bundled_cents_kwh": {
+          "value": 16.1641,
+          "unit": "cents/kWh nominal",
+          "source": "EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "delivery_only_cents_kwh": {
+          "value": 9.584,
+          "unit": "cents/kWh nominal",
+          "source": "EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: customers of retail suppliers)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "total_retail_mwh": {
+          "value": 35411743.0,
+          "unit": "MWh",
+          "source": "EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "residential_mwh_share": {
+          "value": 0.3903,
+          "unit": "share",
+          "source": "EIA Form 861, 2024, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        }
+      },
+      "2025": {
+        "bundled_cents_kwh": {
+          "value": 18.016,
+          "unit": "cents/kWh nominal",
+          "source": "EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part A (bundled service)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "delivery_only_cents_kwh": {
+          "value": 10.49,
+          "unit": "cents/kWh nominal",
+          "source": "EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): residential revenue / sales, Part C (delivery-only service: customers of retail suppliers)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "total_retail_mwh": {
+          "value": 36208376.0,
+          "unit": "MWh",
+          "source": "EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): total retail sales, Parts A + C",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "residential_mwh_share": {
+          "value": 0.3893,
+          "unit": "share",
+          "source": "EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        }
+      }
+    },
+    "trend_basis": "Headline like-for-like trend: EIA-861 residential average revenue per kWh, 2021-2025, x the benchmark usage; delivery = delivery-only (Part C) revenue per kWh x benchmark, supply = bundled - delivery. The 2026 tariff bill is shown separately; 2021 EIA averages and the 2026 tariff bill are on different bases and are not presented as a change.",
+    "line_items_start": {
+      "label": "Jan 2022",
+      "basis": "PECO Rate R, January 2022, 700 kWh, default service. The PUC published the total; only the fixed charge and the Price to Compare were located as rates. The per-kWh distribution charge is the remainder and includes riders. The Price to Compare includes transmission, so transmission is inside supply in 2022: read supply and transmission together. The EIA-861 2021 total stays the trend anchor.",
+      "lines": [
+        {
+          "id": "customer_charge",
+          "name": "Fixed Distribution Service Charge",
+          "category": "distribution_base",
+          "value": 10.51,
+          "unit": "$/month",
+          "source": "Pennsylvania utility rate comparison, May 2022 (filed with the Kentucky PSC): PECO fixed charge $10.51 a month",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        {
+          "id": "distribution_kwh",
+          "name": "Variable distribution charge including riders (remainder)",
+          "category": "distribution_base",
+          "value": 0.067561,
+          "unit": "$/kWh",
+          "source": "Derived: PA PUC press release, 18 November 2021 (Docket R-2021-3024601): 700 kWh residential bill rises from $100.29 to $106.95, less the fixed charge and the Price to Compare. Not split between base rate and riders",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        },
+        {
+          "id": "price_to_compare",
+          "name": "Price to Compare (generation and transmission)",
+          "category": "supply_energy",
+          "value": 0.07021,
+          "unit": "$/kWh",
+          "source": "PECO residential Price to Compare table, December 2021 to February 2022: 7.021 cents/kWh (transmission included)",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        }
+      ]
+    }
+  },
+  "rr_bridge": {
+    "scope": {
+      "functions": [
+        "distribution"
+      ],
+      "note": "Distribution only (transmission is a FERC formula rate billed separately). The utility operates only in Pennsylvania, so no jurisdictional split applies. PECO is a combined electric and gas utility: electric figures only.",
+      "jurisdiction_share": {
+        "2021": {
+          "value": 1.0,
+          "unit": "share",
+          "source": "All electric distribution is in Pennsylvania",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "2025": {
+          "value": 1.0,
+          "unit": "share",
+          "source": "All electric distribution is in Pennsylvania",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        }
+      }
+    },
+    "allowed_return": {
+      "2021": {
+        "roe": {
+          "value": 0.1005,
+          "unit": "share",
+          "source": "Proxy: PA PUC benchmark equity return for the electric DSIC, 10.05% (PPL Q3 2026 Investor Update; FirstEnergy 2026 FactBook). Not an authorised base-rate return: the settlements state none. The same value is used in 2021 and 2025, so the bridge shows no ROE effect",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        },
+        "equity_ratio": {
+          "value": 0.537,
+          "unit": "share",
+          "source": "Derived: FERC Form 1 2021 (PUDL): proprietary capital / (proprietary capital + long-term debt)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "cost_of_debt": {
+          "value": 0.0367,
+          "unit": "share",
+          "source": "Derived: FERC Form 1 2021 (PUDL): interest on long-term debt and associated-company debt / long-term debt",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        }
+      },
+      "2025": {
+        "roe": {
+          "value": 0.1005,
+          "unit": "share",
+          "source": "Proxy: PA PUC benchmark equity return for the electric DSIC, 10.05% (PPL Q3 2026 Investor Update; FirstEnergy 2026 FactBook). Not an authorised base-rate return: the settlements state none. The same value is used in 2021 and 2025, so the bridge shows no ROE effect",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        },
+        "equity_ratio": {
+          "value": 0.536,
+          "unit": "share",
+          "source": "Derived: FERC Form 1 2025 (PUDL): proprietary capital / (proprietary capital + long-term debt)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "cost_of_debt": {
+          "value": 0.0403,
+          "unit": "share",
+          "source": "Derived: FERC Form 1 2025 (PUDL): interest on long-term debt and associated-company debt / long-term debt",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        }
+      }
+    },
+    "form1": {
+      "2021": {
+        "dep_common": {
+          "value": 41.41,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "dep_distribution": {
+          "value": 158.588,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "dep_general": {
+          "value": 21.214,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced",
+          "notes": "PUDL reports the 2021 amount under regional transmission and market operation; PECO has no such plant, so it is read as general plant."
+        },
+        "dep_intangible": {
+          "value": 18.14,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "dep_total": {
+          "value": 266.851,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "dep_transmission": {
+          "value": 27.499,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "income_taxes": {
+          "value": 53.586,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched114 (electric: current + other + deferred provisions - deferred credits + ITC adjustments), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "net_adit": {
+          "value": -1723.913,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base, stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "net_plant_total_company": {
+          "value": 11119.892,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, page 200 (Summary of Utility Plant), net utility plant, total of all departments, via PUDL core_ferc1__yearly_utility_plant_summary_sched200 (utility_type total, utility_plant_net), accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "net_working_capital": {
+          "value": 251.314,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base, stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "np_distribution": {
+          "value": 5913.756,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending balance by rate_base_category: net plant by function, working capital, net ADIT), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "np_general": {
+          "value": 207.961,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending balance by rate_base_category: net plant by function, working capital, net ADIT), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "np_intangible": {
+          "value": 225.913,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending balance by rate_base_category: net plant by function, working capital, net ADIT), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "np_production": {
+          "value": 0.0,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending balance by rate_base_category: net plant by function, working capital, net ADIT), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "np_transmission": {
+          "value": 1231.08,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending balance by rate_base_category: net plant by function, working capital, net ADIT), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_admin_general": {
+          "value": 173.123,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_ag_employee_pensions_benefits": {
+          "value": 26.55,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, electric O&M account 926 (employee pensions and benefits, inside administrative and general), via PUDL core_ferc1__yearly_operating_expenses_sched320 (expense_type employee_pensions_and_benefits), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_customer_accounts": {
+          "value": 119.669,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_customer_service": {
+          "value": 70.577,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_distribution": {
+          "value": 358.282,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_production": {
+          "value": 744.706,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_purchased_power": {
+          "value": 743.752,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_regional_market": {
+          "value": 0.032,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_sales": {
+          "value": 0.75,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_transmission": {
+          "value": 209.297,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "operating_revenues": {
+          "value": 2657.953,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched114 (electric), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "property_tax_total_company": {
+          "value": 17.924,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, page 262 (Taxes Accrued, Prepaid and Charged During Year), taxes charged, all utility departments: rows whose kind of tax is property / real estate, via PUDL raw XBRL",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "taxes_other_than_income": {
+          "value": 174.067,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched114 (electric), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        }
+      },
+      "2025": {
+        "dep_common": {
+          "value": 48.517,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "dep_distribution": {
+          "value": 252.579,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "dep_general": {
+          "value": 15.416,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "dep_intangible": {
+          "value": 0.0,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "dep_total": {
+          "value": 357.116,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "dep_transmission": {
+          "value": 40.605,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_depreciation_summary_sched336 (depreciation_amortization_total by plant function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "income_taxes": {
+          "value": 25.857,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched114 (electric: current + other + deferred provisions - deferred credits + ITC adjustments), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "net_adit": {
+          "value": -1870.006,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base, stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "net_plant_total_company": {
+          "value": 15932.362,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, page 200 (Summary of Utility Plant), net utility plant, total of all departments, via PUDL core_ferc1__yearly_utility_plant_summary_sched200 (utility_type total, utility_plant_net), accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "net_working_capital": {
+          "value": 157.667,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base, stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "np_distribution": {
+          "value": 8945.566,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending balance by rate_base_category: net plant by function, working capital, net ADIT), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "np_general": {
+          "value": 125.07,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending balance by rate_base_category: net plant by function, working capital, net ADIT), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "np_intangible": {
+          "value": 7.077,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending balance by rate_base_category: net plant by function, working capital, net ADIT), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "np_production": {
+          "value": 0.0,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending balance by rate_base_category: net plant by function, working capital, net ADIT), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "np_transmission": {
+          "value": 1550.742,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) out_ferc1__yearly_rate_base (electric ending balance by rate_base_category: net plant by function, working capital, net ADIT), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_admin_general": {
+          "value": 236.708,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_ag_employee_pensions_benefits": {
+          "value": 30.109,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, electric O&M account 926 (employee pensions and benefits, inside administrative and general), via PUDL core_ferc1__yearly_operating_expenses_sched320 (expense_type employee_pensions_and_benefits), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_customer_accounts": {
+          "value": 189.857,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_customer_service": {
+          "value": 104.186,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_distribution": {
+          "value": 400.001,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_production": {
+          "value": 1220.704,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_purchased_power": {
+          "value": 1133.435,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_regional_market": {
+          "value": 0.058,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_sales": {
+          "value": 0.854,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "om_transmission": {
+          "value": 285.912,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_operating_expenses_sched320 (electric O&M by function), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "operating_revenues": {
+          "value": 3827.875,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched114 (electric), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "property_tax_total_company": {
+          "value": 19.25,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, page 262 (Taxes Accrued, Prepaid and Charged During Year), taxes charged, all utility departments: rows whose kind of tax is property / real estate, via PUDL raw XBRL",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        "taxes_other_than_income": {
+          "value": 231.558,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025, PECO Energy Company, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_statements_sched114 (electric), stable release, accessed December 2026",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        }
+      }
+    },
+    "step_2026": {
+      "value": 64.0,
+      "unit": "$M a year",
+      "source": "PA PUC Docket R-2024-3046931: the one-time $64M credit ended on 1 January 2026, so the 2024 increase rises from $290M to $354M. No new 2026 base-rate increase: the 2026 filing was withdrawn",
+      "as_of": "2026-12-27",
+      "status": "derived"
+    },
+    "capital_categories": {
+      "method": "Distribution net plant growth split by the forward model's bau_plan.category_shares for this utility (growth / replacement / gridmod / other; status as in the utility JSON). Storm and resilience spending is not separable in Form 1 and sits inside replacement; IT and other = general and intangible plant (Form 1) plus the \"other\" share.",
+      "shares_from": "forward_assumptions.bau_plan.params.category_shares"
+    },
+    "note": "Revenue requirement on a Form 1 functional basis for 2021 and 2025 (return on functional rate base at the allowed after-tax WACC, depreciation, O&M, taxes other than income, income taxes; general, intangible and A&G costs allocated to the scope by plant or O&M share; jurisdictional share 1.0), then the approved 2026 rate-case step. Computed in engine/lookback.py with the forward model's revenue-requirement structure. Net plant that PUDL does not classify by function (completed construction not classified, and other) is outside the method, as for the other utilities. Pennsylvania gross receipts tax is in taxes other than income. General and intangible plant reported for PECO falls from $433.9M (2021) to $132.1M (2025); the cause was not located.",
+    "property_tax_attribution": {
+      "method": "Plant-related property tax = the property tax / net plant ratio (Form 1 page 262 property and real estate taxes charged, all departments, / Form 1 page 200 net utility plant, all departments) x the scope's functional rate-base plant (scope net plant + allocated general and intangible plant, after the jurisdictional share). Property tax is assessed on plant value, so a uniform ratio attributes it to plant in proportion to net book value; assessed values, local rates and special-franchise valuation differ by plant type and locality, so this is an attribution, not a measured split. Non-plant taxes = the scope's taxes other than income (as in the detailed bridge) - plant-related property tax (payroll, gross receipts, franchise, sales and use and other taxes).",
+      "ratio": {
+        "2021": {
+          "value": 0.00161189,
+          "unit": "share of net plant a year",
+          "source": "Derived: Form 1 2021 property_tax_total_company / net_plant_total_company (both in rr_bridge.form1)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "2025": {
+          "value": 0.00120823,
+          "unit": "share of net plant a year",
+          "source": "Derived: Form 1 2025 property_tax_total_company / net_plant_total_company (both in rr_bridge.form1)",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        }
+      }
+    },
+    "om_normalisation": {
+      "applied": false,
+      "check": "Not driven by pension or retiree-benefit credits: Form 1 account 926 (employee pensions and benefits) is $26.6M in 2021 and $30.1M in 2025 (positive in both years), against administrative and general costs of $173.1M and $236.7M. Reported and normalised O&M are the same.",
+      "method": "Normalised O&M = reported O&M (Form 1 functional basis) - non-service pension and retiree-benefit costs in administrative and general, allocated to the scope by the same O&M share as the rest of A&G and then by the jurisdictional share. The detailed bridge keeps reported O&M; the grouped view uses normalised O&M and shows the non-service change as its own reconciling line.",
+      "non_service_benefits_electric": {
+        "2021": {
+          "value": 0.0,
+          "unit": "$M nominal",
+          "source": "Check: Form 1 account 926 is 26.6 (2021) and 30.1 (2025) $M; not credit-driven, so no normalisation is applied",
+          "as_of": "2026-12-27",
+          "status": "setting"
+        },
+        "2025": {
+          "value": 0.0,
+          "unit": "$M nominal",
+          "source": "Check: Form 1 account 926 is 26.6 (2021) and 30.1 (2025) $M; not credit-driven, so no normalisation is applied",
+          "as_of": "2026-12-27",
+          "status": "setting"
+        }
+      }
+    }
+  },
+  "supply_side": {
+    "influence": "Influenced, not controlled, by the distribution utility: set by wholesale markets (PJM auctions), FERC formula rates or fuel markets; the utility affects them only through its load, procurement and the resources it connects.",
+    "capacity_prices": {
+      "pjm": [
+        {
+          "delivery_year": "2021/2022",
+          "zone": "PECO",
+          "value": 165.73,
+          "unit": "$/MW-day (UCAP)",
+          "source": "PJM 2021/2022 BRA Report (May 2018); shared/capacity_markets/PJM.json bra_history",
+          "as_of": "2026-12-27",
+          "status": "derived",
+          "notes": "Zone price = the clearing price of the smallest constrained LDA containing it."
+        },
+        {
+          "delivery_year": "2022/2023",
+          "zone": "PECO",
+          "value": 97.86,
+          "unit": "$/MW-day (UCAP)",
+          "source": "PJM 2022/2023 BRA Report (May 2021); shared/capacity_markets/PJM.json bra_history",
+          "as_of": "2026-12-27",
+          "status": "derived",
+          "notes": "Zone price = the clearing price of the smallest constrained LDA containing it."
+        },
+        {
+          "delivery_year": "2023/2024",
+          "zone": "PECO",
+          "value": 49.49,
+          "unit": "$/MW-day (UCAP)",
+          "source": "PJM 2023/2024 BRA Report (June 2022); shared/capacity_markets/PJM.json bra_history",
+          "as_of": "2026-12-27",
+          "status": "derived",
+          "notes": "Zone price = the clearing price of the smallest constrained LDA containing it."
+        },
+        {
+          "delivery_year": "2024/2025",
+          "zone": "PECO",
+          "value": 53.6,
+          "unit": "$/MW-day (UCAP)",
+          "source": "PJM 2024/2025 BRA Report (Dec 2022); shared/capacity_markets/PJM.json bra_history",
+          "as_of": "2026-12-27",
+          "status": "derived",
+          "notes": "Zone price = the clearing price of the smallest constrained LDA containing it."
+        },
+        {
+          "delivery_year": "2025/2026",
+          "zone": "PECO",
+          "value": 269.92,
+          "unit": "$/MW-day (UCAP)",
+          "source": "PJM 2025/2026 BRA Report; shared/capacity_markets/PJM.json bra_history",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        {
+          "delivery_year": "2026/2027",
+          "zone": "PECO",
+          "value": 329.17,
+          "unit": "$/MW-day (UCAP)",
+          "source": "PJM 2026/2027 BRA Report; shared/capacity_markets/PJM.json bra_history",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        {
+          "delivery_year": "2027/2028",
+          "zone": "PECO",
+          "value": 333.44,
+          "unit": "$/MW-day (UCAP)",
+          "source": "PJM 2027/2028 BRA Report; shared/capacity_markets/PJM.json bra_history",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
+        {
+          "delivery_year": "2028/2029",
+          "zone": "PECO",
+          "value": 325.0,
+          "unit": "$/MW-day (UCAP)",
+          "source": "PJM 2028/2029 BRA Report; shared/capacity_markets/PJM.json bra_history",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        }
+      ],
+      "nyiso": null,
+      "note": "PJM PECO zone (EMAAC)."
+    },
+    "energy_supply_cents_kwh": [
+      {
+        "year": 2021,
+        "value": 5.3912,
+        "unit": "cents/kWh nominal",
+        "source": "EIA Form 861, 2021, PECO (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part C)",
+        "as_of": "2026-12-27",
+        "status": "derived",
+        "notes": "Implied supply component of the average residential price (energy, capacity and transmission). Averages, not tariffs."
+      },
+      {
+        "year": 2022,
+        "value": 6.3513,
+        "unit": "cents/kWh nominal",
+        "source": "EIA Form 861, 2022, PECO (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part C)",
+        "as_of": "2026-12-27",
+        "status": "derived",
+        "notes": "Implied supply component of the average residential price (energy, capacity and transmission). Averages, not tariffs."
+      },
+      {
+        "year": 2023,
+        "value": 7.658,
+        "unit": "cents/kWh nominal",
+        "source": "EIA Form 861, 2023, PECO (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part C)",
+        "as_of": "2026-12-27",
+        "status": "derived",
+        "notes": "Implied supply component of the average residential price (energy, capacity and transmission). Averages, not tariffs."
+      },
+      {
+        "year": 2024,
+        "value": 6.5801,
+        "unit": "cents/kWh nominal",
+        "source": "EIA Form 861, 2024, PECO (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part C)",
+        "as_of": "2026-12-27",
+        "status": "derived",
+        "notes": "Implied supply component of the average residential price (energy, capacity and transmission). Averages, not tariffs."
+      },
+      {
+        "year": 2025,
+        "value": 7.526,
+        "unit": "cents/kWh nominal",
+        "source": "EIA Form 861, 2025, PECO (PA part): residential bundled average revenue per kWh (Part A) minus delivery-only average revenue per kWh (Part C)",
+        "as_of": "2026-12-27",
+        "status": "derived",
+        "notes": "Implied supply component of the average residential price (energy, capacity and transmission). Averages, not tariffs."
+      }
+    ],
+    "transmission": [
+      {
+        "year": 2022,
+        "value": 159.022702,
+        "unit": "$M a year, zonal revenue requirement",
+        "source": "PJM Network Integration Transmission Service rates, January 2022",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      {
+        "year": 2026,
+        "value": 247.5,
+        "unit": "$M a year, zonal revenue requirement",
+        "source": "PJM Network Integration Transmission Service rates, June 2026",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      {
+        "year": 2022,
+        "value": 19.517,
+        "unit": "$/kW-year, zone rate",
+        "source": "PJM Network Integration Transmission Service rates, January 2022",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      {
+        "year": 2026,
+        "value": 29.542,
+        "unit": "$/kW-year, zone rate",
+        "source": "PJM Network Integration Transmission Service rates, June 2026",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      {
+        "year": 2024,
+        "value": 0.00858,
+        "unit": "$/kWh, residential Transmission Service Charge",
+        "source": "PECO tariff, December 2024",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      {
+        "year": 2026,
+        "value": 0.009957,
+        "unit": "$/kWh, residential Transmission Service Charge",
+        "source": "utilities/PECO.json starting_bill (December 2026)",
+        "as_of": "2026-12-27",
+        "status": "derived"
+      },
+      {
+        "year": 2021,
+        "value": null,
+        "unit": null,
+        "source": "Not located: PECO residential Transmission Service Charge in 2021",
+        "as_of": "2026-12-27",
+        "status": "_VERIFY"
+      }
+    ]
+  },
+  "proceedings": [
+    {
+      "docket": "R-2021-3024601",
+      "type": "base rates (settlement)",
+      "filed": {
+        "value": "2021-03-30",
+        "unit": "date",
+        "source": "PA PUC order and press release, Docket R-2021-3024601 (18 Nov 2021)",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "decided": {
+        "value": "2021-11-18",
+        "unit": "date",
+        "source": "PA PUC order and press release, Docket R-2021-3024601 (18 Nov 2021)",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "status": "decided",
+      "rate_years": "from 1 January 2022",
+      "revenue_requested_m": {
+        "value": 246.0,
+        "unit": "$M a year",
+        "source": "PA PUC order and press release, Docket R-2021-3024601 (18 Nov 2021)",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "revenue_approved_m": {
+        "value": 132.0,
+        "unit": "$M a year",
+        "source": "PA PUC order and press release, Docket R-2021-3024601 (18 Nov 2021): $132M net; $35.7M of DSIC revenue rolled into base rates",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "roe_requested": {
+        "value": null,
+        "unit": "share",
+        "source": "Not located: requested ROE",
+        "as_of": "2026-12-27",
+        "status": "_VERIFY"
+      },
+      "roe_granted": {
+        "value": null,
+        "unit": "share",
+        "source": "Settlement states no return on equity (black-box settlement)",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "capital_adjustments": [],
+      "commission_reasons": [],
+      "notes": "",
+      "comparison": {
+        "basis": "annual increase requested against settled",
+        "included_in_totals": true,
+        "temporary": false,
+        "requested_m": {
+          "value": 246.0,
+          "unit": "$M a year (nominal)",
+          "source": "Derived from revenue_requested_m of R-2021-3024601",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "approved_m": {
+          "value": 132.0,
+          "unit": "$M a year (nominal)",
+          "source": "Derived from revenue_approved_m of R-2021-3024601",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        }
+      }
+    },
+    {
+      "docket": "R-2024-3046931",
+      "type": "base rates (settlement)",
+      "filed": {
+        "value": "2024-03-28",
+        "unit": "date",
+        "source": "PA PUC opinion and order, Docket R-2024-3046931 (12 Dec 2024), https://www.puc.pa.gov/pcdocs/1851331.pdf",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "decided": {
+        "value": "2024-12-12",
+        "unit": "date",
+        "source": "PA PUC opinion and order, Docket R-2024-3046931 (12 Dec 2024), https://www.puc.pa.gov/pcdocs/1851331.pdf",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "status": "decided",
+      "rate_years": "from 1 January 2025",
+      "revenue_requested_m": {
+        "value": 464.0,
+        "unit": "$M a year",
+        "source": "PA PUC opinion and order, Docket R-2024-3046931 (12 Dec 2024), https://www.puc.pa.gov/pcdocs/1851331.pdf",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "revenue_approved_m": {
+        "value": 354.0,
+        "unit": "$M a year",
+        "source": "PA PUC opinion and order, Docket R-2024-3046931 (12 Dec 2024), https://www.puc.pa.gov/pcdocs/1851331.pdf: approximately $354 million, exclusive of the $64.3 million of revenues recovered through the DSIC. A one-time $64M credit made the 2025 increase $290M",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "roe_requested": {
+        "value": 0.1095,
+        "unit": "share",
+        "source": "Exelon Form 10-Q, Q3 2024, pending distribution base rate case table (SEC XBRL R44)",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "roe_granted": {
+        "value": null,
+        "unit": "share",
+        "source": "Settlement states no return on equity (black-box settlement)",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "capital_adjustments": [],
+      "commission_reasons": [],
+      "notes": "Two different $64M figures: a one-time bill credit in 2025, and DSIC revenue rolled into base rates.",
+      "comparison": {
+        "basis": "annual increase requested against settled, before the one-time 2025 credit",
+        "included_in_totals": true,
+        "temporary": false,
+        "requested_m": {
+          "value": 464.0,
+          "unit": "$M a year (nominal)",
+          "source": "Derived from revenue_requested_m of R-2024-3046931",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "approved_m": {
+          "value": 354.0,
+          "unit": "$M a year (nominal)",
+          "source": "Derived from revenue_approved_m of R-2024-3046931",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        }
+      }
+    },
+    {
+      "docket": "R-2026-3060859",
+      "type": "base rates (withdrawn before a decision)",
+      "filed": {
+        "value": "2026-03-30",
+        "unit": "date",
+        "source": "Exelon Q1 and Q2 2026 earnings decks; PA PUC Docket R-2026-3060859",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "decided": {
+        "value": "2026-04-30",
+        "unit": "date",
+        "source": "Exelon Q1 and Q2 2026 earnings decks; PA PUC Docket R-2026-3060859",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "status": "withdrawn",
+      "rate_years": "none",
+      "revenue_requested_m": {
+        "value": 429.0,
+        "unit": "$M a year",
+        "source": "Exelon Q1 and Q2 2026 earnings decks; PA PUC Docket R-2026-3060859",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "revenue_approved_m": {
+        "value": null,
+        "unit": "$M a year",
+        "source": "None: PECO withdrew the filing on 16 April 2026; the docket closed on 30 April 2026",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "roe_requested": {
+        "value": null,
+        "unit": "share",
+        "source": "Not located: requested ROE",
+        "as_of": "2026-12-27",
+        "status": "_VERIFY"
+      },
+      "roe_granted": {
+        "value": null,
+        "unit": "share",
+        "source": "None: the filing was withdrawn",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "capital_adjustments": [],
+      "commission_reasons": [],
+      "notes": "Requested $429M (12.5%; +$20.08 a month at 700 kWh). Withdrawn on 16 April 2026 after public pressure from the Governor. Excluded from the asked-and-granted totals. The date in decided is the docket closing date.",
+      "comparison": {
+        "basis": "withdrawn: no decision, so not compared",
+        "included_in_totals": false,
+        "temporary": false,
+        "requested_m": {
+          "value": 429.0,
+          "unit": "$M a year (nominal)",
+          "source": "Derived from revenue_requested_m of R-2026-3060859",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "approved_m": {
+          "value": null,
+          "unit": "$M a year (nominal)",
+          "source": "None: the filing was withdrawn",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        }
+      }
+    }
+  ],
+  "class_allocation": [
+    {
+      "docket": "R-2021-3024601",
+      "residential_share_of_increase": {
+        "value": null,
+        "unit": "share",
+        "source": "Not located: class allocation of the settled increase",
+        "as_of": "2026-12-27",
+        "status": "_VERIFY"
+      },
+      "residential_share_of_sales": {
+        "value": 0.3931,
+        "unit": "share",
+        "source": "EIA Form 861, 2021, PA part: residential / total retail sales, Parts A + C",
+        "as_of": "2026-12-27",
+        "status": "derived"
+      },
+      "customer_charge_before": {
+        "value": null,
+        "unit": "$/month",
+        "source": "Not located: Rate R fixed charge before January 2022",
+        "as_of": "2026-12-27",
+        "status": "_VERIFY"
+      },
+      "customer_charge_after": {
+        "value": 10.51,
+        "unit": "$/month",
+        "source": "Pennsylvania utility rate comparison, May 2022 (filed with the Kentucky PSC)",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      }
+    },
+    {
+      "docket": "R-2024-3046931",
+      "residential_share_of_increase": {
+        "value": null,
+        "unit": "share",
+        "source": "Not located: class allocation of the settled increase",
+        "as_of": "2026-12-27",
+        "status": "_VERIFY"
+      },
+      "residential_share_of_sales": {
+        "value": 0.3903,
+        "unit": "share",
+        "source": "EIA Form 861, 2024, PA part: residential / total retail sales, Parts A + C",
+        "as_of": "2026-12-27",
+        "status": "derived"
+      },
+      "customer_charge_before": {
+        "value": 10.54,
+        "unit": "$/month",
+        "source": "PECO tariff, December 2024, Rate R",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      },
+      "customer_charge_after": {
+        "value": 11.29,
+        "unit": "$/month",
+        "source": "PECO tariff, January 2025, Rate R (+$0.75; +$3.78 requested)",
+        "as_of": "2026-12-27",
+        "status": "sourced"
+      }
+    }
+  ]
+}
