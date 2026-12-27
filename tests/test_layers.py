@@ -1434,6 +1434,36 @@ def test_transmission_usage_recovery(key, nb):
         LY.project_layers(uj, p, overrides={('transmission', 'transmission_usage_recovery'): 'other'})
 
 
+def test_ppl_published_rate_base():
+    """BAU distribution rate base equals PPL's published path in plan years. The adjustment is non-cash and the same in
+    both cases, so capex, depreciation, savings, pool and earnings do not move, and 2026 stays at the rate case."""
+    uj, p = _utility(*next(u for u in UTILS if u[0] == 'PPL'))
+    bp = uj['forward_assumptions']['bau_plan']['params']
+    a = LY.project_layers(uj, p, overrides={('bau_plan', 'rate_base_reconciliation'): 'none'})
+    b = LY.project_layers(uj, p)
+    rb = b['bau'].set_index('year')['wires_rate_base_m']
+    np.testing.assert_allclose(rb.loc[bp['dist_rate_base_years']['value']], bp['dist_rate_base_published_m']['value'], rtol=1e-12)
+    assert b['bau']['rr_dist_m'].iloc[0] == pytest.approx(a['bau']['rr_dist_m'].iloc[0], rel=1e-12)
+    np.testing.assert_array_equal(b['bau']['rate_base_adjustment_m'].values, b['ss']['rate_base_adjustment_m'].values)
+    adj = b['bau']['rate_base_adjustment_m'] / (b['bau']['wires_rate_base_m'] + b['bau']['rate_base_adjustment_m'])
+    np.testing.assert_allclose(adj.iloc[5:], adj.iloc[4], rtol=1e-12)
+    for c in ('savings_pool_m', 'shared_savings_earnings_m', 'capex_m'):
+        np.testing.assert_allclose(a['ss'][c], b['ss'][c], rtol=1e-9, atol=1e-9)
+    m = 'Customer savings ($B, undiscounted nominal)'
+    assert LY.system_summary(a)[m] == pytest.approx(LY.system_summary(b)[m], rel=1e-12)
+    np.testing.assert_allclose(a['bau']['rr_dist_m'] - a['ss']['rr_dist_m'], b['bau']['rr_dist_m'] - b['ss']['rr_dist_m'], atol=1e-8)
+
+
+def test_ppl_transmission_true_up_share():
+    """Central keeps the December 2026 charge; the high level returns to 3.326 cents from December 2027."""
+    uj, p = _utility(*next(u for u in UTILS if u[0] == 'PPL'))
+    c = LY.project_layers(uj, p)['bau'].set_index('year')['bill_transmission']
+    h = LY.project_layers(uj, p, overrides={('projection', 'transmission_true_up_share'): 'high'})['bau'].set_index('year')['bill_transmission']
+    assert c[2026] == h[2026] == pytest.approx(42.95)
+    assert h[2027] / c[2027] == pytest.approx(1 - (1 - 3.326 / 4.295) / 12, rel=1e-4)
+    np.testing.assert_allclose(h.loc[2028:] / c.loc[2028:], 3.326 / 4.295, rtol=1e-9)
+
+
 @pytest.mark.parametrize('key,nb', UTILS)
 def test_growth_link_rule(key, nb):
     """The growth link is off when the plan's core load growth is below 0.25% a year, or negative."""

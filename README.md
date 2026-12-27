@@ -108,14 +108,14 @@ Customers still save, mostly through efficiency and capacity.
 |---|---|---|
 | **Customer savings 2026–2050, $B undiscounted** | **6.4** (1.5–14.3) | **6.8** (3.0–12.7) |
 | Customer savings, $B NPV 3% (2026 $) | 3.9 (0.9–8.7) | 4.2 (1.9–7.8) |
-| Average residential bill, $/month lower in 2035 | 5.47 (1.55–11.01) | 7.09 (3.54–11.87) |
-| Average residential bill, $/month lower in 2050 | 20.16 (5.47–40.61) | 20.83 (9.67–35.68) |
-| 2050 saving as % of the BAU delivery bill | 9% (3%–19%) | 11% (5%–18%) |
+| Average residential bill, $/month lower in 2035 | 5.47 (1.55–11.01) | 7.47 (3.74–12.45) |
+| Average residential bill, $/month lower in 2050 | 20.16 (5.47–40.61) | 21.77 (10.16–37.08) |
+| 2050 saving as % of the BAU delivery bill | 9% (3%–19%) | 12% (5%–20%) |
 | New flexible MW by 2050 | 521 (5–1,864) | 455 (9–1,521) |
 | Upgrade Delay avoided, MW-years (MW affected in BAU) | 51 (0–84) of 31 MW | 21 (21–21) of 4 MW |
 | Shared savings earnings, $B undiscounted | 1.65 (0.63–3.96) | 0.77 (0.19–2.23) |
 
-**Large loads are kept apart.** PPL Electric expects about 7,000 MW of new data-centre load by 2030, close to its whole present peak. The model holds it in a separate block. It dilutes the transmission line on everyone's bill and changes no system-wide saving or earnings figure (METHODOLOGY 3.2a).
+**Large loads are kept apart.** PPL Electric expects about 7,000 MW of new data-centre load by 2030, close to its whole present peak. The model holds it in a separate block. It changes the transmission line on everyone's bill, in BAU and shared savings alike, and no system-wide saving or earnings figure. Named scenarios show who pays for transmission: today's tariff, large loads paying for what they cause, a plan built for load that doesn't come, and no data centres (METHODOLOGY 3.2a).
 
 **Published-plan vs model-derived BAU (Central).** The capital plans call for more distribution spending than the network model generated (Pepco is the exception), so there is more to defer and right-size. Connecticut's "plan" columns use the derived paths described above. The model-derived BAU remains selectable (`bau_plan.basis: 'model'`). All $ nominal.
 
@@ -221,14 +221,15 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel
     - RG&E's is the Gold Book zone (proxy). Matching it with RG&E's 57% share of the zone's large loads needs RG&E's other load to fall 1.7%/yr.
   - **RG&E's data centres** follow the NYISO 2026 Gold Book Zone B large-load forecast, allocated by RG&E's share of the zone's peak (57%).
   - The addressable shares (how much shared savings can defer or right-size) are settings.
-- **About half of the measured inputs are still `_VERIFY`.** By utility: Con Edison 47%, Dominion 45%, Pepco 51%, RG&E 63%, Eversource CT 59%, United Illuminating 60%, PECO 54%, PPL Electric 55% of the measured inputs in `starting_bill` and `forward_assumptions` (32 / 32 / 35 / 42 / 40 / 41 / 36 / 37% of all status-tagged inputs, including settings) (counts by layer in [ASSUMPTIONS.md](docs/ASSUMPTIONS.md)). Each one carries the reason and what would confirm it.
+- **About half of the measured inputs are still `_VERIFY`.** By utility: Con Edison 47%, Dominion 45%, Pepco 51%, RG&E 63%, Eversource CT 59%, United Illuminating 60%, PECO 54%, PPL Electric 55% of the measured inputs in `starting_bill` and `forward_assumptions` (32 / 32 / 35 / 42 / 40 / 41 / 36 / 36% of all status-tagged inputs, including settings) (counts by layer in [ASSUMPTIONS.md](docs/ASSUMPTIONS.md)). Each one carries the reason and what would confirm it.
 - **Proxies.** Con Edison, RG&E, Pepco, the Connecticut pair and the Pennsylvania pair use Dominion's measured network loading as a `_VERIFY` proxy until their own feeder data is found. New York uses PJM's price spreads for wholesale energy, and the other utilities use Con Edison's connection timelines for ordinary load.
 - **Avoided transmission is split in two.** (b) transmission upgrades deferred counts in customer savings. Its realisation is 0 / 0.5 / 1.0 by scenario where PJM or ISO-NE plans the transmission (Dominion, Pepco, PECO, PPL Electric, Eversource CT, UI) and 0.5 / 0.8 / 1.0 where the utility plans its own (Con Edison, RG&E). (a) the lower share of zonal transmission costs is a cost shift within the PJM zone (in Connecticut, within New England's pooled Regional Network Service), reported separately and outside the pool. Transmission rates and returns are FERC-jurisdictional (METHODOLOGY 3.8a).
 - **ROE is a separate lever.** Central assumes no change in allowed ROE. Changing it moves bills and the utility's equity return, not shared savings earnings.
 - **Spatially aggregate.** Loading bands approximate the network; real outcomes depend on feeder-level constraints and where flexibility is sited.
 - **RG&E data is provisional** until the final order in Case 25-E-0379.
 - **Connecticut.** Rate bases are derived from FERC Form 1 or a proposed decision (no final rate-order figure in this build), and CL&P's pending Docket 26-05-10 could change its starting point. The model is summer-peak based, while Connecticut moves toward winter peaks in the 2030s.
-- **Pennsylvania.** Settlements state no ROE, capital structure or rate base, so these come from investor filings and a PUC benchmark. PPL Electric's result assumes its transmission charge at 3.326¢/kWh (July to November 2026); the charge rose to 4.295¢ on 1 December.
+- **Pennsylvania.** Settlements state no ROE, capital structure or rate base, so these come from investor filings and a PUC benchmark. PPL Electric starts from its December 2026 transmission charge (4.295¢/kWh), which may include a one-year true-up; 3.326¢ is the low case.
+- **Monthly saving and transmission.** Efficiency lowers a household's transmission line although no transmission cost is avoided. That part is in the monthly saving for the utilities with a separate transmission line, and not in system-wide savings. `transmission_usage_recovery: respread` takes it out (METHODOLOGY 3.8b).
 - **Dollar bases.** Every $ figure is labelled: nominal or 2026 $, undiscounted or NPV (3%, sometimes 7%). Customer savings include efficiency energy valued at the residential supply rate for all customer classes, which likely overstates the commercial and industrial share.
 
 ---

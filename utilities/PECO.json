@@ -1601,9 +1601,11 @@
           "status": "derived"
         },
         "mean_utilisation": {
-          "value": null,
+          "low": 0.7,
+          "central": null,
+          "high": 0.9,
           "unit": "capacity-weighted mean starting planning utilisation (network peak / planning capacity); null = bands as given (79.8%). Set a number to shift every band by one amount to that mean, each capped at 1.0 (load above the planning limit goes in the sub-band); generated mode uses it as the centre (null = the explicit bands' mean)",
-          "source": "Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3, Metric (i): substation-transformer zones at their own local peak average 79.8% planning utilisation (78.3% general utilisation) Dominion value used as a proxy until this utility's own feeder data is found.",
+          "source": "Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3, Metric (i): substation-transformer zones at their own local peak average 79.8% planning utilisation (78.3% general utilisation) Dominion value used as a proxy until this utility's own feeder data is found. Range for the tornado: every loading band shifted to a mean of 70% / 90%, about 10 points either side of Dominion's 79.8%. An assumption.",
           "as_of": "2026-10-31",
           "status": "_VERIFY"
         },
@@ -1792,14 +1794,26 @@
           "status": "setting"
         },
         "category_shares": {
-          "value": [
+          "low": [
+            0.0,
+            0.7152,
+            0.1119,
+            0.1729
+          ],
+          "central": [
             0.2584,
             0.5304,
             0.083,
             0.1282
           ],
+          "high": [
+            0.5015,
+            0.2142,
+            0.2354,
+            0.0489
+          ],
           "unit": "shares of distribution capex: growth, replacement, grid modernisation / resilience, other",
-          "source": "Proxy: RG&E's 2026 split (growth 25.8%, replacement 53.0%, grid modernisation 8.3%, other 12.8%; NYSEG/RG&E Q1 2026 variance report), as for Pepco. PECO's LTIIP III petition (Docket P-2025-3056987, Aug 2025; approval not confirmed) lists $1.97B of accelerated work for 2026-2030: storm hardening, cable, substation retirement and meters, none of it load growth. It covers about a third of distribution capex, so the growth share may be lower than the proxy.",
+          "source": "Proxy: RG&E's 2026 split (growth 25.8%, replacement 53.0%, grid modernisation 8.3%, other 12.8%; NYSEG/RG&E Q1 2026 variance report), as for Pepco. PECO's LTIIP III petition (Docket P-2025-3056987, Aug 2025; approval not confirmed) lists $1.97B of accelerated work for 2026-2030: storm hardening, cable, substation retirement and meters, none of it load growth. It covers about a third of distribution capex, so the growth share may be lower than the proxy. Range for the tornado: low = no growth category, the rest pro rata (PECO's infrastructure filing for 2026-2030, Docket P-2025-3056987, lists none); high = Con Edison's published split.",
           "as_of": "2026-12-27",
           "status": "_VERIFY"
         },
@@ -1915,7 +1929,7 @@
             "2030": 1074
           },
           "unit": "MW added since 2026, by year (linear between years, flat after the last)",
-          "source": "Central derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), Appendix D: PECO industrial sales +3,997 GWh from 2025 to 2030 at 85% load factor = 537 MW. Low none. High double. PJM's large-load adjustment for the zone is 824 MW in 2030 and about 1,700 MW from 2034 (PJM 2026 Load Forecast Report (Jan 2026) data tables, Table B-9).",
+          "source": "Central derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), Appendix D: PECO industrial sales +3,997 GWh from 2025 to 2030 at 85% load factor = 537 MW. Low none. High double. PJM's large-load adjustment for the zone is 824 MW in 2030 and about 1,700 MW from 2034 (PJM 2026 Load Forecast Report (Jan 2026) data tables, Table B-9). The low level is not a world without data centres: the transmission plan stays as published and no added load arrives.",
           "as_of": "2026-12-27",
           "status": "_VERIFY"
         },
@@ -1935,8 +1949,8 @@
         },
         "transmission_cost_treatment": {
           "value": "shared",
-          "unit": "'shared' | 'direct'",
-          "source": "Setting. shared = today's tariffs: large loads take their peak-load share of the transmission revenue requirement.",
+          "unit": "'shared' | 'cost_causation'",
+          "source": "Setting. shared = today's tariff: large loads take their peak-load share of the whole transmission revenue requirement. cost_causation = large loads also pay for the transmission they cause, and keep their peak-load share of the rest (the rule PPL Electric has proposed: PPL Electric petition for a large-load transmission rider (CPTR), Docket P-2026-3065185, 14 Sep 2026; no PECO proposal located).",
           "as_of": "2026-12-27",
           "status": "setting"
         },
@@ -1944,10 +1958,24 @@
           "low": 0.25,
           "central": 0.5,
           "high": 0.75,
-          "unit": "share of growth in transmission rate base paid by large loads ('direct' only)",
-          "source": "Assumption. No PECO proposal located; not used under shared.",
+          "unit": "share of the growth in transmission rate base caused by large loads ('cost_causation', and the 'No data centres' scenario)",
+          "source": "Assumption: 0.50, range 0.25-0.75. No PECO split located. Not used under shared.",
           "as_of": "2026-12-27",
           "status": "_VERIFY"
+        },
+        "added_load_arrival_share": {
+          "value": 1.0,
+          "unit": "share of the added MW that arrives; the transmission plan stays as published",
+          "source": "Setting. 1 = the path as given. The scenario 'Built, but the load doesn't come' uses 0 and 0.5.",
+          "as_of": "2026-12-27",
+          "status": "setting"
+        },
+        "tx_growth_removed_share": {
+          "value": 0.0,
+          "unit": "share of the growth in transmission rate base taken out of the plan",
+          "source": "Setting. 0 = the published plan. The scenario 'No data centres' uses 0.5 (tx_large_load_capex_share, central) with no added load.",
+          "as_of": "2026-12-27",
+          "status": "setting"
         }
       }
     },

@@ -169,6 +169,31 @@ def test_peco_cost_shift_is_zero_without_large_load():
     assert (r['ss']['transmission_allocation_m'] == 0).all()
 
 
+@pytest.mark.parametrize('key,nb', [u for u in UTILS if u[0] in ('PECO', 'PPL')])
+def test_large_load_scenarios(key, nb):
+    """Central is today's tariff; the arrival and growth-removed inputs do what their labels say; savings and earnings
+    are the same in every scenario; the data-centre effect on the line adds up."""
+    uj, p = _utility(key, nb)
+    S = LY.large_load_scenarios(uj, p)
+    assert list(S) == list(LY.LARGE_LOAD_SCENARIOS)
+    _same(LY.project_layers(uj, p, scenario='Central'), S['todays_tariff']['run'])
+    ll = {k: v['run']['bau']['large_load_mw'].values for k, v in S.items()}
+    np.testing.assert_allclose(ll['built_half_load'] - ll['built_no_load'], (ll['todays_tariff'] - ll['built_no_load']) / 2)
+    assert np.ptp(ll['built_no_load']) == np.ptp(ll['no_data_centres']) == 0
+    tx = {k: v['run']['bau'].set_index('year')['avg_bill_transmission'] for k, v in S.items()}
+    assert (tx['no_data_centres'].loc[2027:] < tx['built_no_load'].loc[2027:]).all()
+    assert (tx['built_half_load'].loc[2027:].between(tx['todays_tariff'].loc[2027:] - 1e-9, tx['built_no_load'].loc[2027:] + 1e-9)).all()
+    t = LY.large_load_scenario_table(uj, p, scenarios=S)
+    for c in t.columns:
+        if c.startswith(('Customer', 'Shared')):
+            np.testing.assert_allclose(t[c].astype(float), float(t[c].iloc[0]), rtol=1e-12)
+    e = LY.large_load_transmission_effect(uj, p, scenarios=S)
+    for case in ('bau', 'ss'):
+        np.testing.assert_allclose(e[f'{case}_building'] + e[f'{case}_sharing'], e[f'{case}_net'], atol=1e-9)
+    with pytest.raises(ValueError, match='added_load_arrival_share'):
+        LY.project_layers(uj, p, overrides={('large_load', 'added_load_arrival_share'): 1.2})
+
+
 def test_ppl_cost_causation_cross_check():
     """Independent check: on the July-November 2026 charge (3.326 cents), half the growth caused by large loads puts
     PPL's Central transmission line at about $21 a month in 2030."""

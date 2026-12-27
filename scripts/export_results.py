@@ -289,6 +289,20 @@ def run_block(uj, params, scenario, run=None):
         'value_flows_m': sankey(flows)}
 
 
+LARGE_LOAD_NOTE = (
+    "large_load_scenarios[pace]: Central with different large-load rules and outcomes. todays_tariff = the Central run "
+    "(large loads take their peak-load share of all transmission cost). pay_their_way_25 / 50 / 75 = large loads also pay "
+    "for 25 / 50 / 75% of the growth in transmission rate base (an assumption) and keep their share of the rest; for PPL "
+    "this stands for a rule proposed in September 2026 and pending before the PUC, not policy. built_no_load / "
+    "built_half_load = the transmission plan is built and 0 / 50% of the added load arrives; an upper bound, because "
+    "collateral, minimum payments and exit fees are left out. no_data_centres = no added load, and half of the growth in "
+    "transmission rate base (the same assumption) is not built. transmission_line_effect_usd_month: the data-centre effect on the "
+    "average household's transmission line = building (built_no_load - no_data_centres) + sharing (todays_tariff - "
+    "built_no_load). It occurs in BAU and shared savings alike, so it is not a shared saving. Customer savings and "
+    "earnings are the same in every scenario; the monthly saving moves only because each kWh saved is worth the "
+    "transmission rate.")
+
+
 def headline(run):
     """Headline figures for one run."""
     sm = LY.system_summary(run)
@@ -301,6 +315,31 @@ def headline(run):
             'bau_bill_2050': float(by.loc[2050, 'avg_bill_total']),
             'lower_share_of_zonal_transmission_costs_b': sm['Lower share of zonal transmission costs ($B, undiscounted nominal)'],
             'cost_shifted_to_other_zone_customers_b': sm['Cost shifted to other zone customers ($B, undiscounted nominal)']}
+
+
+def large_load_block(uj, params):
+    """
+    Large-load scenarios at Central (engine.layers.LARGE_LOAD_SCENARIOS), for utilities with a large_load block:
+    per scenario the average residential bill by line, earnings, large-load MW and the headline; and the data-centre
+    effect on the transmission line, which is the same kind of effect in BAU and shared savings (not a shared saving).
+    """
+    sc = LY.large_load_scenarios(uj, params)
+    e = LY.large_load_transmission_effect(uj, params, scenarios=sc)
+    out = {'scenarios': {}, 'transmission_line_effect_usd_month': {
+        'year': YEARS, **{case: {i: _r(e[f'{c}_{i}'], 4) for i in ('building', 'sharing', 'net')}
+                          for c, case in (('bau', 'bau'), ('ss', 'shared_savings'))}}}
+    for k, x in sc.items():
+        b, s = x['run']['bau'], x['run']['ss']
+        out['scenarios'][k] = {
+            'label': x['label'], 'transmission_cost_treatment': x['rule'], 'inputs': x['inputs'],
+            'yearly': {'year': YEARS,
+                       'avg_residential_bill_usd_month': {
+                           case: {c: _r(d[f'avg_bill_{c}']) for c in LY.CATEGORIES} | {'total': _r(d['avg_bill_total'])}
+                           for case, d in (('bau', b), ('shared_savings', s))},
+                       'shared_savings_earnings_m': _r(s['shared_savings_earnings_m'], 3),
+                       'large_load_mw': _r(b['large_load_mw'], 1)},
+            'headline': headline(x['run'])}
+    return out
 
 
 def fast_start_block(uj, params, scenario):
@@ -497,10 +536,14 @@ def build_export(key):
                         'scenarios': list(LY.SCENARIOS), 'paces': list(LY.PACES), 'years': YEARS},
            'runs': {}, 'tornado': {}}
     out['lookback'] = LB.lookback_export(key, uj0)
+    if uj0['forward_assumptions'].get('large_load'):
+        out['metadata']['large_load_note'] = LARGE_LOAD_NOTE
     for pace in LY.PACES:
         uj = with_pace(uj0, pace)
         out['runs'][pace] = {sc: run_export(uj, params, sc) for sc in LY.SCENARIOS}
         out['tornado'][pace] = tornado_rows(uj, params)
+        if uj0['forward_assumptions'].get('large_load'):
+            out.setdefault('large_load_scenarios', {})[pace] = large_load_block(uj, params)
         out.setdefault('advance_stress', {})[pace] = advance_block(uj, params, 'Cautious', sizing='Central')
         out.setdefault('advance_fast_start_stress', {})[pace] = advance_block(with_fast_start(uj), params, 'Cautious',
                                                                               sizing='Central')

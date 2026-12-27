@@ -171,7 +171,7 @@ BAU is what the utility says it will do. By default (`bau_plan.basis: 'published
     - Dominion 1.88% (its own 2025 Company Load Forecast for the DOM LSE (Dominion's own load in PJM's DOM zone), which includes Dominion-served data centres);
     - RG&E 3.0% (Gold Book Zone B: NYISO's annual load forecast for the Rochester area; proxy).
     - PECO 0.48% (the PUC outlook, excluding large loads);
-    - PPL Electric 0.05% (the same outlook, excluding large loads). PPL's growth is close to zero, so a ratio to it is not meaningful: `link_growth_to_load` is off and plan-year capex stays on plan.
+    - PPL Electric 0.05% (the same outlook, excluding large loads). This is below 0.25%, so by the convention above `link_growth_to_load` is off and plan-year capex stays on plan. At the utility-forecast pace the ratio would be 1.0; at the state-policy pace it would be about 14.
   - In the plan years, the growth category is scaled by the model's load growth relative to that assumption. Replacement, grid modernisation and other stay on plan.
   - Plan capex fixed regardless of load remains a setting.
 - **Electrification pace** (`electrification_pace`, central `utility_forecast`).
@@ -342,18 +342,36 @@ A utility with no published transmission rate base has nothing to spread or assi
 |---|---|---|
 | Energised in 2026 | 0 | 300 MW |
 | Added by 2030, low / central / high | 0 / 537 / 1,074 MW | 0 / 6,981 / 10,000 MW |
-| Treatment | `shared` | `shared`; `direct` as a sensitivity |
+| Treatment | `shared` | `shared` |
 
-PPL Electric, Central scenario, average residential bill in $/month at 1,000 kWh:
+**Large-load scenarios** (`large_load_scenarios()`; exported as `large_load_scenarios`). Shared savings are Central in all of them. Average residential bill, nominal $/month (PECO 700 kWh, PPL Electric 1,000 kWh):
 
-| Large-load case | Transmission line 2030 | BAU bill 2050 | Saving 2035 | Saving 2050 | Customer savings 2026–50, $B undiscounted (NPV 3%) |
-|---|---:|---:|---:|---:|---:|
-| Low (none added) | 47.07 | 463 | 8.33 | 23.74 | 6.81 (4.20) |
-| Central, `shared` | 24.95 | 419 | 7.09 | 20.83 | 6.81 (4.20) |
-| High, `shared` | 20.73 | 413 | 6.90 | 20.40 | 6.81 (4.20) |
-| Central, `direct` | 40.13 | 447 | 7.87 | 22.66 | 6.81 (4.20) |
+| Scenario | PECO: line 2030 / 2035 | PECO: saving 2035 / 2050 | PPL: line 2030 / 2035 | PPL: saving 2035 / 2050 |
+|---|---|---|---|---|
+| Today's tariff (Central) | 23.46 / 37.20 | 5.47 / 20.16 | 32.21 / 37.42 | 7.47 / 21.77 |
+| Large loads pay their way, 25% of growth | 19.73 / 31.27 | 5.36 / 19.92 | 29.84 / 33.90 | 7.33 / 21.43 |
+| Large loads pay their way, 50% | 15.99 / 25.35 | 5.25 / 19.68 | 27.47 / 30.38 | 7.18 / 21.09 |
+| Large loads pay their way, 75% | 12.25 / 19.42 | 5.14 / 19.45 | 25.09 / 26.86 | 7.04 / 20.75 |
+| Built, but the load doesn't come: 0% arrives | 24.94 / 39.48 | 5.51 / 20.25 | 60.78 / 76.29 | 9.08 / 25.53 |
+| Built, but the load doesn't come: 50% arrives | 24.18 / 38.31 | 5.49 / 20.20 | 42.11 / 50.21 | 8.00 / 23.01 |
+| No data centres | 16.99 / 26.90 | 5.28 / 19.74 | 51.82 / 61.94 | 8.48 / 24.14 |
 
-System-wide savings, the pool and shared savings earnings do not move. The monthly bill saving does, for one reason: efficiency lowers a household's kWh, and each kWh saved is worth more when the transmission rate per kWh is higher.
+- **Today's tariff:** `shared`.
+- **Large loads pay their way:** `cost_causation`. The share of growth they cause is an assumption (`_VERIFY`; 0.50, range 0.25–0.75). For PPL Electric it stands for the rider PPL proposed on 14 September 2026 (Docket P-2026-3065185). PPL asked the PUC to decide by June 2027. The rule is pending, not policy.
+- **Built, but the load doesn't come:** `shared`, with the transmission plan unchanged. This is an upper bound: PPL's large-load class has collateral, minimum payments and exit fees that would offset part of it, and the model leaves them out. The low level of `path_mw_added` is this case at 0%. It is not a world without data centres.
+- **No data centres:** no added load, and half of the growth in transmission rate base (the same assumption) is not built.
+
+Customer savings and shared savings earnings are the same in every scenario: $6.38B and $1.65B for PECO, $6.81B and $0.77B for PPL Electric (undiscounted nominal). The monthly saving moves for one reason: efficiency lowers a household's kWh, and each kWh saved is worth more when the transmission rate is higher (3.8b).
+
+**The data-centre effect on the transmission line is its own item.** It occurs in BAU and in shared savings alike, so **it is not a shared saving**. `large_load_transmission_effect()` splits it in two (BAU, nominal $/month):
+
+| | PECO 2030 | PECO 2035 | PPL 2030 | PPL 2035 |
+|---|---:|---:|---:|---:|
+| Building: transmission caused by data centres, if they never came | +7.95 | +12.58 | +8.96 | +14.35 |
+| Sharing: they arrive and pay a share of the whole system | −1.48 | −2.28 | −28.57 | −38.88 |
+| Net effect on the household line | +6.47 | +10.30 | −19.61 | −24.53 |
+
+At a 50% share of growth, data centres lower the household line for PPL Electric, where the load is about as large as the present peak, and raise it for PECO, where it is small.
 
 **Limitations.**
 - The effect of data centres on the PJM capacity price is not modelled. Every utility already uses the published auction prices.
@@ -529,7 +547,7 @@ SS capex_t         = BAU capex_t - avoided growth - avoided replacement - avoide
 | RG&E | 25.8% | 53.0% | 8.3% | 12.8% | 2026 Five-Year Plan by category, Q1 2026 capital variance report (derived) |
 | Dominion | 50.0% | 21.4% | 23.7% | 4.9% | **New York proxy:** grid transformation share from the Q4 2025 slides; the rest split in Con Edison's proportions (`_VERIFY`) |
 | Pepco MD | 25.8% | 53.0% | 8.3% | 12.8% | **New York proxy:** RG&E's split; Order No. 92607 describes mainly reliability work (`_VERIFY`) |
-| PECO, PPL Electric | 25.8% | 53.0% | 8.3% | 12.8% | **New York proxy:** RG&E's split (`_VERIFY`). PECO's infrastructure filing for 2026–2030 lists storm hardening, cable, substations and similar work, with no growth category, so 25.8% may be high |
+| PECO, PPL Electric | 25.8% | 53.0% | 8.3% | 12.8% | **New York proxy:** RG&E's split (`_VERIFY`). PECO's infrastructure filing for 2026–2030 lists storm hardening, cable, substations and similar work, with no growth category, so 25.8% may be high. Tornado range: no growth category, to Con Edison's split |
 
 **Load calibration (utility-forecast pace, central).**
 - `calibrate_load()` scales electrification growth by a multiplier m ≥ 0 (keeping the EV / buildings split) so that system peak in the last plan year equals peak_2026 × (1 + plan_load_growth)^n.
@@ -576,7 +594,7 @@ After the plan, its growth tapers to `transmission_growth` by `taper_year`. Inpu
   - Exelon-wide growth: Pepco's 2050 BAU bill $443/month, saving $24.55;
   - derived path (central): $432, saving $23.58;
   - no plan (2.5% growth): $412, saving $21.74.
-- **PPL Electric:** its published transmission rate base ($6.2B in 2025 to $9.5B in 2030).
+- **PPL Electric:** its published transmission rate base ($6.2B in 2025 to $9.5B in 2030). The model uses the published figure in every plan year. Its distribution rate base also follows the published path (`rate_base_reconciliation`), $5.7B in 2026 to $7.7B in 2030.
 - **PECO:** rolled forward from $1.39B (2025) with Exelon's PECO transmission capex at the 3.5% decay, to about $4.1B in 2029.
 
 **Interactions.**
@@ -1133,6 +1151,8 @@ With `respread` and no upgrades deferred, the average household's transmission l
 | Pepco MD | 9.96 / 7.42 | 23.58 / 18.57 | 1.09 / 2.07 | 0.01 / 0.02 |
 | Eversource CT | 6.90 / 4.92 | 19.66 / 16.13 | 1.18 / 1.91 | −0.22 / −0.39 |
 | United Illuminating | 4.10 / 2.24 | 7.80 / 5.12 | 1.54 / 2.26 | −0.88 / −1.27 |
+| PECO | 5.47 / 4.78 | 20.16 / 18.66 | 0.07 / 0.14 | 0.04 / 0.08 |
+| PPL Electric | 7.47 / 5.93 | 21.77 / 18.13 | 0.99 / 2.29 | 0.53 / 1.24 |
 
 **Program surcharges outside core business have the same leak.** They are charged per kWh and not re-spread, so the part shown in the last column is in the monthly saving under both settings. It is negative in Connecticut, where the public-benefits lines are a net credit. It is reported and not changed.
 
@@ -1406,7 +1426,7 @@ other O&M_t         = recalibrated O&M x (1 + inflation)^t + incremental O&M
   - 2026 growth capex does not exceed rate-case capex (asset-condition capex is floored at zero);
   - `wacc` equals `rate_case_wacc` where the latter is set.
 
-  All three hold for the eight utilities. United Illuminating's recalibrated O&M is 59% of its delivery revenue requirement, above the 50% plausibility bound (as for RG&E and Dominion; PPL Electric is about 51% and PECO 48%), which suggests its Form 1 rate base is understated relative to rate-case revenue.
+  All three hold for the eight utilities. United Illuminating's recalibrated O&M is 59% of its delivery revenue requirement, above the 50% plausibility bound (as for RG&E and Dominion; PPL Electric is about 52% and PECO 48%), which suggests its Form 1 rate base is understated relative to rate-case revenue.
 - Both cases are indexed to BAU 2026, so first-year differences show.
 - Sales are net of efficiency, waiting load and curtailed flexible-connection energy.
 
@@ -1824,7 +1844,7 @@ $/month nominal at the benchmark usage:
 | PECO | 700 | 88.19 (50.45 / 37.74) | 126.11 (73.43 / 52.68) | +37.93 (+22.98 / +14.94) |
 | PPL Electric | 1000 | 135.90 (56.75 / 79.14) | 185.99 (65.08 / 120.91) | +50.09 (+8.32 / +41.77) |
 
-**The 2026 tariff bill (`bill_2026_tariff()`)** is shown separately. It is the forward model's starting bill at the benchmark usage, by category: `starting_lines()` with the capacity carve-out and the Pepco Order No. 92607 adjustment. Totals, $/month nominal: Con Edison 215.01, RG&E 159.45, Dominion VA 182.80, Pepco MD 231.63, Eversource CT 174.44, United Illuminating 183.88 (both at 700 kWh, with the May 2026 public-benefits credit), PECO 174.53 (700 kWh), PPL Electric 211.34 (1,000 kWh).
+**The 2026 tariff bill (`bill_2026_tariff()`)** is shown separately. It is the forward model's starting bill at the benchmark usage, by category: `starting_lines()` with the capacity carve-out and the Pepco Order No. 92607 adjustment. Totals, $/month nominal: Con Edison 215.01, RG&E 159.45, Dominion VA 182.80, Pepco MD 231.63, Eversource CT 174.44, United Illuminating 183.88 (both at 700 kWh, with the May 2026 public-benefits credit), PECO 174.53 (700 kWh), PPL Electric 221.03 (1,000 kWh, with the December 2026 transmission charge).
 
 **2021 by category.** No 2021 line-item tariff archive or rate-case bill comparison was located for the first six utilities (for Connecticut, the OCC 2021-22 consumer alerts were not reached). PPL Electric's April 2021 tariff was located and is in 12.5; PECO's earliest is January 2022, with only the total, the fixed charge and the Price to Compare.
 - The 2021 levels (`bill_comparison()`; export `bill_levels_by_basis`) keep the EIA-derived 2021 totals.
@@ -1878,7 +1898,7 @@ The bridge runs 2021 → 2025 on a FERC Form 1 functional basis (costs sorted by
   - Dominion: the distribution share of the 2026 increase, $341.4M (Final Order attachment).
   - Pepco: Order No. 92607, $50.9M.
   - PECO: the one-time $64M credit in 2025 ended on 1 January 2026. There was no new increase.
-  - PPL Electric: $275.0M a year from 1 July 2026. $77.1M of it replaces revenue already collected through riders, so base and rider revenue together rise $197.9M.
+  - PPL Electric: $275.0M a year from 1 July 2026. $77.1M of it replaces revenue already collected through riders, so base and rider revenue together rise $197.9M. The bridge shows the two parts as separate rows (`step_2026_parts`).
 
 The items sum exactly from the 2021 to the 2026 revenue requirement (tested). $M nominal:
 
@@ -2005,12 +2025,12 @@ These are set by wholesale markets, FERC formula rates or fuel markets. The dist
   | Distribution base | 57.80 (includes riders) | 77.54 | +19.74 | 49.43 | 62.82 | +13.39 |
   | Distribution riders | in base | 0.80 | +0.80 | 0.41 | 1.90 | +1.49 |
   | Program surcharges | in base | 3.21 | +3.21 | 7.83 | 12.03 | +4.20 |
-  | Transmission | in supply | 9.22 | – | 25.91 | 33.26 | +7.35 |
+  | Transmission | in supply | 9.22 | – | 25.91 | 42.95 | +17.04 |
   | Supply | 49.15 (includes transmission) | 83.79 | – | 47.26 | 101.33 | +54.07 |
-  | Total | 106.95 | 174.53 | +67.59 | 130.84 | 211.34 | +80.50 |
+  | Total | 106.95 | 174.53 | +67.59 | 130.84 | 221.03 | +90.19 |
 
   - **PECO:** distribution and its riders rose $23.73 and supply with transmission $43.86. On the EIA series, which stops in 2025, delivery drove the rise (+$22.98 of +$37.93). On the tariff bills to December 2026, supply is the larger part.
-  - **PPL Electric:** ten years without a base-rate case kept the distribution line almost flat until July 2026. Supply is two thirds of the rise. With the transmission charge from 1 December 2026 (4.295¢) the 2026 total is $221.03 and transmission is +$17.04.
+  - **PPL Electric:** ten years without a base-rate case kept the distribution line almost flat until July 2026. Supply is 60% of the rise and transmission 19%, with the charge in force from 1 December 2026 (4.295¢).
   - **Transmission revenue requirement:** PPL $659M (January 2022) → $890M (June 2026); PECO $159M → $248M.
 
 ### 12.6 Dominion: Virginia riders and the bill bridge

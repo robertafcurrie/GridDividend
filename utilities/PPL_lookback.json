@@ -822,6 +822,24 @@
       "status": "sourced",
       "notes": "$77.1M of the $275.0M replaces revenue already collected through riders: base and rider revenue together rise from $1,083.7M to $1,281.6M, +$197.9M (joint petition). Form 1 costs do not separate the two."
     },
+    "step_2026_parts": [
+      {
+        "item": "new revenue",
+        "value": 197.9,
+        "unit": "$M a year",
+        "source": "PA PUC Docket R-2025-3057164, joint petition for settlement (13 Mar 2026), proof of revenue: base and rider revenue together, $1,083.7M to $1,281.6M",
+        "as_of": "2026-12-27",
+        "status": "derived"
+      },
+      {
+        "item": "moved from riders",
+        "value": 77.1,
+        "unit": "$M a year",
+        "source": "PA PUC Docket R-2025-3057164, joint petition for settlement (13 Mar 2026), proof of revenue: $275.0M less the $197.9M net increase; customers already paid this through riders",
+        "as_of": "2026-12-27",
+        "status": "derived"
+      }
+    ],
     "capital_categories": {
       "method": "Distribution net plant growth split by the forward model's bau_plan.category_shares for this utility (growth / replacement / gridmod / other; status as in the utility JSON). Storm and resilience spending is not separable in Form 1 and sits inside replacement; IT and other = general and intangible plant (Form 1) plus the \"other\" share.",
       "shares_from": "forward_assumptions.bau_plan.params.category_shares"

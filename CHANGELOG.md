@@ -6,7 +6,32 @@ One entry per commit on `main`, newest first, from the commits pushed on 31 Octo
 
 ---
 
-## 2026-12-27: Transmission usage recovery, published rate base and cost-causation options (this commit)
+## 2026-12-27: PECO and PPL Electric review fixes (this commit)
+
+**Effect on results:** none for the six existing utilities. PECO's headline results do not move. PPL Electric's monthly saving rises; its system-wide savings and earnings do not move.
+
+| PPL Electric, Central, nominal $ | Before | After |
+|---|---:|---:|
+| Starting bill 2026, $/month | 211.34 | 221.03 |
+| Monthly saving 2035 | 7.09 | 7.47 |
+| Monthly saving 2050 | 20.83 | 21.77 |
+| BAU bill 2050, $/month | 419 | 424 |
+| Customer savings 2026–50, $B undiscounted (NPV 3%) | 6.81 (4.20) | 6.81 (4.20) |
+| Shared savings earnings, $B undiscounted | 0.77 | 0.77 |
+
+**PPL Electric:**
+- Transmission starts at the charge in force since 1 December 2026 (4.295¢/kWh). The residential true-up in PPL's November filing was not located, so none of the rise is removed; 3.326¢ is the low case.
+- Distribution rate base follows PPL's published path to 2030 ($7.7B; it was $8.58B).
+- Look-back: the $275.0M step is shown as $197.9M new revenue and $77.1M moved from riders.
+
+**Both:**
+- Named large-load scenarios in the exports (`large_load_scenarios`) and the notebook. The low path is now described as a plan built for load that doesn't come.
+- The tornado varies the network loading bands and the capex category split.
+- Notes: savings by source, Act 129 load shifting in BAU, rate-base checks, and PECO with core load falling 0.5% a year.
+
+**Sources:** PECO's requested 10.95% ROE now cites Note 2 of Exelon's Q1 2024 Form 10-Q. PECO's December 2021 Price to Compare comes from a secondary site and is now `_VERIFY`.
+
+## 2026-12-27: Transmission usage recovery, published rate base and cost-causation options (0206f6e)
 
 **Effect on results:** none. Every new option is off, or equal to today's behaviour, by default. The six existing exports, regenerated and compared field by field with e549e34, differ only in the metadata stamps.
 

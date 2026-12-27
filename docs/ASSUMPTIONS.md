@@ -16,8 +16,8 @@ Status-tagged inputs of the layered model (`starting_bill` and `forward_assumpti
 | PepcoMD | 30 | 34 | 66 | 61 | 191 | 35% | 51% |
 | EversourceCT | 21 | 33 | 77 | 61 | 192 | 40% | 59% |
 | UI_CT | 20 | 32 | 77 | 61 | 190 | 41% | 60% |
-| PECO | 28 | 33 | 71 | 63 | 195 | 36% | 54% |
-| PPL | 29 | 29 | 71 | 63 | 192 | 37% | 55% |
+| PECO | 28 | 33 | 71 | 65 | 197 | 36% | 54% |
+| PPL | 30 | 30 | 72 | 66 | 198 | 36% | 55% |
 
 ## Status counts by layer
 
@@ -26,7 +26,7 @@ All eight utilities together.
 | Layer | sourced | derived | _VERIFY | setting | Total |
 |---|---:|---:|---:|---:|---:|
 | starting_bill | 93 | 14 | 19 | 0 | 126 |
-| projection | 8 | 2 | 24 | 0 | 34 |
+| projection | 8 | 2 | 25 | 0 | 35 |
 | system_needs | 8 | 21 | 25 | 2 | 56 |
 | programs | 39 | 52 | 249 | 16 | 356 |
 | deferral | 0 | 0 | 8 | 0 | 8 |
@@ -39,10 +39,10 @@ All eight utilities together.
 | mechanism | 8 | 16 | 0 | 136 | 160 |
 | roe | 0 | 8 | 0 | 8 | 16 |
 | network | 10 | 29 | 89 | 40 | 168 |
-| bau_plan | 11 | 18 | 16 | 80 | 125 |
+| bau_plan | 12 | 19 | 16 | 81 | 128 |
 | capacity_carve_out | 0 | 0 | 7 | 0 | 7 |
 | starting_adjustments | 1 | 0 | 0 | 0 | 1 |
-| large_load | 2 | 0 | 8 | 2 | 12 |
+| large_load | 2 | 0 | 8 | 6 | 16 |
 
 ## Status counts by utility and layer
 
@@ -51,7 +51,7 @@ _VERIFY / total status-tagged inputs.
 | Layer | ConEd | RGE | DomVA | PepcoMD | EversourceCT | UI_CT | PECO | PPL |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | starting_bill | 1 / 25 | 6 / 12 | 1 / 25 | 5 / 15 | 3 / 14 | 2 / 12 | 0 / 13 | 1 / 10 |
-| projection | 3 / 4 | 3 / 4 | 3 / 4 | 3 / 4 | 3 / 5 | 3 / 5 | 3 / 4 | 3 / 4 |
+| projection | 3 / 4 | 3 / 4 | 3 / 4 | 3 / 4 | 3 / 5 | 3 / 5 | 3 / 4 | 4 / 5 |
 | system_needs | 2 / 7 | 3 / 7 | 2 / 7 | 2 / 7 | 4 / 7 | 6 / 7 | 3 / 7 | 3 / 7 |
 | programs | 34 / 44 | 34 / 44 | 33 / 44 | 28 / 44 | 30 / 45 | 30 / 45 | 30 / 45 | 30 / 45 |
 | deferral | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
@@ -64,10 +64,10 @@ _VERIFY / total status-tagged inputs.
 | mechanism | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 |
 | roe | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 |
 | network | 10 / 21 | 12 / 21 | 7 / 21 | 12 / 21 | 12 / 21 | 12 / 21 | 12 / 21 | 12 / 21 |
-| bau_plan | 0 / 14 | 3 / 15 | 2 / 16 | 1 / 16 | 3 / 16 | 3 / 16 | 2 / 16 | 2 / 16 |
+| bau_plan | 0 / 14 | 3 / 15 | 2 / 16 | 1 / 16 | 3 / 16 | 3 / 16 | 2 / 16 | 2 / 19 |
 | capacity_carve_out | – | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
 | starting_adjustments | – | – | – | 0 / 1 | – | – | – | – |
-| large_load | – | – | – | – | – | – | 5 / 6 | 3 / 6 |
+| large_load | – | – | – | – | – | – | 5 / 8 | 3 / 8 |
 
 ## ConEd
 
@@ -1601,7 +1601,7 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | network | band_mode | explicit |  |  |  | 'explicit' = the bands list; 'generated' = n_band… | setting | 2026-12-27 | Model setting |
 | network | bands | [{"name":"Most loaded","capacity_share":0.2,"loading":1.0},… |  |  |  | bands of substation loading, most to least loaded… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3: substation-trans… |
 | network | n_bands | 5 |  |  |  | number of bands (generated mode) | derived | 2026-10-31 | Same count as the explicit bands (quintiles of firm capacity) |
-| network | mean_utilisation |  |  |  |  | capacity-weighted mean starting planning utilisat… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3, Metric (i): subs… |
+| network | mean_utilisation |  | 0.7 |  | 0.9 | capacity-weighted mean starting planning utilisat… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3, Metric (i): subs… |
 | network | utilisation_spread | 0.37 |  |  |  | most minus least loaded band (generated mode; lin… | _VERIFY | 2026-10-31 | Derived from the explicit bands (1.00 - 0.63); the filing reports only the mean and the count of feeders above 100%, so the shape is assume… |
 | network | planning_limit_factor | 0.8 |  |  |  | planning capacity / feeder rating (planning utili… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Metric (iv): planning utilisa… |
 | network | operating_limit |  |  |  |  | operating limit as a multiple of planning capacit… | derived | 2026-10-31 | Derived: the full feeder rating relative to 0.80 x rating (contract reserves ignored) Dominion value used as a proxy until this utility's o… |
@@ -1624,7 +1624,7 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | bau_plan | plan_dist_capex_m | [1325,1125,1275,1475] |  |  |  | $M nominal per year (distribution) | _VERIFY | 2026-12-27 | Exelon Q1 2026 deck (6 May 2026), slide 25, PECO electric distribution: $1,325M / $1,125M / $1,275M / $1,475M (2026-2029). Published before… |
 | bau_plan | beyond_path | taper |  |  |  | 'continue' \| 'taper' \| 'policy' | setting | 2026-10-31 | Setting. Distribution capex beyond the plan horizon: 'continue' = plan CAGR; 'taper' = growth tapers linearly from the plan CAGR to load gr… |
 | bau_plan | taper_year |  | 2032 | 2035 | 2040 | year | setting | 2026-10-31 | Setting: year by which capex growth has tapered to load growth (taper path). |
-| bau_plan | category_shares | [0.2584,0.5304,0.083,0.1282] |  |  |  | shares of distribution capex: growth, replacement… | _VERIFY | 2026-12-27 | Proxy: RG&E's 2026 split (growth 25.8%, replacement 53.0%, grid modernisation 8.3%, other 12.8%; NYSEG/RG&E Q1 2026 variance report), as fo… |
+| bau_plan | category_shares |  | [0.0,0.7152,0.1119,0.1729] | [0.2584,0.5304,0.083,0.1282] | [0.5015,0.2142,0.2354,0.0489] | shares of distribution capex: growth, replacement… | _VERIFY | 2026-12-27 | Proxy: RG&E's 2026 split (growth 25.8%, replacement 53.0%, grid modernisation 8.3%, other 12.8%; NYSEG/RG&E Q1 2026 variance report), as fo… |
 | bau_plan | addressable_growth |  | 0.5 | 0.8 | 1.0 | share of growth-driven capex | setting | 2026-10-31 | Setting. Cap on the share of the plan's growth-driven capex that flexibility, efficiency and better planning could defer; the share actuall… |
 | bau_plan | addressable_replacement |  | 0.1 | 0.2 | 0.3 | share of asset-replacement capex | setting | 2026-10-31 | Setting: share of asset-replacement capex right-sized when assets are replaced (smaller transformers, cables and substation equipment where… |
 | bau_plan | addressable_gridmod |  | 0.0 | 0.05 | 0.1 | share of grid modernisation / resilience capex | setting | 2026-10-31 | Setting: share of grid modernisation and resilience capex that better planning could avoid or right-size (most of it is reliability-driven… |
@@ -1639,8 +1639,10 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | large_load | path_mw_added |  | {"2030":0} | {"2030":537} | {"2030":1074} | MW added since 2026, by year (linear between year… | _VERIFY | 2026-12-27 | Central derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), Appendix D: PECO industrial sales +3,997 GWh from 20… |
 | large_load | load_factor | 0.85 |  |  |  | share | _VERIFY | 2026-12-27 | Assumption, consistent with the industrial sales and peak growth in the utility forecasts filed with the PUC (PA PUC, Electric Power Outloo… |
 | large_load | distribution_connected_share | 0.0 |  |  |  | share of large-load MW | _VERIFY | 2026-12-27 | Assumed zero: served at transmission voltage; no split located |
-| large_load | transmission_cost_treatment | shared |  |  |  | 'shared' \| 'direct' | setting | 2026-12-27 | Setting. shared = today's tariffs: large loads take their peak-load share of the transmission revenue requirement. |
-| large_load | tx_large_load_capex_share |  | 0.25 | 0.5 | 0.75 | share of growth in transmission rate base paid by… | _VERIFY | 2026-12-27 | Assumption. No PECO proposal located; not used under shared. |
+| large_load | transmission_cost_treatment | shared |  |  |  | 'shared' \| 'cost_causation' | setting | 2026-12-27 | Setting. shared = today's tariff: large loads take their peak-load share of the whole transmission revenue requirement. cost_causation = la… |
+| large_load | tx_large_load_capex_share |  | 0.25 | 0.5 | 0.75 | share of the growth in transmission rate base cau… | _VERIFY | 2026-12-27 | Assumption: 0.50, range 0.25-0.75. No PECO split located. Not used under shared. |
+| large_load | added_load_arrival_share | 1.0 |  |  |  | share of the added MW that arrives; the transmiss… | setting | 2026-12-27 | Setting. 1 = the path as given. The scenario 'Built, but the load doesn't come' uses 0 and 0.5. |
+| large_load | tx_growth_removed_share | 0.0 |  |  |  | share of the growth in transmission rate base tak… | setting | 2026-12-27 | Setting. 0 = the published plan. The scenario 'No data centres' uses 0.5 (tx_large_load_capex_share, central) with no added load. |
 | capacity_carve_out | capacity_carve_out | {"parents":[{"line":"generation","share":1.0}],"price_usd_p… |  |  |  | inputs to $/month (see method) | _VERIFY | 2026-12-27 | Price: PECO zone 2026/27 BRA $329.17/MW-day. Peak and residential share of sales: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030… |
 
 **PECO: earlier-model fields** (top level of the JSON; status `_VERIFY` where a `_..._VERIFY` note precedes the field, otherwise untagged).
@@ -1684,18 +1686,19 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 |---|---|---|---|---|---|---|---|---|---|
 | starting_bill | customer_charge | 15.0 |  |  |  | $/month | sourced | 2026-07-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), Rate Schedule RS |
 | starting_bill | distribution_kwh | 0.04782 |  |  |  | $/kWh | derived | 2026-07-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), Rate Schedule RS |
-| starting_bill | dsic | 0.0 |  |  |  | pct of delivery | sourced | 2026-10-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), DSIC page |
+| starting_bill | dsic | 0.0 |  |  |  | pct of delivery | sourced | 2026-10-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplement No. 6, page 28: "a charge of 0.00% will apply ... during the period of October… |
 | starting_bill | sder | 0.0019 |  |  |  | $/kWh | sourced | 2026-10-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), SDER page |
 | starting_bill | acr_act129 | 0.00179 |  |  |  | $/kWh | sourced | 2026-06-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), ACR page |
 | starting_bill | usr | 0.01024 |  |  |  | $/kWh | sourced | 2026-07-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), USR page |
 | starting_bill | gross_receipts | 0.0 |  |  |  | $/kWh | sourced | 2026-12-27 | 72 P.S. s. 8101 (gross receipts tax on electric distribution and supply, 59 mills); the tariffs quote rates that include it. Residential el… |
 | starting_bill | generation | 0.10133 |  |  |  | $/kWh | sourced | 2026-12-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), GSC-1 page |
 | starting_bill | capacity |  |  |  |  | $/kWh | sourced | 2026-12-27 | PPL Electric default service structure |
-| starting_bill | transmission | 0.03326 |  |  |  | $/kWh | _VERIFY | 2026-07-01 | PPL Electric tariff, Transmission Service Charge, July-November 2026 |
+| starting_bill | transmission | 0.04295 |  |  |  | $/kWh | _VERIFY | 2026-12-01 | PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplement No. 6, page 23B: Transmission Service Charge, residential, 1 December 2026 to… |
 | projection | inflation_rate | 0.025 |  |  |  | per year | sourced | 2026-10-31 | notebooks/GridDividend_Pennsylvania.ipynb Section 1 INFLATION_RATE |
 | projection | supply_energy_growth |  | 0.015 | 0.025 | 0.04 | per year, nominal | _VERIFY | 2026-10-31 | Assumption: central = INFLATION_RATE (flat real energy prices) |
 | projection | transmission_growth |  | 0.015 | 0.025 | 0.05 | per year, nominal | _VERIFY | 2026-10-31 | Assumption: central = INFLATION_RATE; high reflects transmission build-out |
 | projection | program_surcharge_growth |  | 0.0 | 0.025 | 0.05 | per year, nominal $/kWh | _VERIFY | 2026-10-31 | Assumption: BAU surcharge rates grow with inflation (policy-driven) |
+| projection | transmission_true_up_share |  | 0.0 | 0.0 | 1.0 | share of the December 2026 rise in the transmissi… | _VERIFY | 2026-12-27 | PPL resets the charge each December with a reconciliation of the past year (tariff No. 202, page 23A). The residential split in the 2 Novem… |
 | system_needs | baseline_energy_growth |  | -0.002 | 0.003 | 0.008 | per year | derived | 2026-12-27 | Derived from PJM 2026 Load Forecast Report (Jan 2026) data tables: PL zone summer peak without large-load adjustments and EVs 7,150 MW (202… |
 | system_needs | electrification_growth |  | 0.00195 | 0.00391 | 0.00586 | per year, share of 2026 non-DC sales | derived | 2026-12-27 | Derived from PJM 2026 Load Forecast Report (Jan 2026) data tables, Table B-8c: PL zone electric-vehicle summer peak 20 MW (2026) to 480 MW… |
 | system_needs | ev_share_of_electrification | 0.8 |  |  |  | share of electrification energy | sourced | 2026-10-31 | NREL Electrification Futures Study: transportation is 1,424 of 1,782 TWh (80%) of the 2050 increase in the High scenario and 810 of 932 TWh… |
@@ -1833,7 +1836,7 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | network | band_mode | explicit |  |  |  | 'explicit' = the bands list; 'generated' = n_band… | setting | 2026-12-27 | Model setting |
 | network | bands | [{"name":"Most loaded","capacity_share":0.2,"loading":1.0},… |  |  |  | bands of substation loading, most to least loaded… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3: substation-trans… |
 | network | n_bands | 5 |  |  |  | number of bands (generated mode) | derived | 2026-10-31 | Same count as the explicit bands (quintiles of firm capacity) |
-| network | mean_utilisation |  |  |  |  | capacity-weighted mean starting planning utilisat… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3, Metric (i): subs… |
+| network | mean_utilisation |  | 0.7 |  | 0.9 | capacity-weighted mean starting planning utilisat… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3, Metric (i): subs… |
 | network | utilisation_spread | 0.37 |  |  |  | most minus least loaded band (generated mode; lin… | _VERIFY | 2026-10-31 | Derived from the explicit bands (1.00 - 0.63); the filing reports only the mean and the count of feeders above 100%, so the shape is assume… |
 | network | planning_limit_factor | 0.8 |  |  |  | planning capacity / feeder rating (planning utili… | _VERIFY | 2026-10-31 | Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Metric (iv): planning utilisa… |
 | network | operating_limit |  |  |  |  | operating limit as a multiple of planning capacit… | derived | 2026-10-31 | Derived: the full feeder rating relative to 0.80 x rating (contract reserves ignored) Dominion value used as a proxy until this utility's o… |
@@ -1854,9 +1857,12 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | bau_plan | basis | published_plan |  |  |  | 'published_plan' \| 'model' | setting | 2026-10-31 | Setting. 'published_plan': BAU distribution capex follows the utility's published capital plan, and the network model estimates how much of… |
 | bau_plan | plan_years | [2026,2027,2028,2029,2030] |  |  |  | years | derived | 2026-12-27 | Years covered by the published plan (see plan_dist_capex_m). |
 | bau_plan | plan_dist_capex_m | [1100,1025,900,875,925] |  |  |  | $M nominal per year (distribution) | sourced | 2026-12-27 | PPL Q3 2026 Investor Update (6 Nov 2026), PPL Electric capital plan: distribution $1,100M / $1,025M / $900M / $875M / $925M (2026-2030). Pu… |
+| bau_plan | rate_base_reconciliation | published_path |  |  |  | 'published_path' \| 'none' | setting | 2026-12-27 | Setting. published_path: BAU closing distribution rate base equals dist_rate_base_published_m in plan years, through a separate non-cash ad… |
+| bau_plan | dist_rate_base_years | [2026,2027,2028,2029,2030] |  |  |  | years | derived | 2026-12-27 | Years of the published distribution rate base path. |
+| bau_plan | dist_rate_base_published_m | [5700,6400,6800,7200,7700] |  |  |  | $M (end of year) | sourced | 2026-12-27 | PPL Q3 2026 Investor Update (6 Nov 2026), projected year-end rate base, Pennsylvania electric distribution: $5.7B / $6.4B / $6.8B / $7.2B /… |
 | bau_plan | beyond_path | taper |  |  |  | 'continue' \| 'taper' \| 'policy' | setting | 2026-10-31 | Setting. Distribution capex beyond the plan horizon: 'continue' = plan CAGR; 'taper' = growth tapers linearly from the plan CAGR to load gr… |
 | bau_plan | taper_year |  | 2032 | 2035 | 2040 | year | setting | 2026-10-31 | Setting: year by which capex growth has tapered to load growth (taper path). |
-| bau_plan | category_shares | [0.2584,0.5304,0.083,0.1282] |  |  |  | shares of distribution capex: growth, replacement… | _VERIFY | 2026-12-27 | Proxy: RG&E's 2026 split (growth 25.8%, replacement 53.0%, grid modernisation 8.3%, other 12.8%; NYSEG/RG&E Q1 2026 variance report), as fo… |
+| bau_plan | category_shares |  | [0.0,0.7152,0.1119,0.1729] | [0.2584,0.5304,0.083,0.1282] | [0.5015,0.2142,0.2354,0.0489] | shares of distribution capex: growth, replacement… | _VERIFY | 2026-12-27 | Proxy: RG&E's 2026 split (growth 25.8%, replacement 53.0%, grid modernisation 8.3%, other 12.8%; NYSEG/RG&E Q1 2026 variance report), as fo… |
 | bau_plan | addressable_growth |  | 0.5 | 0.8 | 1.0 | share of growth-driven capex | setting | 2026-10-31 | Setting. Cap on the share of the plan's growth-driven capex that flexibility, efficiency and better planning could defer; the share actuall… |
 | bau_plan | addressable_replacement |  | 0.1 | 0.2 | 0.3 | share of asset-replacement capex | setting | 2026-10-31 | Setting: share of asset-replacement capex right-sized when assets are replaced (smaller transformers, cables and substation equipment where… |
 | bau_plan | addressable_gridmod |  | 0.0 | 0.05 | 0.1 | share of grid modernisation / resilience capex | setting | 2026-10-31 | Setting: share of grid modernisation and resilience capex that better planning could avoid or right-size (most of it is reliability-driven… |
@@ -1864,15 +1870,17 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | bau_plan | addressable_ramp_years | 5 |  |  |  | years | setting | 2026-10-31 | Setting: years from the transition year over which right-sizing of replacement, grid modernisation and other capex ramps in (programmes and… |
 | bau_plan | transmission_plan_years | [2025,2026,2027,2028,2029,2030] |  |  |  | years | derived | 2026-12-27 | Years of the published transmission rate base path. |
 | bau_plan | transmission_plan_rate_base_m | [6200,6700,7400,8000,8800,9500] |  |  |  | $M (end of year) | sourced | 2026-12-27 | PPL Q3 2026 Investor Update (6 Nov 2026), PPL Electric capital plan: year-end transmission rate base $6.7B / $7.4B / $8.0B / $8.8B / $9.5B… |
-| bau_plan | link_growth_to_load | false |  |  |  | true \| false | setting | 2026-12-27 | Setting: off for PPL. The link divides by the plan's core load growth, which is close to zero here (0.05% a year), so any faster load path… |
+| bau_plan | link_growth_to_load | false |  |  |  | true \| false | setting | 2026-12-27 | Setting: off under the model's rule (METHODOLOGY 3.3a): the link is off when the plan's core load growth is below 0.25% a year in absolute… |
 | bau_plan | plan_load_growth | 0.0005 |  |  |  | per year (summer peak) | _VERIFY | 2026-12-27 | Derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), Appendix D: PPL peak growth 2025-2030 less industrial load g… |
 | bau_plan | electrification_pace | utility_forecast |  |  |  | 'utility_forecast' \| 'state_policy' | setting | 2026-11-01 | Setting (electrification pace). 'utility_forecast' (central): BAU load is calibrated to the load forecast behind the utility's published pl… |
 | large_load | mw_start | 300.0 |  |  |  | MW energised in 2026 | sourced | 2026-12-27 | PPL Q3 2026 Investor Update: about 300 MW energised, contracted to ramp to 2 GW |
 | large_load | path_mw_added |  | {"2027":0} | {"2027":1425,"2028":3786,"2029":5846,"2030":6981,"2032":8200} | {"2027":1425,"2028":3800,"2029":7500,"2030":10000,"2031":11100} | MW added since 2026, by year (linear between year… | _VERIFY | 2026-12-27 | MW added since 2026. Low none. Central: growth of PPL's own filed peak, 8,170 MW (2026) to 9,595 / 11,956 / 14,016 / 15,151 MW (2027-2030;… |
 | large_load | load_factor | 0.85 |  |  |  | share | _VERIFY | 2026-12-27 | Assumption, consistent with the industrial sales and peak growth in the utility forecasts filed with the PUC (PA PUC, Electric Power Outloo… |
 | large_load | distribution_connected_share | 0.0 |  |  |  | share of large-load MW | sourced | 2026-12-27 | Rate Schedule LP-6 (50 MW and above) is served at transmission voltage (settlement, Docket R-2025-3057164) |
-| large_load | transmission_cost_treatment | shared |  |  |  | 'shared' \| 'direct' | setting | 2026-12-27 | Setting. shared = today's tariffs: large loads take their peak-load share of the transmission revenue requirement. 'direct' is a named sens… |
-| large_load | tx_large_load_capex_share |  | 0.25 | 0.5 | 0.75 | share of growth in transmission rate base paid by… | _VERIFY | 2026-12-27 | Assumption. The petition gives no split (PPL Electric petition for a large-load transmission rider (CPTR), Docket P-2026-3065185, 14 Sep 20… |
+| large_load | transmission_cost_treatment | shared |  |  |  | 'shared' \| 'cost_causation' | setting | 2026-12-27 | Setting. shared = today's tariff: large loads take their peak-load share of the whole transmission revenue requirement. cost_causation = la… |
+| large_load | tx_large_load_capex_share |  | 0.25 | 0.5 | 0.75 | share of the growth in transmission rate base cau… | _VERIFY | 2026-12-27 | Assumption: 0.50, range 0.25-0.75. The petition gives no split (PPL Electric petition for a large-load transmission rider (CPTR), Docket P-… |
+| large_load | added_load_arrival_share | 1.0 |  |  |  | share of the added MW that arrives; the transmiss… | setting | 2026-12-27 | Setting. 1 = the path as given. The scenario 'Built, but the load doesn't come' uses 0 and 0.5. |
+| large_load | tx_growth_removed_share | 0.0 |  |  |  | share of the growth in transmission rate base tak… | setting | 2026-12-27 | Setting. 0 = the published plan. The scenario 'No data centres' uses 0.5 (tx_large_load_capex_share, central) with no added load. |
 | capacity_carve_out | capacity_carve_out | {"parents":[{"line":"generation","share":1.0}],"price_usd_p… |  |  |  | inputs to $/month (see method) | _VERIFY | 2026-12-27 | Price: PPL zone 2026/27 BRA $329.17/MW-day. Peak and residential share of sales: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030… |
 
 **PPL: earlier-model fields** (top level of the JSON; status `_VERIFY` where a `_..._VERIFY` note precedes the field, otherwise untagged).
@@ -1920,8 +1928,8 @@ Figures in `utilities/<utility>_lookback.json` (engine/lookback.py; METHODOLOGY 
 | PepcoMD | 91 | 56 | 14 | 2 | 163 |
 | EversourceCT | 99 | 38 | 28 | 13 | 178 |
 | UI_CT | 88 | 36 | 33 | 2 | 159 |
-| PECO | 93 | 42 | 17 | 2 | 154 |
-| PPL | 91 | 41 | 9 | 2 | 143 |
+| PECO | 92 | 42 | 18 | 2 | 154 |
+| PPL | 91 | 43 | 9 | 2 | 145 |
 
 ### ConEd: look-back
 
@@ -3164,7 +3172,7 @@ Figures in `utilities/<utility>_lookback.json` (engine/lookback.py; METHODOLOGY 
 | bill | eia_series/2025/residential_mwh_share | 0.3893 | share | derived | EIA Form 861, 2025, PA part of the utility (via PUDL, Catalyst Cooperative): residential / total retail sales, Parts A + C |
 | bill | line_items_start/lines[0] | 10.51 | $/month | sourced | Pennsylvania utility rate comparison, May 2022 (filed with the Kentucky PSC): PECO fixed charge $10.51 a month |
 | bill | line_items_start/lines[1] | 0.067561 | $/kWh | _VERIFY | Derived: PA PUC press release, 18 November 2021 (Docket R-2021-3024601): 700 kWh residential bill rises from $100.29 to $106.95, less the f… |
-| bill | line_items_start/lines[2] | 0.07021 | $/kWh | sourced | PECO residential Price to Compare table, December 2021 to February 2022: 7.021 cents/kWh (transmission included) |
+| bill | line_items_start/lines[2] | 0.07021 | $/kWh | _VERIFY | GreenCalculus, PECO price history, December 2021 to February 2022: 7.021 cents/kWh (transmission included), citing the Office of Consumer A… |
 | rr_bridge | scope/jurisdiction_share/2021 | 1.0 | share | sourced | All electric distribution is in Pennsylvania |
 | rr_bridge | scope/jurisdiction_share/2025 | 1.0 | share | sourced | All electric distribution is in Pennsylvania |
 | rr_bridge | allowed_return/2021/roe | 0.1005 | share | _VERIFY | Proxy: PA PUC benchmark equity return for the electric DSIC, 10.05% (PPL Q3 2026 Investor Update; FirstEnergy 2026 FactBook). Not an author… |
@@ -3266,7 +3274,7 @@ Figures in `utilities/<utility>_lookback.json` (engine/lookback.py; METHODOLOGY 
 | proceedings | decided | 2024-12-12 | date | sourced | PA PUC opinion and order, Docket R-2024-3046931 (12 Dec 2024), https://www.puc.pa.gov/pcdocs/1851331.pdf |
 | proceedings | revenue_requested_m | 464.0 | $M a year | sourced | PA PUC opinion and order, Docket R-2024-3046931 (12 Dec 2024), https://www.puc.pa.gov/pcdocs/1851331.pdf |
 | proceedings | revenue_approved_m | 354.0 | $M a year | sourced | PA PUC opinion and order, Docket R-2024-3046931 (12 Dec 2024), https://www.puc.pa.gov/pcdocs/1851331.pdf: approximately $354 million, exclu… |
-| proceedings | roe_requested | 0.1095 | share | sourced | Exelon Form 10-Q, Q3 2024, pending distribution base rate case table (SEC XBRL R44) |
+| proceedings | roe_requested | 0.1095 | share | sourced | Exelon Form 10-Q for Q1 2024, Note 2 (Regulatory Matters), table "Pending Distribution Base Rate Case Proceedings": PECO - Pennsylvania, 28… |
 | proceedings | roe_granted |  | share | sourced | Settlement states no return on equity (black-box settlement) |
 | proceedings | comparison/requested_m | 464.0 | $M a year (nominal) | derived | Derived from revenue_requested_m of R-2024-3046931 |
 | proceedings | comparison/approved_m | 354.0 | $M a year (nominal) | derived | Derived from revenue_approved_m of R-2024-3046931 |
@@ -3395,6 +3403,8 @@ Figures in `utilities/<utility>_lookback.json` (engine/lookback.py; METHODOLOGY 
 | rr_bridge | form1/2025/property_tax_total_company | 6.762 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, page 262 (Taxes Accrued, Prepaid and Charged During Year), taxes charged, all utilit… |
 | rr_bridge | form1/2025/taxes_other_than_income | 160.308 | $M nominal | sourced | FERC Form 1, 2025, PPL Electric Utilities Corporation, company-wide electric, via PUDL (Catalyst Cooperative) core_ferc1__yearly_income_sta… |
 | rr_bridge | step_2026 | 275.0 | $M a year | sourced | PA PUC Docket R-2025-3057164, approved 4 June 2026, effective 1 July 2026 (annual amount) |
+| rr_bridge | step_2026_parts[0] | 197.9 | $M a year | derived | PA PUC Docket R-2025-3057164, joint petition for settlement (13 Mar 2026), proof of revenue: base and rider revenue together, $1,083.7M to… |
+| rr_bridge | step_2026_parts[1] | 77.1 | $M a year | derived | PA PUC Docket R-2025-3057164, joint petition for settlement (13 Mar 2026), proof of revenue: $275.0M less the $197.9M net increase; custome… |
 | rr_bridge | property_tax_attribution/ratio/2021 | 0.00054422 | share of net plant a year | derived | Derived: Form 1 2021 property_tax_total_company / net_plant_total_company (both in rr_bridge.form1) |
 | rr_bridge | property_tax_attribution/ratio/2025 | 0.00044852 | share of net plant a year | derived | Derived: Form 1 2025 property_tax_total_company / net_plant_total_company (both in rr_bridge.form1) |
 | rr_bridge | om_normalisation/non_service_benefits_electric/2021 | 0.0 | $M nominal | setting | Check: Form 1 account 926 is 9.1 (2021) and 12.2 (2025) $M; not credit-driven, so no normalisation is applied |

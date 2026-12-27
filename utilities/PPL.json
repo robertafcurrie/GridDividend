@@ -75,9 +75,9 @@
     "as_of": "2026-12-01",
     "benchmark_kwh_month": 1000,
     "location": "PPL Electric territory, Rate RS with default service",
-    "notes": "Generation from 1 December 2026; transmission at the July-November 2026 rate (see the transmission line).",
+    "notes": "Rates in force on 1 December 2026, including the transmission charge that took effect that day.",
     "published_check": {
-      "description": "No published December 2026 total was located. PPL Electric says the July 2026 settlement added $6.48 a month, or 3.23%, at 1,000 kWh, which implies about $207.10 a month in July 2026 (6.48 / 0.0323 + 6.48), at that period's supply price. The tariff total here is $211.34 with the July-November transmission charge and $221.03 with the December one.",
+      "description": "No published December 2026 total was located. PPL Electric says the July 2026 settlement added $6.48 a month, or 3.23%, at 1,000 kWh, which implies about $207.10 a month in July 2026 (6.48 / 0.0323 + 6.48). The tariff total here is $221.03 on 1 December 2026: generation and transmission both rose that day. With November's transmission charge it would be $211.34.",
       "implied_total_month_july_2026": 207.1,
       "source": "PPL Corporation news release, 4 June 2026 (rate increase and percentage); implied total derived",
       "as_of": "2026-07-01",
@@ -136,7 +136,7 @@
         "spend_capex_m": null,
         "spend_opex_m": null,
         "applies_to": "delivery",
-        "source": "PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplements 2-6 (posted 1 Dec 2026), DSIC page",
+        "source": "PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplement No. 6, page 28: \"a charge of 0.00% will apply ... during the period of October 1, 2026 through December 31, 2026\"",
         "as_of": "2026-10-01",
         "status": "sourced",
         "notes": "Quarterly tracker (66 Pa.C.S. s. 1350 et seq.): recovers part of plan capex between rate cases. Reset to zero with the July 2026 base rates; it was 7.50% in December 2025. Cap 5% of distribution charges; it was raised to 7.5% until the new base rates took effect (Docket P-2024-3048732)."
@@ -257,7 +257,7 @@
       {
         "id": "transmission",
         "name": "Transmission Service Charge",
-        "rate": 0.03326,
+        "rate": 0.04295,
         "unit": "$/kWh",
         "category": "transmission",
         "bill_section": "supply",
@@ -268,10 +268,17 @@
         "annual_recovery_m": null,
         "spend_capex_m": null,
         "spend_opex_m": null,
-        "source": "PPL Electric tariff, Transmission Service Charge, July-November 2026",
-        "as_of": "2026-07-01",
+        "source": "PPL Electric tariff, Electric Pa. P.U.C. No. 202, Supplement No. 6, page 23B: Transmission Service Charge, residential, 1 December 2026 to 30 November 2027",
+        "as_of": "2026-12-01",
         "status": "_VERIFY",
-        "notes": "Anchor choice. The charge rose to 4.295 c/kWh on 1 Dec 2026 (+29%, +$9.69/month at 1,000 kWh). The tariff resets it each December with a class-by-class over/under-collection, and the split was not located. Evidence that the rise is largely a true-up or class shift: the zone transmission revenue requirement has not changed since January 2026 ($889.9M for PPL Electric), the small business charge fell the same day (3.303 to 2.811 c), and 4.295 c as pure cost would put residential customers at about 70% of the 5CP on 40% of sales. So 2026 starts from the earlier rate; the 4.295 c case is a sensitivity in docs/utilities/PPL.md."
+        "notes": "The rate itself is read from the tariff. _VERIFY because it carries a reconciliation of the past year that was not located for the residential class (filing of 2 November 2026), so the forward path may start too high. It was 3.326 cents/kWh from July to November 2026; that is the low case (revert, and projection.transmission_true_up_share at its high level). The zone transmission revenue requirement has not changed since January 2026, and the small business charge fell the same day (3.303 to 2.811 cents).",
+        "revert": {
+          "from_year": 2027,
+          "rate": 0.03326,
+          "first_year_share": 0.0833,
+          "source": "PPL Electric tariff, July-November 2026 rate; applies from December 2027 only as far as transmission_true_up_share",
+          "status": "_VERIFY"
+        }
       }
     ]
   },
@@ -347,6 +354,15 @@
         "unit": "per year, nominal $/kWh",
         "source": "Assumption: BAU surcharge rates grow with inflation (policy-driven)",
         "as_of": "2026-10-31",
+        "status": "_VERIFY"
+      },
+      "transmission_true_up_share": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 1.0,
+        "unit": "share of the December 2026 rise in the transmission charge (3.326 to 4.295 cents/kWh) that is a one-year true-up and drops out in December 2027",
+        "source": "PPL resets the charge each December with a reconciliation of the past year (tariff No. 202, page 23A). The residential split in the 2 November 2026 filing was not located, so Central keeps the whole charge. High = all of the rise drops out, the low case for the charge. For scale: in the November 2023 filing the residential reconciliation was $0.2M of $106M (https://www.puc.pa.gov/pcdocs/1803814.pdf).",
+        "as_of": "2026-12-27",
         "status": "_VERIFY"
       }
     },
@@ -1543,9 +1559,11 @@
           "status": "derived"
         },
         "mean_utilisation": {
-          "value": null,
+          "low": 0.7,
+          "central": null,
+          "high": 0.9,
           "unit": "capacity-weighted mean starting planning utilisation (network peak / planning capacity); null = bands as given (79.8%). Set a number to shift every band by one amount to that mean, each capped at 1.0 (load above the planning limit goes in the sub-band); generated mode uses it as the centre (null = the explicit bands' mean)",
-          "source": "Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3, Metric (i): substation-transformer zones at their own local peak average 79.8% planning utilisation (78.3% general utilisation) Dominion value used as a proxy until this utility's own feeder data is found.",
+          "source": "Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3, Metric (i): substation-transformer zones at their own local peak average 79.8% planning utilisation (78.3% general utilisation) Dominion value used as a proxy until this utility's own feeder data is found. Range for the tornado: every loading band shifted to a mean of 70% / 90%, about 10 points either side of Dominion's 79.8%. An assumption.",
           "as_of": "2026-10-31",
           "status": "_VERIFY"
         },
@@ -1719,6 +1737,39 @@
           "as_of": "2026-12-27",
           "status": "sourced"
         },
+        "rate_base_reconciliation": {
+          "value": "published_path",
+          "unit": "'published_path' | 'none'",
+          "source": "Setting. published_path: BAU closing distribution rate base equals dist_rate_base_published_m in plan years, through a separate non-cash adjustment (depreciation expense unchanged). After the plan the adjustment stays the same share of plant.",
+          "as_of": "2026-12-27",
+          "status": "setting"
+        },
+        "dist_rate_base_years": {
+          "value": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030
+          ],
+          "unit": "years",
+          "source": "Years of the published distribution rate base path.",
+          "as_of": "2026-12-27",
+          "status": "derived"
+        },
+        "dist_rate_base_published_m": {
+          "value": [
+            5700,
+            6400,
+            6800,
+            7200,
+            7700
+          ],
+          "unit": "$M (end of year)",
+          "source": "PPL Q3 2026 Investor Update (6 Nov 2026), projected year-end rate base, Pennsylvania electric distribution: $5.7B / $6.4B / $6.8B / $7.2B / $7.7B (2026-2030), rounded to $0.1B.",
+          "as_of": "2026-12-27",
+          "status": "sourced"
+        },
         "beyond_path": {
           "value": "taper",
           "unit": "'continue' | 'taper' | 'policy'",
@@ -1736,14 +1787,26 @@
           "status": "setting"
         },
         "category_shares": {
-          "value": [
+          "low": [
+            0.0,
+            0.7152,
+            0.1119,
+            0.1729
+          ],
+          "central": [
             0.2584,
             0.5304,
             0.083,
             0.1282
           ],
+          "high": [
+            0.5015,
+            0.2142,
+            0.2354,
+            0.0489
+          ],
           "unit": "shares of distribution capex: growth, replacement, grid modernisation / resilience, other",
-          "source": "Proxy: RG&E's 2026 split (growth 25.8%, replacement 53.0%, grid modernisation 8.3%, other 12.8%; NYSEG/RG&E Q1 2026 variance report), as for Pepco. PPL's LTIIP has no category table that was located.",
+          "source": "Proxy: RG&E's 2026 split (growth 25.8%, replacement 53.0%, grid modernisation 8.3%, other 12.8%; NYSEG/RG&E Q1 2026 variance report), as for Pepco. PPL's LTIIP has no category table that was located. Range for the tornado: low = no growth category, the rest pro rata (PECO's infrastructure filing for 2026-2030, Docket P-2025-3056987, lists none); high = Con Edison's published split.",
           "as_of": "2026-12-27",
           "status": "_VERIFY"
         },
@@ -1819,7 +1882,7 @@
         "link_growth_to_load": {
           "value": false,
           "unit": "true | false",
-          "source": "Setting: off for PPL. The link divides by the plan's core load growth, which is close to zero here (0.05% a year), so any faster load path would multiply growth capex many times over. The plan is kept as published.",
+          "source": "Setting: off under the model's rule (METHODOLOGY 3.3a): the link is off when the plan's core load growth is below 0.25% a year in absolute terms, or negative. PPL's is 0.05%. At the utility-forecast pace the ratio would be 1.0 by the end of the plan; at the state-policy pace it would be about 14, a ratio to almost nothing. The plan is kept as published, so the state-policy pace adds no growth capex and its savings may be understated.",
           "as_of": "2026-12-27",
           "status": "setting"
         },
@@ -1869,7 +1932,7 @@
             "2031": 11100
           },
           "unit": "MW added since 2026, by year (linear between years, flat after the last)",
-          "source": "MW added since 2026. Low none. Central: growth of PPL's own filed peak, 8,170 MW (2026) to 9,595 / 11,956 / 14,016 / 15,151 MW (2027-2030; PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), Appendix D), then to the 8.5 GW under construction (Q3 2026 Investor Update) by 2032; the 2032 date is an assumption. High: signed agreements by in-service date, 4.1 / 7.8 / 10.3 / 11.4 GW (2028-2031; Q3 2026 Investor Update, slide 24) less the 300 MW energised; 2027 is held at Central because the chart's 1.0 GW is lower. Contracted MW is not peak load: agreements generally commit customers to about 80% of it. PJM's vetted adjustment is lower: 4,996 MW in 2030 and about 6,280 MW from 2032 (PJM 2026 Load Forecast Report (Jan 2026) data tables, Table B-9).",
+          "source": "MW added since 2026. Low none. Central: growth of PPL's own filed peak, 8,170 MW (2026) to 9,595 / 11,956 / 14,016 / 15,151 MW (2027-2030; PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), Appendix D), then to the 8.5 GW under construction (Q3 2026 Investor Update) by 2032; the 2032 date is an assumption. High: signed agreements by in-service date, 4.1 / 7.8 / 10.3 / 11.4 GW (2028-2031; Q3 2026 Investor Update, slide 24) less the 300 MW energised; 2027 is held at Central because the chart's 1.0 GW is lower. Contracted MW is not peak load: agreements generally commit customers to about 80% of it. PJM's vetted adjustment is lower: 4,996 MW in 2030 and about 6,280 MW from 2032 (PJM 2026 Load Forecast Report (Jan 2026) data tables, Table B-9). The low level is not a world without data centres: the transmission plan stays as published and no added load arrives.",
           "as_of": "2026-12-27",
           "status": "_VERIFY"
         },
@@ -1889,8 +1952,8 @@
         },
         "transmission_cost_treatment": {
           "value": "shared",
-          "unit": "'shared' | 'direct'",
-          "source": "Setting. shared = today's tariffs: large loads take their peak-load share of the transmission revenue requirement. 'direct' is a named sensitivity: PPL Electric petition for a large-load transmission rider (CPTR), Docket P-2026-3065185, 14 Sep 2026, pending, decision expected by June 2027.",
+          "unit": "'shared' | 'cost_causation'",
+          "source": "Setting. shared = today's tariff: large loads take their peak-load share of the whole transmission revenue requirement. cost_causation = large loads also pay for the transmission they cause, and keep their peak-load share of the rest (PPL Electric petition for a large-load transmission rider (CPTR), Docket P-2026-3065185, 14 Sep 2026, paragraph 73: pending, decision requested by June 2027; not policy).",
           "as_of": "2026-12-27",
           "status": "setting"
         },
@@ -1898,10 +1961,24 @@
           "low": 0.25,
           "central": 0.5,
           "high": 0.75,
-          "unit": "share of growth in transmission rate base paid by large loads ('direct' only)",
-          "source": "Assumption. The petition gives no split (PPL Electric petition for a large-load transmission rider (CPTR), Docket P-2026-3065185, 14 Sep 2026).",
+          "unit": "share of the growth in transmission rate base caused by large loads ('cost_causation', and the 'No data centres' scenario)",
+          "source": "Assumption: 0.50, range 0.25-0.75. The petition gives no split (PPL Electric petition for a large-load transmission rider (CPTR), Docket P-2026-3065185, 14 Sep 2026). Not used under shared.",
           "as_of": "2026-12-27",
           "status": "_VERIFY"
+        },
+        "added_load_arrival_share": {
+          "value": 1.0,
+          "unit": "share of the added MW that arrives; the transmission plan stays as published",
+          "source": "Setting. 1 = the path as given. The scenario 'Built, but the load doesn't come' uses 0 and 0.5.",
+          "as_of": "2026-12-27",
+          "status": "setting"
+        },
+        "tx_growth_removed_share": {
+          "value": 0.0,
+          "unit": "share of the growth in transmission rate base taken out of the plan",
+          "source": "Setting. 0 = the published plan. The scenario 'No data centres' uses 0.5 (tx_large_load_capex_share, central) with no added load.",
+          "as_of": "2026-12-27",
+          "status": "setting"
         }
       }
     },

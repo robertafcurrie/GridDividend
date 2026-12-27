@@ -32,7 +32,8 @@ The data, per utility file:
     cost_shifted_to_other_zone_customers_m;
   - in the Pennsylvania files, yearly also has large_load_mw, large_load_gwh and
     core_peak_mw: data centres and similar loads, which are outside every bill,
-    saving and peak figure in the file. Show them apart;
+    saving and peak figure in the file, except that they share the cost of the
+    transmission line. Show them apart;
   - waterfall_usd_month: each layer's effect on the 2035 and 2050 bill, from BAU
     to Shared savings;
   - value_flows_m: money-flow sources, program_costs, net_value, to and links,
@@ -54,6 +55,14 @@ The data, per utility file:
 - tornado[pace]: central_saving_usd_month and rows; each row is one input tested
   low and high at Central (low_2035, low_2050, high_2035, high_2050, swing_2050),
   with layer, assumption and type (policy or external).
+- large_load_scenarios[pace] (Pennsylvania files only; metadata.large_load_note):
+  - scenarios: todays_tariff, pay_their_way_25 / _50 / _75, built_no_load,
+    built_half_load, no_data_centres. Each has label, transmission_cost_treatment,
+    inputs, yearly (bills by line for both cases, shared_savings_earnings_m,
+    large_load_mw) and headline. Shared savings are Central in all of them;
+  - transmission_line_effect_usd_month: the data-centre effect on the household
+    transmission line (building, sharing, net) for bau and shared_savings. It is the
+    same kind of effect in both cases, so never show it as a shared saving.
 - lookback: 2021–2026 bill trend (bill_trend), the 2026 tariff bill
   (bill_2026_tariff), the revenue-requirement bridge (rr_bridge: rows and
   grouped_rows), rate cases asked against granted (proceedings and
@@ -93,9 +102,14 @@ Build these views, in this order:
 6. Layer by layer: each layer's effect on the 2035 or 2050 bill.
 7. Where the value goes: a money-flow (Sankey) diagram from each source, less
    program costs, to households, businesses and the utility's earnings.
-8. What moves the result: the largest sensitivities, coloured policy or external.
-9. The utility's share (20/30/40%) and the additional savings objective compared.
-10. A glossary at the bottom, linked from the top.
+8. Large loads (Pennsylvania only): the named scenarios side by side, with the
+   transmission line, the monthly saving, customer savings and earnings. Use the
+   labels in the file. Say that pay-their-way is a proposed rule, not policy, that the
+   built_* cases are an upper bound, and that the data-centre effect is not a shared
+   saving.
+9. What moves the result: the largest sensitivities, coloured policy or external.
+10. The utility's share (20/30/40%) and the additional savings objective compared.
+11. A glossary at the bottom, linked from the top.
 
 Use plain names, not the model's internal ones:
 system_needs = "Load growth (both cases)"; deferral = "Grid upgrades deferred";
