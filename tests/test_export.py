@@ -412,3 +412,27 @@ def test_new_york_deferred_transmission_reallocated_with_network_saving(key):
         lf = sum(f[k] for k in E.LOAD_FOLLOWING)
         assert np.allclose(lf * rs + f['network_net_of_earnings'] * a, f['residential'])
         assert np.allclose(lf * (1 - rs) + f['network_net_of_earnings'] * (1 - a), f['business'])
+
+
+@pytest.mark.parametrize('key', list(E.UTILITIES))
+def test_export_large_load_scenarios(key):
+    """Only utilities with a large_load block carry the scenarios; today's tariff is the Central run; savings and
+    earnings are the same in every scenario; the effect on the transmission line adds up."""
+    ex = _export(key)
+    uj, _ = E.load_utility(key)
+    if not uj['forward_assumptions'].get('large_load'):
+        assert 'large_load_scenarios' not in ex and 'large_load_note' not in ex['metadata']
+        return
+    for pace in LY.PACES:
+        b = ex['large_load_scenarios'][pace]
+        assert list(b['scenarios']) == list(LY.LARGE_LOAD_SCENARIOS)
+        cen = ex['runs'][pace]['Central']
+        t = b['scenarios']['todays_tariff']
+        assert t['headline'] == cen['headline']
+        assert t['yearly']['avg_residential_bill_usd_month'] == cen['yearly']['avg_residential_bill_usd_month']
+        for s in b['scenarios'].values():
+            for k in ('customer_savings_b_undiscounted', 'shared_savings_earnings_b'):
+                assert s['headline'][k] == pytest.approx(cen['headline'][k], rel=1e-9)
+        for case in ('bau', 'shared_savings'):
+            e = b['transmission_line_effect_usd_month'][case]
+            np.testing.assert_allclose(np.add(e['building'], e['sharing']), e['net'], atol=2e-4)

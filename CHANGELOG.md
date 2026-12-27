@@ -6,7 +6,7 @@ One entry per commit on `main`, newest first, from the commits pushed on 31 Octo
 
 ---
 
-## 2026-12-27: PECO and PPL Electric review fixes (this commit)
+## 2026-12-27: PECO and PPL Electric review fixes (31ae844; exports regenerated in the next commit)
 
 **Effect on results:** none for the six existing utilities. PECO's headline results do not move. PPL Electric's monthly saving rises; its system-wide savings and earnings do not move.
 
@@ -30,6 +30,8 @@ One entry per commit on `main`, newest first, from the commits pushed on 31 Octo
 - Notes: savings by source, Act 129 load shifting in BAU, rate-base checks, and PECO with core load falling 0.5% a year.
 
 **Sources:** PECO's requested 10.95% ROE now cites Note 2 of Exelon's Q1 2024 Form 10-Q. PECO's December 2021 Price to Compare comes from a secondary site and is now `_VERIFY`.
+
+**Tests:** the suite grows from 811 to 848; all pass.
 
 ## 2026-12-27: Transmission usage recovery, published rate base and cost-causation options (0206f6e)
 
