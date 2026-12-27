@@ -30,7 +30,7 @@ def _core(key, nb):
     return uj, p
 
 
-def _with(uj, p, mult, start=0.0, share=0.0, treat='direct', capex_share=0.0):
+def _with(uj, p, mult, start=0.0, share=0.0, treat='cost_causation', capex_share=0.0):
     uj = copy.deepcopy(uj)
     path = {'2026': 0, '2030': p['peak_demand_mw'] * mult}
     uj['forward_assumptions']['large_load'] = {'params': {
@@ -46,20 +46,30 @@ def _same(a, b, cols=None):
             np.testing.assert_array_equal(a[case][c].values, b[case][c].values, err_msg=f'{case} {c}')
 
 
+# What a large load may move: the transmission line, the bill totals (and percentage taxes) that include it, and the
+# split of transmission effects between these customers and others in the zone
+TX = ('transmission', 'bill_total', 'bill_taxes', 'lower_share_of_zonal', 'large_load')
+
+
 @pytest.mark.parametrize('key,nb', UTILS)
 @pytest.mark.parametrize('pace', LY.PACES)
 def test_core_invariant_to_large_load(key, nb, pace):
-    """Direct treatment, no distribution connection, no transmission capex share: large load of 0 / 100 / 200% of
-    peak changes no output at all, exactly, and equals the run without the block."""
+    """Large load of 0 / 100 / 200% of peak changes no core output except the transmission line and the bill totals
+    that include it, under both treatments (no distribution connection, no load-driven transmission deferred)."""
     uj, p = _core(key, nb)
-    ov = {('bau_plan', 'electrification_pace'): pace}
+    ov = {('bau_plan', 'electrification_pace'): pace, ('transmission', 'load_driven_share'): 0.0}
     for sc in LY.SCENARIOS:
         ref = LY.project_layers(uj, p, scenario=sc, overrides=ov)
-        for mult in (0, 1, 2):
-            r = LY.project_layers(_with(uj, p, mult, start=300), p, scenario=sc, overrides=ov)
-            _same(ref, r)                                   # every column of the run without the block
-            assert LY.system_summary(ref) == LY.system_summary(r)
-            assert r['bau']['large_load_mw'].iloc[-1] == pytest.approx(300 + mult * p['peak_demand_mw'])
+        cols = [c for c in ref['bau'].columns if not any(x in c for x in TX)
+                and not (key == 'PECO' and c.endswith('bill_distribution_rider'))]
+        assert set(_cols(key)) <= set(cols)
+        for treat in LY.LARGE_LOAD_TX:
+            for mult in (0, 1, 2):
+                r = LY.project_layers(_with(uj, p, mult, start=300, treat=treat, capex_share=0.5), p, scenario=sc, overrides=ov)
+                _same(ref, r, cols)
+                m = 'Customer savings ($B, undiscounted nominal)'
+                assert LY.system_summary(ref)[m] == LY.system_summary(r)[m]
+                assert r['bau']['large_load_mw'].iloc[-1] == pytest.approx(300 + mult * p['peak_demand_mw'])
 
 
 @pytest.mark.parametrize('key,nb', PJM)
@@ -83,17 +93,23 @@ def test_shared_moves_only_the_transmission_line(key, nb):
 
 
 @pytest.mark.parametrize('key,nb', PJM)
-def test_direct_takes_large_load_capex_out(key, nb):
-    """A larger share assigned to large loads lowers the core transmission line and nothing else; without growth in
-    large load there is nothing to assign."""
+def test_cost_causation_against_shared(key, nb):
+    """Share 0 equals shared exactly. Above 0 the household transmission line is never higher than shared, falls as
+    the share rises, and nothing else moves. Without growth in large load there is nothing to assign."""
     uj, p = _core(key, nb)
-    runs = [LY.project_layers(_with(uj, p, 1, capex_share=s), p) for s in (0.0, 0.25, 0.75)]
+    off = {('transmission', 'load_driven_share'): 0.0}
+    sh = LY.project_layers(_with(uj, p, 1, treat='shared', capex_share=0.75), p, overrides=off)
+    runs = [LY.project_layers(_with(uj, p, 1, capex_share=s), p, overrides=off) for s in (0.0, 0.25, 0.75)]
+    _same(sh, runs[0])
+    prev = sh
     for r in runs[1:]:
-        _same(runs[0], r, _cols(key))
-    t30 = [r['bau'].set_index('year').loc[2030, 'bill_transmission'] for r in runs]
-    assert t30[0] > t30[1] > t30[2]
-    _same(runs[0], LY.project_layers(_with(uj, p, 0, start=300, capex_share=0.75), p),
-          CORE + ('bill_transmission', 'bill_total'))
+        _same(sh, r, _cols(key))
+        for case in ('bau', 'ss'):
+            assert (r[case]['avg_bill_transmission'] <= prev[case]['avg_bill_transmission'] + 1e-12).all()
+        assert r['bau']['bill_transmission'].iloc[4] < prev['bau']['bill_transmission'].iloc[4]
+        prev = r
+    _same(LY.project_layers(_with(uj, p, 0, start=300, treat='shared'), p),
+          LY.project_layers(_with(uj, p, 0, start=300, capex_share=0.75), p))
 
 
 @pytest.mark.parametrize('key,nb', PJM)
@@ -119,7 +135,7 @@ def test_large_load_goes_in_one_place_only():
     with pytest.raises(ValueError, match='dc_load_mw_start'):
         LY.project_layers(_with(uj, p, 1), {**p, 'dc_load_mw_start': 25})
     with pytest.raises(ValueError, match='transmission_cost_treatment'):
-        LY.project_layers(_with(uj, p, 1, treat='other'), p)
+        LY.project_layers(_with(uj, p, 1, treat='direct'), p)
     with pytest.raises(ValueError, match='distribution_connected_share'):
         LY.project_layers(_with(uj, p, 1, share=1.5), p)
     keys = LY.assumption_keys(_with(uj, p, 1)['forward_assumptions'])
@@ -134,7 +150,7 @@ def test_pennsylvania_large_load_outside_core(key, nb):
     ll = uj['forward_assumptions']['large_load']['params']
     assert p['dc_load_mw_start'] == 0 and ll['transmission_cost_treatment']['value'] == 'shared'
     ref = None
-    for treat in ('shared', 'direct'):
+    for treat in LY.LARGE_LOAD_TX:
         for lv in LY.LEVELS:
             r = LY.project_layers(uj, p, overrides={('large_load', 'path_mw_added'): lv,
                                                     ('large_load', 'transmission_cost_treatment'): treat})
@@ -151,3 +167,13 @@ def test_peco_cost_shift_is_zero_without_large_load():
     uj, p = _utility(*next(u for u in UTILS if u[0] == 'PECO'))
     r = LY.project_layers(uj, p, overrides={('large_load', 'path_mw_added'): 'low'})
     assert (r['ss']['transmission_allocation_m'] == 0).all()
+
+
+def test_ppl_cost_causation_cross_check():
+    """Independent check: on the July-November 2026 charge (3.326 cents), half the growth caused by large loads puts
+    PPL's Central transmission line at about $21 a month in 2030."""
+    uj, p = _utility(*next(u for u in UTILS if u[0] == 'PPL'))
+    uj = copy.deepcopy(uj)
+    next(l for l in uj['starting_bill']['lines'] if l['id'] == 'transmission')['rate'] = 0.03326
+    r = LY.project_layers(uj, p, overrides={('large_load', 'transmission_cost_treatment'): 'cost_causation'})
+    assert r['bau'].set_index('year').loc[2030, 'bill_transmission'] == pytest.approx(21.3, abs=0.1)

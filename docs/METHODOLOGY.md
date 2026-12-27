@@ -115,7 +115,7 @@ Each bill category is projected on its own driver:
 | Program surcharges | Core surcharges: grow with the surcharge growth rate in BAU, removed in SS from the transition year. Non-core surcharges: grow in both cases |
 | Supply energy | Supply energy growth rate; lowered in SS by wholesale-energy and loss-energy savings |
 | Capacity | Zonal capacity price x capacity MW, per kWh delivered |
-| Transmission | Transmission growth rate; lowered in SS by avoided transmission where transmission is billed separately (PJM) |
+| Transmission | Transmission growth rate; lowered in SS by avoided transmission where transmission is billed separately (PJM). A line with a `revert` rate moves back to it from its date by `projection.transmission_true_up_share` (0 unless set) |
 | Taxes and fees | Percentage taxes follow their base; fixed fees are held |
 | SS only: core programs and shared savings earnings | A per-kWh rider recovering program costs and shared savings earnings |
 
@@ -164,6 +164,7 @@ BAU is what the utility says it will do. By default (`bau_plan.basis: 'published
   - **taper** to load growth by a set year (central, 2035);
   - follow policy-driven load growth (high electrification).
 - **Growth-driven capex follows load** (`link_growth_to_load`, central on).
+  - **Data convention: when the link is off.** The link is off when the plan's core load growth is below 0.25% a year in absolute terms, or negative (3.3a). One rule covers every utility, and `test_growth_link_rule` checks it.
   - Each plan records the load growth it assumes:
     - Con Edison 0.7% a year (its 10-K forecast);
     - Pepco 0.33% (its Maryland Ten-Year Plan);
@@ -319,14 +320,16 @@ Without the block nothing changes. `dc_growth` / `dc_load_mw_start` (3.2) stays 
 | `path_mw_added` | Low / central / high, each {year: MW added since 2026}; linear between years, flat after the last |
 | `load_factor` | Energy per MW |
 | `distribution_connected_share` | Share that uses the distribution network. It adds to network demand only |
-| `transmission_cost_treatment` | `shared` or `direct` (setting) |
-| `tx_large_load_capex_share` | Used in `direct`: share of the growth in transmission rate base after 2026 caused by large loads |
+| `transmission_cost_treatment` | `shared` or `cost_causation` (setting) |
+| `tx_large_load_capex_share` | Used in `cost_causation`: share of the growth in transmission rate base after 2026 caused by large loads |
+| `added_load_arrival_share` | Share of the added MW that arrives while the transmission plan stays as published (default 1) |
+| `tx_growth_removed_share` | Share of the growth in transmission rate base taken out of the plan: a world without that load (default 0) |
 
 **What excludes large load.** Core sales and system peak, and everything built on them: the load calibration, the link from load to growth capex, efficiency, BAU program spend, the flexible MW ramp, the capacity obligation, and the test of avoided transmission against peak growth. Large-load customers' own bills and savings are in no residential, customer or headline figure. Their MW and GWh are reported in separate columns (`large_load_mw`, `large_load_gwh`).
 
 **Transmission.** The published transmission rate base (and its extension beyond the plan) is the total, whatever the large-load path.
 - `shared`: every customer pays by share of peak. The transmission line follows total rate base / (core peak + large load), so large loads dilute it.
-- `direct`: large loads pay for the rate base they cause. The line follows (total rate base − `tx_large_load_capex_share` × its growth since 2026) / core peak. Once the large-load path stops growing, core customers keep the same share of the rate base.
+- `cost_causation`: large loads pay for the rate base they cause and still take their peak-load share of the rest. The line follows (total rate base − `tx_large_load_capex_share` × its growth since 2026) / (core peak + large load). It equals `shared` at a share of 0 and is never above it. Once the planned large-load path stops growing, the share of the rate base assigned to large loads stays constant.
 - Under `shared`, core customers also get only their share of any transmission upgrades deferred (3.8a), and large loads count among the zone's other customers in the cost shift. Both follow from the shared line, and both are zero at a load-driven share of 0 and a utility that is its whole zone with no large load.
 
 A utility with no published transmission rate base has nothing to spread or assign, so its transmission line does not move.
@@ -365,9 +368,9 @@ System-wide savings, the pool and shared savings earnings do not move. The month
 | In the core path (`dc_growth`), utility-forecast pace | 1,956 | 8.804 (5.482) |
 | Same, `dc_distribution_share` = 0 | 1,906 | 6.622 (4.187) |
 | In the core path, state-policy pace | 5,457 | 22.854 (13.464) |
-| Large-load block, 0% / 100% / 200% of peak, `direct`, capex share 0 | 259 / 259 / 259 | 4.180 (2.595) in all three |
+| Large-load block, 0% / 100% / 200% of peak, `cost_causation`, any capex share | 259 / 259 / 259 | 4.180 (2.595) in all three |
 | Large-load block, 100%, `shared` | 259 | 4.180 (2.595) |
-| Large-load block, 100%, `direct`, 25% distribution-connected | 261 | 3.995 (2.490) |
+| Large-load block, 100%, `cost_causation`, 25% distribution-connected | 261 | 3.995 (2.490) |
 
 The block's base differs slightly from the published run (4.180 against 4.187) because the block needs `dc_load_mw_start` 0, so Pepco's 25 MW data-centre segment is taken out.
 
@@ -542,10 +545,18 @@ SS capex_t         = BAU capex_t - avoided growth - avoided replacement - avoide
 | PECO | 0.48%/yr (PUC outlook, excluding large loads) | electrification × 0.70 | 1.00 | 0.69%/yr / 1.43 |
 | PPL Electric | 0.05%/yr (PUC outlook, excluding large loads) | electrification 0; baseline lowered from +0.3%/yr | not linked | 0.69%/yr / not linked |
 
+**Data convention for the link.** `link_growth_to_load` is off when `plan_load_growth` is below 0.25% a year in absolute terms, or negative. The scale factor is a ratio to the plan's growth, so near zero it measures almost nothing. With the link off, the plan is kept as published, and a faster electrification pace adds no growth capex; savings at the state-policy pace may then be understated.
+
 The scale factor compares cumulative growth since 2026, rather than single-year growth, to avoid dividing by year-to-year swings, and it equals 1 when the model's load path matches the plan's.
 - **RG&E** varies within its plan because the Gold Book's large loads arrive in steps (none in 2027, then +86/161/230 MW), while the plan assumption is a constant rate. Matching the zone total with RG&E's 57% share of those loads needs its other load to fall 1.7% a year.
 - **Pennsylvania** has no enacted electrification target, so its state-policy pace uses PJM's own EV forecast (2026 Load Forecast Report, Table B-8c), grossed up for buildings. No other state's target is borrowed.
 - **Dominion:** no distribution-level forecast excluding transmission-connected loads was found. Its own LSE forecast includes the data centres it serves and is compared with the model's system peak, which also includes them. It replaces PJM's 5.4% zone forecast, which includes co-operative load growing 7.4% a year.
+
+**Published distribution rate base (`rate_base_reconciliation`, optional; off unless a utility sets it).** The model writes rate base down by 3.5% a year. A utility's published path can fall faster, for example because deferred taxes reduce rate base without raising expense. With `published_path`:
+- BAU closing rate base equals the published figure in the plan years. The difference is a separate non-cash adjustment. Depreciation expense, property tax and `RATE_BASE_DECAY` do not change.
+- After the plan, the adjustment stays the same share of plant as in the last plan year. This assumes the causes persist and grow with plant. No published figure supports either a wider or a narrower gap.
+- Shared savings subtracts the same dollars as BAU. A deferred dollar of capex is therefore worth the same with and without the adjustment, and customer savings, the pool and earnings do not change (tested).
+- Other O&M is recalibrated, so the 2026 revenue requirement stays at the rate-case level.
 
 **Addressable shares** (settings, low / central / high):
 - growth-driven: 50 / 80 / 100% (central = the earlier model's mature NWS avoidance, Brattle Ontario);
@@ -1102,6 +1113,29 @@ Reading the results:
 - **Connecticut:** (b) is small at a 5% load-driven share. (a) is the lower share of New England's pooled costs. It is scaled by the 12CP factor (central 0.5): $0.75B for CL&P and $0.29B for UI, against $2.42B and $0.91B on the annual peak. It is reported only. Single counts half its unscaled value as a saving (avoidable share 0.5), so single is above split.
 - **Shared savings earnings** fall for Pepco in every scenario, and for Dominion in Cautious and Central, because (a) left the pool. Con Edison's fall in Cautious and Central, where the overlap fix removes more deferral than (b) adds back. They rise where (b) adds more: Con Edison and Dominion Ambitious, and RG&E Central and Ambitious.
 
+### 3.8b Who pays when lower usage does not lower transmission cost (`transmission_usage_recovery`)
+
+**The issue.** The average bill multiplies each per-kWh line by the household's usage. Efficiency lowers usage. Distribution and capacity rates are re-spread over the smaller sales, so their fixed cost is still recovered. The transmission rate is not, so the average household's transmission line falls although no transmission cost was avoided. `system_summary()` leaves this out of customer savings, so only the monthly household saving is affected.
+
+**The setting** (`transmission.transmission_usage_recovery`):
+- `none` (default for every utility): the behaviour described above.
+- `respread`: the cost not avoided is recovered over the reduced sales, as for distribution. The rate per kWh rises by 1 / (usage after efficiency / usage before). Transmission upgrades really deferred (3.8a (b)) still lower the line. What other customers in the zone would pay for is the cost shift (3.8a (a)); it is reported on its own line and never in the household saving.
+
+With `respread` and no upgrades deferred, the average household's transmission line is the same in BAU and shared savings (tested). System-wide savings, the pool, earnings and BAU bills are the same under both settings. New York does not move: its transmission is inside delivery rates, which are already re-spread.
+
+**Central, average residential bill, nominal $/month** (`usage_recovery_effect()`):
+
+| Utility | Saving 2035: `none` / `respread` | Saving 2050: `none` / `respread` | Cost shift, reported apart, 2035 / 2050 | Non-core surcharges, 2035 / 2050 |
+|---|---|---|---|---|
+| Con Edison | 14.64 / 14.64 | 112.09 / 112.09 | 0.00 / 0.00 | 0.30 / 0.59 |
+| RG&E | 11.65 / 11.65 | 48.96 / 48.96 | 0.00 / 0.00 | 0.18 / 0.37 |
+| Dominion VA | 5.63 / 4.24 | 16.05 / 13.49 | 0.48 / 0.83 | 0.99 / 1.89 |
+| Pepco MD | 9.96 / 7.42 | 23.58 / 18.57 | 1.09 / 2.07 | 0.01 / 0.02 |
+| Eversource CT | 6.90 / 4.92 | 19.66 / 16.13 | 1.18 / 1.91 | −0.22 / −0.39 |
+| United Illuminating | 4.10 / 2.24 | 7.80 / 5.12 | 1.54 / 2.26 | −0.88 / −1.27 |
+
+**Program surcharges outside core business have the same leak.** They are charged per kWh and not re-spread, so the part shown in the last column is in the monthly saving under both settings. It is negative in Connecticut, where the public-benefits lines are a net credit. It is reported and not changed.
+
 ### 3.9 Avoided distribution losses (layer 8)
 
 **What it represents.** Losses rise with the square of current, so marginal losses at peak are several times average losses. Efficiency and peak reduction avoid them.
@@ -1435,6 +1469,7 @@ Faster connections benefit the customers being connected, so they are reported s
 ### 4.6 Tornado and headroom sweep
 
 - **Tornado** (`tornado()`): every input with a spread is set to low and then high, one at a time, everything else central. The output is the change in the monthly saving in 2035 and 2050, ranked by the 2050 swing.
+- **Savings by source** (`savings_by_source()`): gross value, pool contribution, shared savings earnings and customers' part for each source. Earnings are split in proportion to the pool contribution. Efficiency energy is outside the pool and earns nothing, while the cost of efficiency programs is charged to the pool.
 - **Headroom sweep** (`headroom_sweep()`): Central, varying three things:
   - mean starting utilisation (60% to 100% in 5-point steps);
   - sub-band share (0, 2, 4.3, 8, 15%);
@@ -1609,9 +1644,9 @@ per-call network=  >  per-call overrides=  >  NETWORK_OVERRIDES (notebook)  >  s
 | `test_transmission_formulation_table` | Single and split, (b) off and on, for every scenario; the default row matches `system_summary()` |
 
 `tests/test_large_load.py` covers the large-load block (3.2a), for every utility unless stated:
-- With `direct`, no distribution connection and a capex share of 0, large load of 0, 100 and 200% of peak changes no output column at all, in every scenario and at both paces.
+- With no distribution connection and no load-driven transmission deferred, large load of 0, 100 and 200% of peak changes no core output except the transmission line and the bill totals that include it. This holds under both treatments, in every scenario and at both paces.
 - With `shared`, only the transmission line and what follows from it moves (Dominion, Pepco).
-- A higher capex share under `direct` lowers the core transmission line and nothing else.
+- `cost_causation` at a share of 0 equals `shared` exactly. Above 0 the household line is never higher than under `shared`, falls as the share rises, and nothing else moves.
 - The distribution-connected share moves network demand and distribution capex, not core sales, peak, efficiency or flexible MW.
 - A large load in both routes raises an error.
 

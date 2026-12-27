@@ -6,7 +6,22 @@ One entry per commit on `main`, newest first, from the commits pushed on 31 Octo
 
 ---
 
-## 2026-12-27: Pennsylvania added: PECO and PPL Electric (this commit)
+## 2026-12-27: Transmission usage recovery, published rate base and cost-causation options (this commit)
+
+**Effect on results:** none. Every new option is off, or equal to today's behaviour, by default. The six existing exports, regenerated and compared field by field with e549e34, differ only in the metadata stamps.
+
+**Added to the layered model:**
+- `transmission_usage_recovery` (`none`, the default, or `respread`; METHODOLOGY 3.8b). Efficiency lowers the average household's transmission line although no transmission cost is avoided. `respread` recovers that cost over the reduced sales. At Central it lowers the 2050 monthly saving by $5.01 for Pepco, $3.53 for Eversource CT, $2.68 for United Illuminating and $2.56 for Dominion (nominal). System-wide savings and earnings do not move.
+- `rate_base_reconciliation`: BAU distribution rate base can follow a published path through a non-cash adjustment (3.3a). Savings do not change.
+- `projection.transmission_true_up_share`, for a transmission line with a `revert` rate.
+- `savings_by_source()`: which savings are in the pool and what each earns. `usage_recovery_effect()`: the size of the leak above, and of the same leak in non-core surcharges.
+- Look-back: an approved 2026 step can be split into parts.
+
+**Changed: large loads.** `direct` is removed. It left large loads out of the shared peak, so it could charge households more than `shared`. `cost_causation` replaces it: large loads pay for the transmission they cause and still take their peak-load share of the rest. `shared` stays the default. New inputs `added_load_arrival_share` and `tx_growth_removed_share`, and `large_load_scenarios()`.
+
+**Convention:** the growth link is off when a plan's core load growth is below 0.25% a year, or negative. No utility's setting changes.
+
+## 2026-12-27: Pennsylvania added: PECO and PPL Electric (764c358)
 
 **Effect on results:** none for the six existing utilities. Their exports, regenerated and compared field by field with e549e34, differ only in the metadata stamps. The suite grows from 622 to 811 tests; all pass.
 

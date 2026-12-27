@@ -851,7 +851,8 @@ def test_plan_growth_capex_linked_to_load(key, nb):
         return
     assert bp['link_growth_to_load']['value'] is True
     yrs, plan, g = bp['plan_years']['value'], bp['plan_dist_capex_m']['value'], bp['plan_load_growth']['value']
-    sh = dict(zip(LY.PLAN_CATEGORIES, bp['category_shares']['value']))
+    cs = bp['category_shares']
+    sh = dict(zip(LY.PLAN_CATEGORIES, cs.get('value', cs.get('central'))))
     r = LY.project_layers(uj, p)
     b, pk = r['bau'].set_index('year'), r['system'].set_index('year')['peak_mw']
     for y, cp in zip(yrs, plan):
@@ -1401,3 +1402,55 @@ def test_rge_transmission_cost_documented():
     uj, _ = _utility('RGE', 'GridDividend_NewYork.ipynb')
     c = uj['forward_assumptions']['layers']['transmission']['params']['cost_kw_yr']
     assert c['value'] == 3.25 and 'Table 9-3' in c['notes'] and 'v5.0' in c['notes']
+
+
+# ---- Transmission usage recovery, published rate base, true-up share, growth-link rule (METHODOLOGY 3.8b, 3.3a, 2.3) ----
+RESPREAD = {('transmission', 'transmission_usage_recovery'): 'respread'}
+
+
+@pytest.mark.parametrize('key,nb', UTILS)
+def test_transmission_usage_recovery(key, nb):
+    """none (the default, set by no utility) is today's behaviour. respread: with no transmission build avoided, the
+    average household's transmission line is the same in BAU and shared savings; system savings, pool and the cost
+    shift do not move."""
+    uj, p = _utility(key, nb)
+    assert 'transmission_usage_recovery' not in uj['forward_assumptions']['layers']['transmission']['params']
+    assert LY.TRANSMISSION_USAGE_RECOVERY_DEFAULT == 'none'
+    a = LY.project_layers(uj, p)
+    n = LY.project_layers(uj, p, overrides={('transmission', 'transmission_usage_recovery'): 'none'})
+    r = LY.project_layers(uj, p, overrides=RESPREAD)
+    for case in ('bau', 'ss'):
+        for c in a[case].columns:
+            np.testing.assert_array_equal(a[case][c].values, n[case][c].values)
+    for c in r['bau'].columns:
+        np.testing.assert_array_equal(a['bau'][c].values, r['bau'][c].values)
+    for c in ('savings_pool_m', 'shared_savings_earnings_m', 'transmission_allocation_m', 'transmission_build_avoided_m'):
+        np.testing.assert_array_equal(a['ss'][c].values, r['ss'][c].values)
+    ea, er = LY.usage_recovery_effect(a), LY.usage_recovery_effect(r)
+    assert (er['transmission'] == 0).all() and (er['saving'] <= ea['saving'] + 1e-9).all()
+    nb_ = LY.project_layers(uj, p, overrides={**RESPREAD, ('transmission', 'load_driven_share'): 0.0})
+    np.testing.assert_allclose(nb_['ss']['avg_bill_transmission'], nb_['bau']['avg_bill_transmission'], rtol=1e-12)
+    with pytest.raises(ValueError, match='transmission_usage_recovery'):
+        LY.project_layers(uj, p, overrides={('transmission', 'transmission_usage_recovery'): 'other'})
+
+
+@pytest.mark.parametrize('key,nb', UTILS)
+def test_growth_link_rule(key, nb):
+    """The growth link is off when the plan's core load growth is below 0.25% a year, or negative."""
+    uj, _ = _utility(key, nb)
+    bp = uj['forward_assumptions']['bau_plan']['params']
+    link = bp['link_growth_to_load']
+    assert link.get('value', link.get('central')) is (bp['plan_load_growth']['value'] >= 0.0025)
+
+
+@pytest.mark.parametrize('key,nb', UTILS)
+def test_savings_by_source(key, nb):
+    """Sources add up to customer savings plus earnings; efficiency energy earns nothing."""
+    uj, p = _utility(key, nb)
+    for sc in LY.SCENARIOS:
+        r = LY.project_layers(uj, p, scenario=sc)
+        t, m = LY.savings_by_source(r), LY.system_summary(r)
+        assert t.loc['total', 'customers'] == pytest.approx(m['Customer savings ($B, undiscounted nominal)'], rel=1e-9)
+        assert t.loc['total', 'earnings'] == pytest.approx(m['Shared savings earnings ($B, undiscounted nominal)'], rel=1e-9, abs=1e-12)
+        assert t.loc['total', 'pool'] == pytest.approx(r['ss']['savings_pool_m'].sum() / 1e3, rel=1e-9, abs=1e-9)
+        assert t.loc['efficiency energy', 'earnings'] == 0

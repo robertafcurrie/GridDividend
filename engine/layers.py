@@ -77,7 +77,12 @@ TRANSMISSION_SPLIT_PARAMS = ('allocation_effect', 'zone_nspl_mw', 'utility_share
                              'allocation_in_headline', 'allocation_peak_factor')
 SCENARIOS = ('Cautious', 'Central', 'Ambitious')
 # Large-load block (forward_assumptions['large_load']): who pays for transmission rate base large loads cause
-LARGE_LOAD_TX = ('shared', 'direct')
+LARGE_LOAD_TX = ('shared', 'cost_causation')
+# How the transmission line recovers fixed cost when efficiency lowers usage (METHODOLOGY 3.8b)
+TRANSMISSION_USAGE_RECOVERY = ('none', 'respread')
+TRANSMISSION_USAGE_RECOVERY_DEFAULT = 'none'
+# Inputs with an engine default that the JSON may leave out; overrides still reach them
+OPTIONAL_INPUTS = {('transmission', 'transmission_usage_recovery')}
 CATEGORIES = ('distribution_base', 'distribution_rider', 'program_surcharge', 'supply_energy',
               'capacity', 'transmission', 'taxes_and_fees')
 DIST_CATS = ('distribution_base', 'distribution_rider')
@@ -159,6 +164,33 @@ def starting_lines(utility_json, carve_out=True, adjustments=True):
                             volumetric=adj.get('volumetric', True)))
     _apply_pct(out)
     return out
+
+
+def usage_recovery_effect(run, years=(2035, 2050)):
+    """
+    Fixed costs that leave the average household's bill only because efficiency lowers its usage.
+
+    Input: run = project_layers() output; years.
+    Output: DataFrame by year, $/month nominal (average residential bill): saving, the monthly
+      saving; transmission, the part that is the transmission line falling with usage with no
+      cost avoided (0 under 'respread'); cost_shift, the lower share of zonal transmission costs
+      that other customers in the zone would pay (reported apart, not in the saving under
+      'respread'); non_core_programs, the same effect on program surcharges outside core
+      business (in the saving under both settings; reported, not changed).
+    """
+    b, s = run['bau'].set_index('year'), run['ss'].set_index('year')
+    pj, tx = run['assumptions']['projection'], run['assumptions'].get('transmission', {})
+    none = (tx.get('transmission_usage_recovery') or TRANSMISSION_USAGE_RECOVERY_DEFAULT) == 'none'
+    out = {}
+    for y in years:
+        u = s.loc[y, 'residential_usage_index']
+        nc = sum(_reverted(d, y, pj.get('public_benefits_revert_share', 1.0)) for d in run['starting_lines']
+                 if d['category'] == 'program_surcharge' and not d['core'] and d['volumetric'] and d.get('pct') is None)
+        out[y] = {'saving': b.loc[y, 'avg_bill_total'] - s.loc[y, 'avg_bill_total'],
+                  'transmission': s.loc[y, 'avg_bill_transmission'] * (1 / u - 1) if none else 0.0,
+                  'cost_shift': s.loc[y, 'lower_share_of_zonal_transmission_usd_month'],
+                  'non_core_programs': nc * _infl(pj['program_surcharge_growth'], y - YEARS[0]) * (1 - u)}
+    return pd.DataFrame(out).T
 
 
 def _reverted(d, y, share=1.0):
@@ -314,7 +346,7 @@ def resolve(fa, level='central', overrides=None, enabled=None, scenario=None, ne
             else:
                 vals[pname] = spec
         for (l2, p2), v in ov.items():           # overrides of inputs the JSON leaves out
-            if l2 == lname and p2 not in items and lname == 'network':
+            if l2 == lname and p2 not in items and (lname == 'network' or (l2, p2) in OPTIONAL_INPUTS):
                 vals[p2] = v
         out[lname] = vals
     for lname, layer in fa['layers'].items():
@@ -349,7 +381,7 @@ def assumption_keys(fa, layers_only=False):
             if lname == 'transmission' and ((pname in TRANSMISSION_SPLIT_PARAMS and tx_form != 'split')
                                             or (pname == 'avoidable_share' and tx_form == 'split')):
                 continue
-            if lname == 'large_load' and pname == 'tx_large_load_capex_share' and ll_tx != 'direct':
+            if lname == 'large_load' and pname == 'tx_large_load_capex_share' and ll_tx != 'cost_causation':
                 continue
             if isinstance(spec, dict) and 'central' in spec and spec['low'] != spec['high']:
                 keys.append((lname, pname))
@@ -429,11 +461,15 @@ def large_load_path(params, a, on=True):
       output (large_load: mw_start, MW energised in 2026; path_mw_added {year: MW added
       since 2026}, linear between listed years, flat after the last; load_factor, energy
       per MW; distribution_connected_share, share using the distribution network;
-      transmission_cost_treatment 'shared' / 'direct'; tx_large_load_capex_share);
+      transmission_cost_treatment 'shared' / 'cost_causation'; tx_large_load_capex_share;
+      added_load_arrival_share, share of the added MW that arrives while the transmission
+      plan stays as published (default 1); tx_growth_removed_share, share of the plan's
+      growth in transmission rate base taken out, a world without that load (default 0));
       on: system_needs switch (off = held at mw_start).
     Output: None without a large_load block, else dict: mw, gwh (25 values), dist_mw
-      (the distribution-connected part), treatment, capex_share, last_growth_index (index
-      of the last year the path changes; 0 = no growth).
+      (the distribution-connected part), treatment, capex_share, removed_share,
+      last_growth_index (index of the last year the planned path changes, whatever share
+      of it arrives; 0 = no growth).
     params' annual_energy_gwh and peak_demand_mw are the core system: they exclude mw_start.
     """
     ll = a.get('large_load')
@@ -447,14 +483,19 @@ def large_load_path(params, a, on=True):
     if treat not in LARGE_LOAD_TX:
         raise ValueError(f'transmission_cost_treatment {treat!r} must be one of {LARGE_LOAD_TX}')
     dsh, csh = ll.get('distribution_connected_share') or 0.0, ll.get('tx_large_load_capex_share') or 0.0
-    for nm, v in (('distribution_connected_share', dsh), ('tx_large_load_capex_share', csh)):
+    arr = 1.0 if ll.get('added_load_arrival_share') is None else float(ll['added_load_arrival_share'])
+    rem = ll.get('tx_growth_removed_share') or 0.0
+    for nm, v in (('distribution_connected_share', dsh), ('tx_large_load_capex_share', csh),
+                  ('added_load_arrival_share', arr), ('tx_growth_removed_share', rem)):
         if not 0.0 <= v <= 1.0:
             raise ValueError(f'{nm} {v} must be between 0 and 1')
     path = (ll.get('path_mw_added') or {}) if on else {}
     mw = np.array([dc_path(ll.get('mw_start') or 0.0, path, y, t) if path else float(ll.get('mw_start') or 0.0)
                    for t, y in enumerate(YEARS)])
-    grow = np.nonzero(np.abs(np.diff(mw)) > 1e-9)[0]
-    return dict(mw=mw, gwh=mw * 8.76 * ll['load_factor'], dist_mw=mw * dsh, treatment=treat, capex_share=csh,
+    grow = np.nonzero(np.abs(np.diff(mw)) > 1e-9)[0]     # the planned path: what the transmission plan is built for
+    if arr != 1.0:
+        mw = mw[0] + arr * (mw - mw[0])
+    return dict(mw=mw, gwh=mw * 8.76 * ll['load_factor'], dist_mw=mw * dsh, treatment=treat, capex_share=csh, removed_share=rem,
                 last_growth_index=int(grow[-1]) + 1 if len(grow) else 0)
 
 
@@ -466,23 +507,31 @@ def large_load_tx_index(idx, P, ll):
       peak, plan_paths()); P = core system peak, MW; ll = large_load_path() output.
     The total transmission rate base is the published plan's (and its extension beyond
     the plan), whatever the large-load path: R_t = idx_t x P_t / P_2026.
-      'shared'  every customer pays by share of peak: R_t / (P_t + L_t), so load growth
-                spreads the rate base over more MW;
-      'direct'  large loads pay for the rate base they cause: tx_large_load_capex_share of
-                the growth in R since 2026 is taken out, and the rest spread over core peak.
-                After the large-load path stops growing, core customers keep the same share of R.
-    With no large load, or 'direct' at a share of 0, idx is returned unchanged.
+      'shared'          every customer pays by share of peak: R_t / (P_t + L_t);
+      'cost_causation'  large loads pay for the rate base they cause (tx_large_load_capex_share
+                of the growth in R since 2026) and still share the rest by peak:
+                (R_t - caused_t) / (P_t + L_t). Never above 'shared'; equal to it at a share of 0.
+    tx_growth_removed_share takes that share of the growth out of the plan altogether (nobody
+    pays: a world where the load and its transmission are not built). After the planned
+    large-load path stops growing, the share of R taken out stays constant.
+    With no large load and nothing taken out, idx is returned unchanged.
     """
-    if ll['treatment'] == 'shared':
-        L = ll['mw']
-        return idx * (P / (P + L)) / (P[0] / (P[0] + L[0]))
-    s, k = ll['capex_share'], ll['last_growth_index']
-    if not s or not k:
-        return idx
-    R = idx * P / P[0]
-    keep = np.where(R > 1.0, 1 - s * (R - 1) / R, 1.0)          # core share of the rate base
-    keep[k + 1:] = keep[k]
-    return idx * keep
+    L = ll['mw']
+    out = idx * (P / (P + L)) / (P[0] / (P[0] + L[0]))
+    for sh in ((ll['capex_share'] if ll['treatment'] == 'cost_causation' else 0.0), ll['removed_share']):
+        if sh:
+            out = out * large_load_keep(idx * P / P[0], sh, ll['last_growth_index'])
+    return out
+
+
+def large_load_keep(R, share, last):
+    """Share of transmission rate base R (2026 = 1) left after taking out `share` of its growth since 2026,
+    held constant after index `last` (0 = nothing taken out)."""
+    if not last:
+        return np.ones(len(R))
+    keep = np.where(R > 1.0, 1 - share * (R - 1) / np.maximum(R, 1e-12), 1.0)
+    keep[last + 1:] = keep[last]
+    return keep
 
 
 def _program_spend0(utility_json, params):
@@ -1197,13 +1246,23 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
     tx_zonal = tx_split and tx.get('allocation_effect', 'none') == 'zonal_share'
     tx_s = tx['utility_share_of_zone'] if tx_zonal else 1.0
     # core customers' share of the zone: with large loads sharing transmission costs, their MW are others in the zone
-    tx_sh = tx_s * (P / (P + LL['mw']) if (LL and LL['treatment'] == 'shared') else np.ones(len(YEARS)))
+    tx_sh = tx_s * (P / (P + LL['mw']) if LL else np.ones(len(YEARS)))
     # (a) is a cost shift, not a saving: never in the pool; on the bill and in headline
     # customer savings only with allocation_in_headline (off by default, for comparison)
     tx_alloc_head = tx_zonal and bool(tx.get('allocation_in_headline', False))
     tx_build_on = tx_split and bool(tx.get('avoided_build_enabled', True)) and plan_on
     tx_ld = (transmission_plan_capex(a, plan) * tx['load_driven_share']) if tx_build_on else np.zeros(len(YEARS))
+    if tx_build_on and LL and LL['removed_share'] and plan['tx_index'] is not None:
+        # load-driven investment not built in a world without that load
+        tx_ld = tx_ld * large_load_keep(plan['tx_index'] * P / P[0], LL['removed_share'], LL['last_growth_index'])
     tx_lag = int(round(tx.get('planning_lag_years', 7) or 7)) if tx_build_on else 0
+    tx_respread = tx.get('transmission_usage_recovery') or TRANSMISSION_USAGE_RECOVERY_DEFAULT
+    if tx_respread not in TRANSMISSION_USAGE_RECOVERY:
+        raise ValueError(f'transmission_usage_recovery {tx_respread!r} must be one of {TRANSMISSION_USAGE_RECOVERY}')
+    # Published distribution rate base (optional, METHODOLOGY 3.3a): a non-cash adjustment, not depreciation
+    rb_pub = (dict(zip(bp['dist_rate_base_years'], bp['dist_rate_base_published_m']))
+              if plan_on and bp.get('rate_base_reconciliation') == 'published_path' else None)
+    rb_adj = np.zeros(len(YEARS))
     bands = network_bands(nw, DN[0], h)
     NB = range(len(bands))
     op_x = operating_limit(nw)
@@ -1472,7 +1531,16 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
             # ── Revenue requirement ──────────────────────────────────────────
             rb_open = rb
             rb = rb * (1 - RATE_BASE_DECAY) + capex + conn_capex
-            rb_earning = rb + reg_asset
+            if rb_pub and not ss:
+                # BAU closing rate base = the published figure in plan years; then the adjustment stays the
+                # same share of plant. Shared savings subtracts the same dollars, so a deferred dollar of
+                # capex is worth what it is worth without the adjustment
+                rb_adj[t] = (rb - rb_pub[y]) if y in rb_pub else rb_adj[t - 1] / res_plant * rb
+                res_plant = rb
+                if t == 0:                           # 2026 revenue requirement stays at the rate-case level
+                    om0 += rb_adj[0] * wacc
+            rb_net = rb - rb_adj[t]                  # earns a return; property tax and depreciation stay on plant
+            rb_earning = rb_net + reg_asset
             ptax = rb * ptr * (1 + infl * 0.5) ** t
             dep = RATE_BASE_DECAY * rb_open
             om = om0 * _infl(infl, t) + inc_om
@@ -1490,7 +1558,7 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
             # ROE layer: allowed ROE in shared savings = BAU ROE + roe_delta from the transition year
             roe_d = ro['roe_delta'] if (Lr and y >= trans_year) else 0.0
             wacc_c = wacc + params['equity_ratio'] * roe_d if roe_d else wacc
-            rr_dist = rb * wacc_c + ptax + dep + om
+            rr_dist = rb_net * wacc_c + ptax + dep + om
             # Revenue-requirement reduction attributable to the objective (exact: RR is linear in rate base)
             if ob.get('objective_base') == 'capex_plan' and (Lo or rb_obj):
                 rb_obj_open = rb_obj
@@ -1631,9 +1699,12 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
                         if f_sup:
                             e['month'] *= 1 - f_sup
                     elif c == 'transmission':
-                        e['month'] = d['month'] * tx_idx(t)
+                        # temporary rate (revert): moves back by the share of the increase that was a true-up
+                        e['month'] = _reverted(d, y, pj.get('transmission_true_up_share', 0.0)) * tx_idx(t)
                         if f_tx:
                             e['month'] *= 1 - f_tx
+                        if tx_respread == 'respread' and d.get('volumetric'):
+                            e['month'] /= usage      # fixed cost recovered over the reduced sales
                     elif c == 'capacity' and obl_on:      # capacity cost net of the avoided obligation
                         e['month'] = d['month'] * ((cap_cost - mw_loss * price) / (P0 * price0)) / (S_case / S0)
                     elif c == 'capacity':
@@ -1720,6 +1791,11 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
             # ── Bills ────────────────────────────────────────────────────────
             bench, avg, usage = _bills(adj)
             cb, ca = by_category(bench), by_category(avg)
+            # the cost shift (a) for the average household, $/month (reported on its own line, never in the saving)
+            tx_alloc_hh = 0.0
+            if tx_alloc and tx_on_lines:
+                tx_alloc_hh = (res['bau']['avg_bill_transmission'].iloc[t] * tx_alloc
+                               / (P[t] * tx['cost_kw_yr'] * 1000 * tx_idx(t) / 1e6))
             alloc_pool = (max(0.0, res['bau']['rr_dist_m'].iloc[t] - rr_dist + tx_net - adj) if ss else 0.0)
             alloc_adj = sum(d['month'] for d in avg if d.get('id') == 'customer_allocation_adjustment')
             rows.append(dict(
@@ -1741,7 +1817,7 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
                 capex_avoided_other_m=av_o, deferrable_growth_share=deferrable,
                 **{f'plan_{c}_capex_m': (plan['cats'][c][t] if plan_on else np.nan) for c in PLAN_CATEGORIES},
                 plan_growth_scale=(plan['growth_scale'][t] if plan_on else np.nan),
-                rate_base_m=rb_earning, wires_rate_base_m=rb, regulatory_asset_m=reg_asset, rr_dist_m=rr_dist,
+                rate_base_m=rb_earning, wires_rate_base_m=rb_net, regulatory_asset_m=reg_asset, rr_dist_m=rr_dist,
                 program_rr_m=prog_rr, rr_core_m=rr_core, rr_m=rr,
                 program_spend_m=(ss_spend if active else bau_spend), new_program_spend_m=new_spend,
                 flex_spend_m=sum(flex_cost.values()) if active else 0.0, ee_spend_m=ee_cost if active else 0.0,
@@ -1768,6 +1844,8 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
                 utility_earnings_m=rb_earning * eq_roe + roe_cost + earnings,
                 allocation_pool_m=alloc_pool, allocation_residential_share=alloc_share,
                 allocation_adjustment_usd_month=alloc_adj,
+                **(dict(rate_base_adjustment_m=rb_adj[t]) if rb_pub else {}),
+                lower_share_of_zonal_transmission_usd_month=tx_alloc_hh,
                 **(dict(large_load_mw=LL['mw'][t], large_load_gwh=LL['gwh'][t],
                         large_load_distribution_mw=LL['dist_mw'][t]) if LL else {})))
             if ss:
@@ -2333,6 +2411,110 @@ def system_summary(run):
         'BAU MW waiting for upgrade, peak': float(b['upgrade_wait_mw'].max()),
         'BAU MW above planning limit, 2026': float(b['above_planning_limit_mw'].iloc[0]),
     }
+
+
+def savings_by_source(run):
+    """
+    Customer savings by source, which sources are in the shared-savings pool, and the earnings on each.
+
+    Input: run = project_layers() output.
+    Output: DataFrame, $B undiscounted nominal: gross_value; in_pool; pool (contribution to the
+      savings pool); earnings (shared savings earnings, split in proportion to the pool
+      contribution, as in layer_contributions()); customers (gross_value - earnings). The
+      'total' row equals system_summary()'s customer savings and earnings. Program costs are a
+      negative source: they are charged to the pool, including the cost of efficiency whose
+      energy value is outside it.
+    """
+    b, s, a = run['bau'], run['ss'], run['assumptions']
+    t = np.arange(len(s))
+    col = lambda c: s[c].values if c in s.columns else np.zeros(len(s))
+    ee = s['ee_gwh'].values * supply_rate_kwh(run) * (1 + a['projection']['supply_energy_growth']) ** t
+    inp = lambda k: bool(a.get(k, {}).get('in_pool', True))
+    prog = ((b['program_rr_m'] + b['program_bill_cost_m']) - (s['program_rr_m'] + s['program_bill_cost_m'])).values
+    src = [('delivery', (b['rr_dist_m'] - s['rr_dist_m']).values, True),
+           ('capacity', (b['capacity_cost_m'] - s['capacity_cost_m']).values, True),
+           ('transmission upgrades deferred', col('transmission_avoided_m'), inp('transmission')),
+           ('distribution losses', col('losses_energy_value_m') + col('losses_peak_value_m'), inp('losses')),
+           ('wholesale energy', col('wholesale_value_m'), inp('wholesale_energy')),
+           ('efficiency energy', ee, False),
+           ('program costs', prog, True)]
+    earn = s['shared_savings_earnings_m'].sum() / 1e3
+    pool = sum(v.sum() for _, v, i in src if i) / 1e3
+    rows = {}
+    for n, v, i in src:
+        g = v.sum() / 1e3
+        p = g if i else 0.0
+        e = earn * p / pool if abs(pool) > 1e-12 else 0.0
+        rows[n] = dict(gross_value=g, in_pool=i, pool=p, earnings=e, customers=g - e)
+    df = pd.DataFrame(rows).T
+    df.loc['total'] = {c: (None if c == 'in_pool' else df[c].sum()) for c in df.columns}
+    return df
+
+
+# Large-load scenarios (METHODOLOGY 3.2a): who pays for transmission, and what if the load does not come
+LARGE_LOAD_SCENARIOS = {
+    'todays_tariff': ("Today's tariff (Central)", 'shared', {}),
+    'pay_their_way_25': ('Large loads pay their way, 25% of growth', 'cost_causation', {'tx_large_load_capex_share': 0.25}),
+    'pay_their_way_50': ('Large loads pay their way, 50% of growth', 'cost_causation', {'tx_large_load_capex_share': 0.50}),
+    'pay_their_way_75': ('Large loads pay their way, 75% of growth', 'cost_causation', {'tx_large_load_capex_share': 0.75}),
+    'built_no_load': ("Built, but the load doesn't come: 0% arrives", 'shared', {'added_load_arrival_share': 0.0}),
+    'built_half_load': ("Built, but the load doesn't come: 50% arrives", 'shared', {'added_load_arrival_share': 0.5}),
+    'no_data_centres': ('No data centres (growth they cause, 50%, not built)', 'shared',
+                        {'added_load_arrival_share': 0.0, 'tx_growth_removed_share': 0.50})}
+
+
+def large_load_scenarios(utility_json, params, scenario='Central'):
+    """
+    One run per LARGE_LOAD_SCENARIOS entry.
+
+    Inputs: utility_json with a large_load block; params; scenario (shared-savings scenario).
+    Output: {key: {'label', 'rule', 'inputs', 'run'}}, or {} without a large_load block. Shared
+      savings are Central in every case; only the large-load inputs differ.
+    """
+    if not utility_json['forward_assumptions'].get('large_load'):
+        return {}
+    out = {}
+    for k, (label, rule, inp) in LARGE_LOAD_SCENARIOS.items():
+        ov = {('large_load', 'transmission_cost_treatment'): rule, **{('large_load', p): v for p, v in inp.items()}}
+        out[k] = dict(label=label, rule=rule, inputs=inp,
+                      run=project_layers(utility_json, params, scenario=scenario, overrides=ov))
+    return out
+
+
+def large_load_scenario_table(utility_json, params, years=(2030, 2035, 2050), scenario='Central', scenarios=None):
+    """
+    Large-load scenarios side by side: the average household's BAU transmission line ($/month
+    nominal), the monthly saving ($/month nominal, 2035 and 2050), customer savings ($B,
+    undiscounted nominal and NPV 3%) and shared savings earnings ($B, undiscounted nominal).
+    """
+    rows = {}
+    for k, sc in (scenarios or large_load_scenarios(utility_json, params, scenario)).items():
+        r = sc['run']
+        b, sm = r['bau'], system_summary(r)
+        rows[sc['label']] = {
+            **{f'BAU transmission line {y} ($/month)': _at(b, y, 'avg_bill_transmission') for y in years},
+            **{f'Monthly saving {y} ($)': _at(b, y, 'avg_bill_total') - _at(r['ss'], y, 'avg_bill_total') for y in (2035, 2050)},
+            **{m: sm[m] for m in ('Customer savings ($B, undiscounted nominal)', 'Customer savings ($B, NPV 3%, 2026 $)',
+                                  'Shared savings earnings ($B, undiscounted nominal)')}}
+    return pd.DataFrame(rows).T
+
+
+def large_load_transmission_effect(utility_json, params, scenario='Central', scenarios=None):
+    """
+    The data-centre effect on the average household's transmission line, $/month nominal by year:
+    building, the cost of the transmission they cause if they never arrive (built, 0% arrives,
+    minus no data centres); sharing, the effect of their paying a share of the whole system
+    (today's tariff minus built, 0% arrives); net, the sum. In BAU and in shared savings alike:
+    it is not a shared saving. Output: DataFrame with columns <case>_<item>.
+    """
+    r = scenarios or large_load_scenarios(utility_json, params, scenario)
+    out = {}
+    for case in ('bau', 'ss'):
+        v = {k: r[k]['run'][case].set_index('year')['avg_bill_transmission'] for k in ('todays_tariff', 'built_no_load', 'no_data_centres')}
+        out[f'{case}_building'] = v['built_no_load'] - v['no_data_centres']
+        out[f'{case}_sharing'] = v['todays_tariff'] - v['built_no_load']
+        out[f'{case}_net'] = v['todays_tariff'] - v['no_data_centres']
+    return pd.DataFrame(out)
 
 
 SWEEP_MEANS = tuple(round(0.60 + 0.05 * i, 2) for i in range(9))       # 60% to 100%

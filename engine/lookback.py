@@ -127,6 +127,17 @@ def capital_shares(utility_json):
     return dict(zip(('growth', 'replacement', 'gridmod', 'other'), sh))
 
 
+def _step_rows(lb):
+    """The approved 2026 step: one row, or one per part where the look-back gives step_2026_parts
+    (e.g. new revenue and revenue moved from riders). The parts must add up to the step."""
+    step, parts = _v(lb['rr_bridge']['step_2026']), lb['rr_bridge'].get('step_2026_parts')
+    if not parts:
+        return [('rate_case', f'Approved {BRIDGE_END} rate-case step', step)]
+    if abs(sum(_v(p) for p in parts) - step) > 1e-6:
+        raise ValueError('step_2026_parts must sum to step_2026')
+    return [('rate_case', f"Approved {BRIDGE_END} rate-case step: {p['item']}", _v(p)) for p in parts]
+
+
 def rr_bridge(lb, utility_json):
     """
     Revenue-requirement bridge, $M nominal: 2021 (Form 1 functional basis) ->
@@ -163,7 +174,7 @@ def rr_bridge(lb, utility_json):
              ('taxes', 'taxes_other_than_income', b['taxes_other'] - a['taxes_other']),
              ('taxes', 'income_taxes', b['income_taxes'] - a['income_taxes']),
              ('subtotal', f'Revenue requirement {BRIDGE_MID} (Form 1 functional basis)', b['rr']),
-             ('rate_case', f'Approved {BRIDGE_END} rate-case step', step),
+             *_step_rows(lb),
              ('end', f'Revenue requirement {BRIDGE_END}', b['rr'] + step)]
     return pd.DataFrame(rows, columns=['group', 'item', 'value_m'])
 
@@ -215,7 +226,7 @@ def rr_bridge_grouped(lb, utility_json):
             *([('programme_outside_base_rates', 'public_benefits_programme_om', b['programme_om'] - a['programme_om'])]
               if 'programme_om' in a else []),
             ('subtotal', det.loc[det['group'] == 'subtotal', 'item'].iloc[0], b['rr']),
-            ('rate_case', f'Approved {BRIDGE_END} rate-case step', _v(lb['rr_bridge']['step_2026'])),
+            *_step_rows(lb),
             ('end', det['item'].iloc[-1], det['value_m'].iloc[-1])]
     return pd.DataFrame(rows, columns=['group', 'item', 'value_m'])
 
@@ -440,7 +451,8 @@ def lookback_export(key, utility_json, root=ROOT):
                       'property_tax_attribution': lb['rr_bridge']['property_tax_attribution'],
                       'om_normalisation': lb['rr_bridge']['om_normalisation'],
                       'years': {y: {k: (float(v) if isinstance(v, (int, float)) else v) for k, v in d.items()} for y, d in yrs.items()},
-                      'step_2026': lb['rr_bridge']['step_2026']},
+                      'step_2026': lb['rr_bridge']['step_2026'],
+                      **({'step_2026_parts': lb['rr_bridge']['step_2026_parts']} if 'step_2026_parts' in lb['rr_bridge'] else {})},
         'supply_side': supply_side(lb),
         'proceedings': lb['proceedings'],
         'asked_granted_totals': {'decided': asked_granted_totals(lb), 'including_temporary': asked_granted_totals(lb, True)},
