@@ -6,6 +6,25 @@ One entry per commit on `main`, newest first, from the commits pushed on 31 Octo
 
 ---
 
+## 2027-01-01: Pennsylvania summary, and documentation for thirteen utilities (Part G)
+
+**No results change.**
+
+**Added:**
+- `exports/Pennsylvania_summary.json` (`state_summary()` in `scripts/export_results.py`; METHODOLOGY 12.10): the seven Pennsylvania utilities added up in dollars, starting bills at each benchmark and at 1,000 kWh, and every base rate case since 2021. Transmission cost shifts are in no total.
+
+| Seven utilities, utility-forecast pace, $B nominal | Cautious | Central | Ambitious |
+|---|---:|---:|---:|
+| Customer savings 2026–50, undiscounted (NPV 3%) | 8.42 (5.25) | 20.52 (12.60) | 42.05 (25.74) |
+| Shared savings earnings, undiscounted | 3.61 | 8.79 | 18.02 |
+
+- `shared/pennsylvania/context.json`: four small utilities and their rate cases, for context only.
+- The Pennsylvania notebook runs all seven utilities. Chart 5 (earlier model) now states each utility's own benchmark usage; it gave PECO's 700 kWh for PPL Electric too.
+
+**Documentation:** README, METHODOLOGY, CLAUDE.md and the explorer prompt cover thirteen utilities. The prompt describes the state summary and the districts' look-back.
+
+**Tests:** the suite grows from 889 to 1,416.
+
 ## 2027-01-01: FirstEnergy Pennsylvania's four rate districts (Part F)
 
 **Adds four utilities. No existing utility's results change.** Met-Ed (`MetEd`), Penelec (`Penelec`), Penn Power (`PennPower`) and West Penn Power (`WestPenn`); notes in `docs/utilities/FirstEnergy_PA.md`.

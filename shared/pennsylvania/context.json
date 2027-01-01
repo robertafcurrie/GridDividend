@@ -1,0 +1,234 @@
+{
+  "_note": "Pennsylvania context read by scripts/export_results.py for exports/Pennsylvania_summary.json. The four small utilities are context only: they have no forward model, because no published capital plan was located.",
+  "as_of": "2027-01-01",
+  "small_utilities": [
+    {
+      "name": "UGI Utilities, Electric Division",
+      "customers": {
+        "value": 63201,
+        "unit": "customers",
+        "source": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), 2025",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "rate_base_m": {
+        "value": 238.971853,
+        "unit": "$M nominal",
+        "source": "PA PUC order, Docket R-2025-3059430, 17 Dec 2026 (https://www.puc.pa.gov/pcdocs/1965014.pdf)",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      }
+    },
+    {
+      "name": "Citizens' Electric Company",
+      "customers": {
+        "value": 7116,
+        "unit": "customers",
+        "source": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), 2025",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      }
+    },
+    {
+      "name": "Wellsboro Electric Company",
+      "customers": {
+        "value": 6497,
+        "unit": "customers",
+        "source": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), 2025",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      }
+    },
+    {
+      "name": "Pike County Light & Power",
+      "customers": {
+        "value": 5302,
+        "unit": "customers",
+        "source": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), 2025",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      }
+    }
+  ],
+  "small_utility_rate_cases": [
+    {
+      "docket": "R-2021-3023618",
+      "utility": "UGI Electric",
+      "status": "decided",
+      "decided": "2021-10-28",
+      "effective": null,
+      "requested_m": {
+        "value": 8.7,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC press release, 28 October 2021",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "granted_m": {
+        "value": 6.15,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC press release, 28 October 2021",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      }
+    },
+    {
+      "docket": "R-2022-3037368",
+      "utility": "UGI Electric",
+      "status": "decided",
+      "decided": null,
+      "effective": "2023-10-01",
+      "requested_m": {
+        "value": 11.4,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC press release, 2023",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "granted_m": {
+        "value": 8.5,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC press release, 2023",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "notes": "Decision date not located."
+    },
+    {
+      "docket": "R-2025-3059430",
+      "utility": "UGI Electric",
+      "status": "decided",
+      "decided": "2026-12-17",
+      "effective": "2027-01-01",
+      "requested_m": {
+        "value": 17.283,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC order, 17 Dec 2026 (https://www.puc.pa.gov/pcdocs/1965014.pdf)",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "granted_m": {
+        "value": 13.201,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC order, 17 Dec 2026 (https://www.puc.pa.gov/pcdocs/1965014.pdf)",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "roe_granted": {
+        "value": 0.0996,
+        "unit": "share",
+        "source": "PA PUC order, 17 Dec 2026 (https://www.puc.pa.gov/pcdocs/1965014.pdf)",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "notes": "Litigated: the order states a 9.96% return on equity (10.85% requested) and did not adopt the $16.030M settlement."
+    },
+    {
+      "docket": "R-2022-3032369",
+      "utility": "Citizens' Electric",
+      "status": "decided",
+      "decided": "2022-12-08",
+      "effective": "2023-01-29",
+      "requested_m": {
+        "value": 0.99927,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC press release, 8 December 2022",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "granted_m": {
+        "value": 0.93,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC press release, 8 December 2022",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      }
+    },
+    {
+      "docket": "R-2025-3054394",
+      "utility": "Citizens' Electric",
+      "status": "decided",
+      "decided": "2026-01-15",
+      "effective": null,
+      "requested_m": {
+        "value": 1.79,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC decision (https://www.puc.pa.gov/pcdocs/1902355.pdf)",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "granted_m": {
+        "value": 1.39,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC decision (https://www.puc.pa.gov/pcdocs/1902355.pdf)",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      }
+    },
+    {
+      "docket": "R-2025-3054392",
+      "utility": "Wellsboro Electric",
+      "status": "decided",
+      "decided": "2026-01-15",
+      "effective": "2026-01-29",
+      "requested_m": {
+        "value": 2.9,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC press release, January 2026",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "granted_m": {
+        "value": 2.5001,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC press release, January 2026",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "notes": "In two phases: $1.80M from 29 January 2026 and $0.70M from 29 January 2027."
+    },
+    {
+      "docket": "R-2020-3022135",
+      "utility": "Pike County Light & Power",
+      "status": "decided",
+      "decided": "2021-07-15",
+      "effective": null,
+      "requested_m": {
+        "value": 1.933,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC press release, 15 July 2021 (https://www.puc.pa.gov/press-release/2021/puc-approves-lower-rate-increase-than-requested-for-pike-county-light-power-co)",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "granted_m": {
+        "value": 1.4,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC press release, 15 July 2021 (https://www.puc.pa.gov/press-release/2021/puc-approves-lower-rate-increase-than-requested-for-pike-county-light-power-co)",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      }
+    },
+    {
+      "docket": "R-2024-3052359",
+      "utility": "Pike County Light & Power",
+      "status": "decided",
+      "decided": "2025-08-28",
+      "effective": null,
+      "requested_m": {
+        "value": 1.8746,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC decision (https://www.puc.pa.gov/pcdocs/1888155.pdf)",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "granted_m": {
+        "value": 1.59,
+        "unit": "$M a year (nominal)",
+        "source": "PA PUC decision (https://www.puc.pa.gov/pcdocs/1888155.pdf)",
+        "as_of": "2027-01-01",
+        "status": "sourced"
+      },
+      "notes": "Requested net of revenue already collected through the DSIC; $2.144M including it."
+    }
+  ]
+}

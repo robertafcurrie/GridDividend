@@ -81,7 +81,7 @@ The range shows how much the outcome depends on choices regulators and utilities
 Each run projects two cases, year by year, from 2026 to 2050.
 
 - **Business as usual (BAU):** the utility invests as its published capital plan says (2.5). Program surcharges stay on the bill, and today's flexibility programs continue at their current size.
-- **Shared savings (SS):** from the **transition year** (2028 for all eight utilities), core programs (programs that become utility business) leave the surcharges and become utility spending recovered in rates.
+- **Shared savings (SS):** from the **transition year** (2028 for all thirteen utilities), core programs (programs that become utility business) leave the surcharges and become utility spending recovered in rates.
   - The utility grows flexible resources and efficiency along a target path.
   - Flexible headroom (grid space freed by flexibility) defers reinforcement or connects waiting load.
   - The resulting savings form a pool (the savings pool: the net saving before it is split). The utility keeps a share as shared savings earnings.
@@ -90,7 +90,7 @@ Both cases share the same load growth, prices and network. The difference betwee
 
 ### 2.2 Starting point
 
-Year zero is each utility's **residential bill today**, line by line (`starting_bill` in the utility JSON). Each line is priced at a benchmark monthly usage (600 kWh for Con Edison and RG&E, 1,000 kWh for Dominion and PPL Electric, 900 kWh for Pepco, 700 kWh for the Connecticut utilities and PECO). Lines are grouped into seven categories:
+Year zero is each utility's **residential bill today**, line by line (`starting_bill` in the utility JSON). Each line is priced at a benchmark monthly usage (600 kWh for Con Edison, RG&E and Duquesne Light, 1,000 kWh for Dominion, PPL Electric and the FirstEnergy districts, 900 kWh for Pepco, 700 kWh for the Connecticut utilities and PECO). Lines are grouped into seven categories:
 - distribution base;
 - distribution riders;
 - program surcharges;
@@ -158,7 +158,9 @@ BAU is what the utility says it will do. By default (`bau_plan.basis: 'published
   - Dominion: Q4 2025 investor slides, 2026–2030;
   - Pepco: Exelon Q4 2025 slides, 2026–2029, Maryland share.
   - PECO: electric distribution share of Exelon's plan, 2026–2029 (`_VERIFY`: the plan predates the withdrawal of PECO's 2026 rate case);
-  - PPL Electric: Q3 2026 Investor Update, 2026–2030.
+  - PPL Electric: Q3 2026 Investor Update, 2026–2030;
+  - Duquesne Light: total capital in its July 2025 securities filing less transmission in its FERC filing, 2026–2027 (`_VERIFY`, derived);
+  - Met-Ed, Penelec, Penn Power, West Penn Power: FirstEnergy Pennsylvania's FactBook plan, 2026–2030, allocated by each district's share of the filed rate base (`_VERIFY`; 3.3a).
 - **Beyond the plan,** three selectable paths run to 2050:
   - continue the plan growth rate;
   - **taper** to load growth by a set year (central, 2035);
@@ -172,6 +174,7 @@ BAU is what the utility says it will do. By default (`bau_plan.basis: 'published
     - RG&E 3.0% (Gold Book Zone B: NYISO's annual load forecast for the Rochester area; proxy).
     - PECO 0.48% (the PUC outlook, excluding large loads);
     - PPL Electric 0.05% (the same outlook, excluding large loads). This is below 0.25%, so by the convention above `link_growth_to_load` is off and plan-year capex stays on plan. At the utility-forecast pace the ratio would be 1.0; at the state-policy pace it would be about 14.
+    - Duquesne Light −0.27%, Met-Ed 0.13%, Penelec −0.05% and West Penn Power −0.85% (the same outlook, excluding large loads): link off. Penn Power 0.80%: link on.
   - In the plan years, the growth category is scaled by the model's load growth relative to that assumption. Replacement, grid modernisation and other stay on plan.
   - Plan capex fixed regardless of load remains a setting.
 - **Electrification pace** (`electrification_pace`, central `utility_forecast`).
@@ -232,7 +235,7 @@ Each subsection below covers:
 - A percentage line is its rate x the subtotal it applies to (`delivery`, `supply` or `distribution_and_transmission`).
 - Lines marked `included_in_benchmark: false`, or with no rate, are left out.
 
-*Capacity carve-out* (RG&E, Dominion, Pepco, Eversource CT, United Illuminating, PECO, PPL Electric): where capacity is embedded in a supply line, a capacity line is derived and moved out of the parent line(s). The total bill is unchanged.
+*Capacity carve-out* (RG&E, Dominion, Pepco, Eversource CT, United Illuminating and the Pennsylvania utilities): where capacity is embedded in a supply line, a capacity line is derived and moved out of the parent line(s). The total bill is unchanged.
 
 ```
 obligation_kw per customer = peak_mw x residential_share x obligation_scaling / residential_customers x 1000
@@ -363,6 +366,18 @@ A utility with no published transmission rate base has nothing to spread or assi
 
 Customer savings ($5.62B for PECO, $5.31B for PPL Electric), shared savings earnings ($2.41B and $2.27B, undiscounted nominal) and the monthly saving are the same in every scenario. Large loads move the transmission line in BAU and shared savings by the same amount (3.8b).
 
+**The other five Pennsylvania utilities** (transmission line 2030 / 2035, $/month nominal). Duquesne Light's path is PJM's accepted adjustment (75 MW in 2031). FirstEnergy's is its contracted pipeline (220 MW by 2031 for the company), allocated by industrial sales because no source names sites by district (`_VERIFY`):
+
+| Scenario | Duquesne Light | Met-Ed | Penelec | Penn Power | West Penn Power |
+|---|---|---|---|---|---|
+| Today's tariff (Central) | 21.19 / 25.61 | 54.11 / 87.04 | 45.35 / 73.21 | 35.44 / 44.38 | 23.22 / 34.28 |
+| Pay their way, 25% of growth (illustrative) | 20.64 / 24.40 | 47.90 / 75.26 | 40.15 / 63.30 | 32.45 / 40.10 | 20.62 / 29.89 |
+| Pay their way, 50% (illustrative) | 20.09 / 23.18 | 41.69 / 63.47 | 34.95 / 53.39 | 29.46 / 35.83 | 18.02 / 25.51 |
+| Pay their way, 75% (illustrative) | 19.54 / 21.96 | 35.48 / 51.69 | 29.74 / 43.48 | 26.46 / 31.55 | 15.42 / 21.12 |
+| Built, 0% arrives | 21.55 / 26.46 | 54.91 / 88.64 | 46.06 / 74.64 | 36.09 / 45.36 | 23.65 / 35.10 |
+| Built, 50% arrives | 21.37 / 26.03 | 54.50 / 87.83 | 45.70 / 73.92 | 35.77 / 44.86 | 23.43 / 34.69 |
+| No data centres (illustrative) | 20.43 / 23.95 | 42.31 / 64.64 | 35.49 / 54.44 | 30.00 / 36.62 | 18.35 / 26.12 |
+
 **The data-centre effect on the transmission line is its own item.** It occurs in BAU and in shared savings alike, so **it is not a shared saving**. `large_load_transmission_effect()` splits it in two: building the transmission they cause raises everyone's line, and sharing the whole system with them lowers it. The first part rests entirely on the assumed share.
 - **PPL Electric** (illustrative, 50% share, BAU, nominal $/month): building +8.96 in 2030 and +14.35 in 2035; sharing −28.57 and −38.88. The load is about as large as the present peak, so sharing is the larger part at any share up to 75%.
 - **PECO:** the load is small, so the sign of the net effect depends on the assumed share. There is no PECO evidence for any share, and its transmission plan is unconfirmed, so no net effect on the PECO bill is stated.
@@ -394,7 +409,7 @@ The block's base differs slightly from the published run (4.180 against 4.187) b
 - a share of capacity;
 - a starting loading (load / planning capacity).
 
-The default bands come from Dominion's grid utilization filing (SCC PUR-2026-00164): five quintiles at 100%, 88%, 78%, 70% and 63% of planning capacity. Their capacity-weighted mean is 79.8%. The other three utilities use these bands as a `_VERIFY` proxy until their own data is found.
+The default bands come from Dominion's grid utilization filing (SCC PUR-2026-00164): five quintiles at 100%, 88%, 78%, 70% and 63% of planning capacity. Their capacity-weighted mean is 79.8%. The other utilities use these bands as a `_VERIFY` proxy until their own data is found.
 
 **Planning limit and operating limit.**
 - *Planning capacity* is 80% of the equipment rating (`planning_limit_factor`, Dominion Metric iv). A band at loading 1.0 is at its planning limit.
@@ -542,6 +557,21 @@ SS capex_t         = BAU capex_t - avoided growth - avoided replacement - avoide
 | Dominion | 50.0% | 21.4% | 23.7% | 4.9% | **New York proxy:** grid transformation share from the Q4 2025 slides; the rest split in Con Edison's proportions (`_VERIFY`) |
 | Pepco MD | 25.8% | 53.0% | 8.3% | 12.8% | **New York proxy:** RG&E's split; Order No. 92607 describes mainly reliability work (`_VERIFY`) |
 | PECO, PPL Electric | 25.8% | 53.0% | 8.3% | 12.8% | **New York proxy:** RG&E's split (`_VERIFY`). PECO's infrastructure filing for 2026–2030 lists storm hardening, cable, substations and similar work, with no growth category, so 25.8% may be high. Tornado range: no growth category, to Con Edison's split |
+| Duquesne Light | 7.8% | 69.7% | 0% | 22.5% | Its own securities filing of July 2025 (`_VERIFY`: resiliency projects also address capacity). High case: RG&E's split |
+| Met-Ed, Penelec, Penn Power, West Penn Power | 0% | 50.7% | 49.3% | 0% | FirstEnergy FactBook: $3.4B infrastructure renewal, $3.3B grid modernisation (`_VERIFY`: new connections sit inside renewal). High case: RG&E's split |
+
+**FirstEnergy Pennsylvania: why its own split is used.** The plan has no growth category, and growth is above zero by an unpublished amount. Both options at Central, customer savings in $B undiscounted and the 2050 monthly saving (nominal):
+
+| | FirstEnergy's split | RG&E proxy |
+|---|---|---|
+| Met-Ed | 2.27; 11.33 | 2.40; 14.25 |
+| Penelec | 2.26; 11.00 | 2.26; 11.21 |
+| Penn Power | 0.63; 12.19 | 0.68; 15.63 |
+| West Penn Power | 2.49; 9.40 | 2.42; 8.71 |
+
+The company's own split is preferred to another state's. It is a choice: set `bau_plan.category_shares` to its high level for the other.
+
+**Allocating one company plan to four districts.** `shared/firstenergy_pa/company.json` holds the company plan, the shares and the checks. The share is each district's rate base in the 2024 filing, less the deferral (29.7 / 32.0 / 8.9 / 29.5%). Plant, 2025 additions, the infrastructure plan and customers give similar shares, with two gaps of more than five points: the infrastructure plan for Penelec (37.8%) and customers for West Penn Power (35.4%). `tests/test_firstenergy_pa.py` checks that the districts add back to the company.
 
 **Load calibration (utility-forecast pace, central).**
 - `calibrate_load()` scales electrification growth by a multiplier m ≥ 0 (keeping the EV / buildings split) so that system peak in the last plan year equals peak_2026 × (1 + plan_load_growth)^n.
@@ -556,6 +586,11 @@ SS capex_t         = BAU capex_t - avoided growth - avoided replacement - avoide
 | Pepco MD | 0.33%/yr (Ten-Year Plan) | electrification × 0.36 | 1.00 | 0.86%/yr / 2.61 |
 | PECO | 0.48%/yr (PUC outlook, excluding large loads) | electrification × 0.70 | 1.00 | 0.69%/yr / 1.43 |
 | PPL Electric | 0.05%/yr (PUC outlook, excluding large loads) | electrification 0; baseline lowered from +0.3%/yr | not linked | 0.69%/yr / not linked |
+| Duquesne Light | −0.27%/yr (PUC outlook, excluding large loads) | electrification 0; baseline lowered by 0.27 pt | not linked | 0.98%/yr / not linked |
+| Met-Ed | 0.13%/yr (PUC outlook, excluding large loads) | electrification 0; baseline lowered by 0.47 pt | not linked | 1.71%/yr / not linked |
+| Penelec | −0.05%/yr (PUC outlook, excluding large loads) | electrification × 0.07 | not linked | 0.66%/yr / not linked |
+| Penn Power | 0.80%/yr (PUC outlook, excluding large loads) | electrification × 0.57 | 1.00 | 1.10%/yr / 1.38 |
+| West Penn Power | −0.85%/yr (PUC outlook, excluding large loads) | electrification 0; baseline lowered by 1.35 pt | not linked | 0.93%/yr / not linked |
 
 **Data convention for the link.** `link_growth_to_load` is off when `plan_load_growth` is below 0.25% a year in absolute terms, or negative. The scale factor is a ratio to the plan's growth, so near zero it measures almost nothing. With the link off, the plan is kept as published, and a faster electrification pace adds no growth capex; savings at the state-policy pace may then be understated.
 
@@ -576,7 +611,7 @@ The scale factor compares cumulative growth since 2026, rather than single-year 
 - grid modernisation / resilience: 0 / 5 / 10%;
 - other: 0%.
 
-**Transmission** (Dominion, Pepco, PECO and PPL Electric; PJM network service rates are revenue divided by zonal peak):
+**Transmission** (Dominion, Pepco and the Pennsylvania utilities; PJM network service rates are revenue divided by zonal peak):
 
 ```
 transmission line_t = transmission line_2026 x (transmission rate base_t / system peak_t) / (rate base_2026 / peak_2026)   (plan years)
@@ -586,6 +621,8 @@ After the plan, its growth tapers to `transmission_growth` by `taper_year`. Inpu
 - **Dominion:** the transmission rider rate base path from the Q4 2025 slides ($13.5B in 2025 to $23.7B in 2030).
 - **Pepco:** derived from Exelon's transmission capex at the model's 3.5% decay. Exelon publishes transmission rate base only company-wide (+15.3% a year, 2025–2029), so the 2050 BAU bill is shown as a range: $443/month at Exelon-wide growth, $432 on the derived path (central) and $412 with no plan (2.5% growth). The saving is the same in all three (3.8b).
 - **PPL Electric:** its published transmission rate base ($6.2B in 2025 to $9.5B in 2030). The model uses the published figure in every plan year. Its distribution rate base also follows the published path (`rate_base_reconciliation`), $5.7B in 2026 to $7.7B in 2030.
+- **Duquesne Light:** $808M (2025) and $869M (2026) from its FERC formula rate, rolled forward with its filed capex to $970M in 2030 (derived).
+- **Met-Ed and Penelec:** MAIT's rate base, $2.9B (2025) to $6.4B (2030): formula-rate filings to 2027, then derived. **Penn Power:** ATSI's, $4.4B to $7.4B (`_VERIFY`). **West Penn Power:** 16% a year, the growth of FirstEnergy's own transmission rate base, because no path for the APS zone was located (`_VERIFY`). Met-Ed's transmission line goes from $29.86 a month in 2026 to $87.04 in 2035 (nominal, BAU). FirstEnergy Pennsylvania's distribution rate base follows its published path, as for PPL Electric.
 - **PECO:** rolled forward from $1.39B (2025) with Exelon's PECO transmission capex at the 3.5% decay, to about $4.1B in 2029. **This plan is unconfirmed** (`_VERIFY`). The capex series is published (Exelon Q1 2026 deck, slide 25), but it predates the withdrawal of PECO's 2026 rate case, and no FERC or PJM filing confirms 2027–2029. The rate base path probably runs early: it averages $1,591M in 2026 against $1,430M in PECO's FERC formula-rate projection.
   - After 2029 PECO uses a range of capital spending instead of a growth rate (`bau_plan.transmission_post_plan_capex_m`, optional; no other utility sets it): low $200M (the 2025 level), central $640M (2025–2029 average), high $925M (the 2029 level), in 2029 $ rising with inflation. Rate base rolls forward from there at the 3.5% decay.
   - The transmission line goes from $9.22 a month in 2026 to $21.80 in 2030, $33.17 in 2035 and $65.72 in 2050 (Central, nominal). It would be $20.88 in 2035 at the low level and $41.14 at the high one. The old growth taper gave $37.20 in 2035 and $54.09 in 2050.
@@ -1005,6 +1042,9 @@ rate_t          = cost_kw_yr x 1000 x transmission index_t / 1e6;   Pz = peak_t 
   - PEPCO: zone NSPL 6,016 MW, with Pepco MD's share 0.606 (3,644 MW). The rest is Pepco DC and SMECO.
   - PPL: zone NSPL 8,024 MW, with PPL Electric's share 0.942 (`_VERIFY`). The rest is municipal and co-operative load.
   - PECO: PECO Energy is the whole PECO zone (share 1.0), so there is nobody else to shift cost to. The line is zero without large loads. With them, under `shared`, a small amount moves to the large loads ($0.06B undiscounted at Central).
+  - DLCO: Duquesne Light is the whole zone (share 1.0), as for PECO.
+  - METED and PENELEC: one transmission owner, MAIT, with one revenue requirement across both zones. Met-Ed is 0.508 of the two together and Penelec 0.490, so each shifts cost mostly to the other and **their shifts must not be added**.
+  - ATSI: Penn Power's share is 0.071. The rest is mostly Ohio. APS: West Penn Power's share is 0.400. The rest is customers in Maryland, West Virginia and Virginia.
 
   The share is held constant. Only (1 − s) of the gross reduction is a saving to these customers; the rest is recovered from them through the higher rate.
 
@@ -1043,6 +1083,8 @@ rate_t          = cost_kw_yr x 1000 x transmission index_t / 1e6;   Pz = peak_t 
 | Pepco MD | 0 / 0 / 0.300 | derived | 2024 RTEP, Maryland/DC tables: no PEPCO-zone baseline projects, and its supplemental projects are all equipment-condition breaker replacements. High = the PJM-wide customer-service share. |
 | PECO | 0 / 0 / 0.300 | `_VERIFY` | Pepco's values: no split of the transmission plan by driver was located. |
 | PPL Electric | 0 / 0 / 0 | `_VERIFY` | Core peak is about flat, so load growth in the plan comes from large loads. Residential flexibility does not avoid transmission built for them. |
+| Duquesne Light, Met-Ed, Penelec, West Penn Power | 0 / 0 / 0 | `_VERIFY` | Core peaks are flat or falling, so nothing in the plan is driven by core load. |
+| Penn Power | 0 / 0 / 0.300 | `_VERIFY` | As for PECO. |
 | Con Edison | 0.25 / 0.5 / 0.75 | derived (count) | 2025 LTP (local transmission plan): NYC needs have four drivers (load, retirements, no new generation, loss-of-generation design basis), so low = 1 of 4. Three of four named projects are load-serving substations (Brooklyn Clean Energy Hub, Eastern Queens, Sunset Park), so high = 3 of 4. No project costs are published, so these are counts, not dollars. |
 | Eversource CT, UI | 0 / 0.05 / 0.20 | derived | ISO-NE 2026 RNS Rate Overview and Forecast: 2026 regional PTF additions ~$1,096M = $56M Regional System Plan (reliability), $847M asset condition, $193M other, so at most ~5% is load-driven. High allows for local system plan projects and winter-peak growth. |
 | RG&E | 0 / 0.25 / 0.5 | `_VERIFY` | Avangrid 2025 LTP, Rochester: the projects are reliability or CLCPA (New York's 2019 climate law: public policy). None is attributed to load, so the share is not derivable. |
@@ -1060,7 +1102,7 @@ avoided RB_t    = avoided RB_{t-1} x (1 - 3.5%) + avoided capex_t
 
 | Planner | Utilities | Cautious / Central / Ambitious | Status | Why |
 |---|---|---|---|---|
-| PJM (regional transmission, RTEP) or ISO-NE (Regional System Plan) | Dominion, Pepco, PECO, PPL Electric, Eversource CT, UI | 0 / 0.5 / 1.0 | `_VERIFY` | The utility can only offer PJM a lower peak to count in its load forecast. Cautious: PJM doesn't count distribution-level flexibility. Central: half is credited (for example firm demand response and flexible connections accepted as load modifiers). Ambitious: fully credited. |
+| PJM (regional transmission, RTEP) or ISO-NE (Regional System Plan) | Dominion, Pepco, the Pennsylvania utilities, Eversource CT, UI | 0 / 0.5 / 1.0 | `_VERIFY` | The utility can only offer PJM a lower peak to count in its load forecast. Cautious: PJM doesn't count distribution-level flexibility. Central: half is credited (for example firm demand response and flexible connections accepted as load modifiers). Ambitious: fully credited. |
 | The utility (local transmission) | Con Edison, RG&E | 0.5 / 0.8 / 1.0 | setting | The utility plans its local transmission itself, in its local transmission plan and rate case, alongside distribution. It gets the same realisation as the distribution growth-capex addressable share (`bau_plan.addressable_growth`) in each scenario. |
 
 - **Planning lag (`planning_lag_years`, setting):** 7 years by default, range 5–10 (in the tornado). This is the time from a lower planning peak (load forecast) to the transmission investment it defers (plan, then in service). It applies to both kinds of planner.
@@ -1147,6 +1189,11 @@ With `respread` and no upgrades deferred, the average household's transmission l
 | United Illuminating | 3.10 / 1.25 | 6.09 / 3.41 | 1.54 / 2.26 | −0.88 / −1.27 |
 | PECO | 4.96 / 4.34 | 19.54 / 17.72 | 0.06 / 0.17 | 0.04 / 0.08 |
 | PPL Electric | 6.14 / 4.60 | 18.65 / 15.01 | 0.99 / 2.29 | 0.53 / 1.24 |
+| Duquesne Light | 4.83 / 3.92 | 14.70 / 12.73 | 0.04 / 0.09 | 0.42 / 0.93 |
+| Met-Ed | 7.87 / 4.04 | 19.61 / 11.33 | 2.20 / 4.99 | 0.70 / 1.52 |
+| Penelec | 6.44 / 3.61 | 17.13 / 11.00 | 1.92 / 4.67 | 0.89 / 1.93 |
+| Penn Power | 5.71 / 4.23 | 15.36 / 12.19 | 1.85 / 4.01 | 0.51 / 1.10 |
+| West Penn Power | 4.73 / 3.27 | 12.63 / 9.40 | 1.09 / 2.67 | 0.56 / 1.25 |
 
 **Program surcharges outside core business have the same leak.** They are charged per kWh and not re-spread, so the part shown in the last column is in the monthly saving under both settings. It is negative in Connecticut, where the public-benefits lines are a net credit. It is reported and not changed.
 
@@ -1237,6 +1284,11 @@ The net saving lowers what customers pay, so it enters the savings pool through 
 | United Illuminating | 0.36 | 0.00 + 0.15 | 0.04 + 0.15 | 0.07 + 0.15 |
 | PECO | 0.77 | 0.00 + 0.92 | 0.09 + 0.92 | 0.19 + 0.92 |
 | PPL Electric | 1.64 | 0.00 + 1.49 | 0.20 + 1.50 | 0.40 + 1.50 |
+| Duquesne Light | 0.57 | 0.00 + 0.37 | 0.07 + 0.37 | 0.13 + 0.37 |
+| Met-Ed | 0.86 | 0.00 + 0.63 | 0.10 + 0.63 | 0.21 + 0.64 |
+| Penelec | 0.80 | 0.00 + 0.60 | 0.10 + 0.60 | 0.19 + 0.60 |
+| Penn Power | 0.24 | 0.00 + 0.16 | 0.03 + 0.17 | 0.06 + 0.17 |
+| West Penn Power | 1.01 | 0.00 + 0.73 | 0.12 + 0.73 | 0.24 + 0.73 |
 
 - Capitalising raises the utility's income from efficiency by the size of the return. The share of the net saving hardly moves. It rises slightly, because some capitalised cost is recovered after 2050, outside the period.
 - At Central the return is small next to the share. For PECO it is $0.09B against $0.92B. A regulator could still decide that one of the two is enough: at `ee_capitalised` 0, the utility earns only on results.
@@ -1254,11 +1306,17 @@ The net saving lowers what customers pay, so it enters the savings pool through 
 | United Illuminating | 0.47 / 0.20 | 0.35 / 0.15 | 0.64 / 0.27 | 0.46 / 0.20 | 0.81 / 0.35 | 0.57 / 0.24 |
 | PECO | 5.62 / 2.41 | 5.36 / 2.30 | 6.67 / 2.86 | 6.27 / 2.69 | 7.71 / 3.30 | 7.18 / 3.08 |
 | PPL Electric | 5.31 / 2.27 | 4.74 / 2.03 | 6.93 / 2.97* | 6.09 / 2.61* | 6.93 / 2.97* | 6.09 / 2.61* |
+| Duquesne Light | 1.94 / 0.83 | 1.74 / 0.75 | 2.34 / 1.00* | 2.05 / 0.88* | 2.34 / 1.00* | 2.05 / 0.88* |
+| Met-Ed | 2.27 / 0.97 | 1.97 / 0.85 | 2.88 / 1.24* | 2.46 / 1.05* | 2.88 / 1.24* | 2.46 / 1.05* |
+| Penelec | 2.26 / 0.97 | 1.99 / 0.85 | 2.67 / 1.14* | 2.31 / 0.99* | 2.67 / 1.14* | 2.31 / 0.99* |
+| Penn Power | 0.63 / 0.27 | 0.54 / 0.23 | 0.81 / 0.35* | 0.69 / 0.29* | 0.81 / 0.35* | 0.69 / 0.29* |
+| West Penn Power | 2.49 / 1.07 | 2.14 / 0.92 | 3.25 / 1.39* | 2.74 / 1.17* | 3.25 / 1.39* | 2.74 / 1.17* |
 
 `*` marks where the documented potential caps the volume (`forward_assumptions['efficiency_potential']`, net of what today's programs already deliver):
 - **Dominion: the cap binds at 1×.** The only study located puts achievable savings at 0.47% of sales a year with 75% incentives. Central (0.471% above BAU) already uses all of it, so there is no documented room for more.
 - **RG&E: at 1.44×.** The potential is a statewide proxy (3.15% a year, 2018), less RG&E's 2.43% in 2025.
 - **PPL Electric: at 1.48×,** the maximum achievable in the state study less Phase V.
+- **Duquesne Light at 1.47×, Met-Ed 1.41×, Penelec 1.29×, Penn Power 1.47×, West Penn Power 1.44×:** the same study, by district.
 - **Con Edison, Eversource CT, UI and PECO:** no cap up to 2×. The New York and Connecticut figures are old statewide proxies (`_VERIFY`); PECO's is its own study.
 - **Pepco: no cap applied.** Only a lower bound is documented ("well over 2%" a year, statewide), not a maximum.
 
@@ -1483,7 +1541,7 @@ other O&M_t         = recalibrated O&M x (1 + inflation)^t + incremental O&M
   - 2026 growth capex does not exceed rate-case capex (asset-condition capex is floored at zero);
   - `wacc` equals `rate_case_wacc` where the latter is set.
 
-  All three hold for the eight utilities. United Illuminating's recalibrated O&M is 59% of its delivery revenue requirement, above the 50% plausibility bound (as for RG&E and Dominion; PPL Electric is about 52% and PECO 48%), which suggests its Form 1 rate base is understated relative to rate-case revenue.
+  All three hold for every utility. United Illuminating's recalibrated O&M is 59% of its delivery revenue requirement, above the 50% plausibility bound (as for RG&E and Dominion; PPL Electric is about 52% and PECO 48%), which suggests its Form 1 rate base is understated relative to rate-case revenue.
 - Both cases are indexed to BAU 2026, so first-year differences show.
 - Sales are net of efficiency, waiting load and curtailed flexible-connection energy.
 
@@ -1642,7 +1700,7 @@ per-call network=  >  per-call overrides=  >  NETWORK_OVERRIDES (notebook)  >  s
 
 ## 8. Validation
 
-`python -m pytest tests/` runs the full suite. The layered-model tests (`tests/test_layers.py`) check the following. Every test runs for all eight utilities, except the fixture tests, which pin outputs at earlier commits and run for the four utilities that existed then (`PINNED_UTILS`). The ramp-limit check applies to growth above a BAU path. Three checks that need a positive pool (deferral earns a positive share; the dividend advance pays a credit when sized on the pool) also accept a pool that is never positive (United Illuminating, Cautious and Central), where there is nothing to attribute or recover.
+`python -m pytest tests/` runs the full suite. The layered-model tests (`tests/test_layers.py`) check the following. Every test runs for all thirteen utilities, except the fixture tests, which pin outputs at earlier commits and run for the four utilities that existed then (`PINNED_UTILS`). The ramp-limit check applies to growth above a BAU path. Three checks that need a positive pool (deferral earns a positive share; the dividend advance pays a credit when sized on the pool) also accept a pool that is never positive (United Illuminating, Cautious and Central), where there is nothing to attribute or recover.
 
 | Test | What it guarantees |
 |---|---|
@@ -1900,8 +1958,20 @@ $/month nominal at the benchmark usage:
 | Pepco MD | 900 | 125.85 (64.36 / 61.50) | 195.67 (82.86 / 112.81) | +69.82 (+18.50 / +51.31) |
 | PECO | 700 | 88.19 (50.45 / 37.74) | 126.11 (73.43 / 52.68) | +37.93 (+22.98 / +14.94) |
 | PPL Electric | 1000 | 135.90 (56.75 / 79.14) | 185.99 (65.08 / 120.91) | +50.09 (+8.32 / +41.77) |
+| Duquesne Light | 600 | 97.27 (55.59 / 41.67) | 140.82 (71.66 / 69.17) | +43.56 (+16.06 / +27.50) |
 
-**The 2026 tariff bill (`bill_2026_tariff()`)** is shown separately. It is the forward model's starting bill at the benchmark usage, by category: `starting_lines()` with the capacity carve-out and the Pepco Order No. 92607 adjustment. Totals, $/month nominal: Con Edison 215.01, RG&E 159.45, Dominion VA 182.80, Pepco MD 231.63, Eversource CT 174.44, United Illuminating 183.88 (both at 700 kWh, with the May 2026 public-benefits credit), PECO 174.53 (700 kWh), PPL Electric 221.03 (1,000 kWh, with the December 2026 transmission charge).
+**FirstEnergy Pennsylvania's districts stop in 2023.** The four companies merged on 1 January 2024 and EIA has one company from then on:
+
+| District | kWh/month | 2021 total (delivery / supply) | 2023 total (delivery / supply) | Change 2021 → 2023 (delivery / supply) |
+|---|---|---|---|---|
+| Met-Ed | 1000 | 127.32 (61.91 / 65.41) | 172.45 (68.76 / 103.69) | +45.13 (+6.84 / +38.28) |
+| Penelec | 1000 | 145.27 (85.64 / 59.63) | 190.67 (94.18 / 96.49) | +45.40 (+8.54 / +36.86) |
+| Penn Power | 1000 | 131.86 (62.02 / 69.83) | 172.91 (65.09 / 107.82) | +41.06 (+3.07 / +37.98) |
+| West Penn Power | 1000 | 103.64 (48.53 / 55.12) | 147.47 (52.66 / 94.81) | +43.83 (+4.13 / +39.70) |
+
+A company series (2021–2025: the four added up, then the merged company) is kept beside them (`company_series`) and is not spliced on.
+
+**The 2026 tariff bill (`bill_2026_tariff()`)** is shown separately. It is the forward model's starting bill at the benchmark usage, by category: `starting_lines()` with the capacity carve-out and the Pepco Order No. 92607 adjustment. Totals, $/month nominal: Con Edison 215.01, RG&E 159.45, Dominion VA 182.80, Pepco MD 231.63, Eversource CT 174.44, United Illuminating 183.88 (both at 700 kWh, with the May 2026 public-benefits credit), PECO 174.53 (700 kWh), PPL Electric 221.03 (1,000 kWh, with the December 2026 transmission charge), Duquesne Light 162.82 (600 kWh), Met-Ed 229.12, Penelec 242.33, Penn Power 222.19 and West Penn Power 195.42 (1,000 kWh).
 
 **2021 by category.** No 2021 line-item tariff archive or rate-case bill comparison was located for the first six utilities (for Connecticut, the OCC 2021-22 consumer alerts were not reached). PPL Electric's April 2021 tariff was located and is in 12.5; PECO's earliest is January 2022, with only the total, the fixed charge and the Price to Compare.
 - The 2021 levels (`bill_comparison()`; export `bill_levels_by_basis`) keep the EIA-derived 2021 totals.
@@ -1922,7 +1992,7 @@ The bridge runs 2021 → 2025 on a FERC Form 1 functional basis (costs sorted by
 
 **Scope.**
 - **Con Edison and RG&E:** distribution + transmission, because New York delivery rates recover both. This is the forward model's delivery revenue requirement.
-- **Dominion, Pepco, Eversource CT, United Illuminating, PECO and PPL Electric:** distribution only.
+- **Dominion, Pepco, Eversource CT, United Illuminating and the Pennsylvania utilities:** distribution only.
 
 **Allocation.**
 - **Common costs:** general, intangible and common plant, working capital and ADIT (accumulated deferred income taxes) are allocated to the scope by its share of net plant. Customer accounts, customer service and sales O&M go to the scope. A&G (administrative and general costs) is allocated by the scope's share of direct O&M.
@@ -1969,6 +2039,13 @@ The items sum exactly from the 2021 to the 2026 revenue requirement (tested). $M
 | United Illuminating | 478 | +4 | -3 | +4 | +114 | +16 | 612 | +68 | 680 |
 | PECO | 1,431 | +181 | +12 | +82 | +159 | +31 | 1,895 | +64 | 1,959 |
 | PPL Electric | 1,023 | +63 | +22 | 0 | +29 | +32 | 1,168 | +275 | 1,443 |
+| Duquesne Light | 624 | +51 | +5 | +23 | +29 | +30 | 763 | 0 | 763 |
+| Met-Ed | 429 | +11 | +3 | +9 | +95 | −4 | 542 | +40 | 582 |
+| Penelec | 426 | +11 | −5 | +11 | +100 | −2 | 541 | +58 | 599 |
+| Penn Power | 128 | +3 | −3 | +2 | +29 | 0 | 159 | +25 | 184 |
+| West Penn Power | 418 | +12 | +6 | +8 | +57 | +3 | 503 | +103 | 606 |
+
+**The FirstEnergy districts run 2021 → 2023, plus the increase of 1 January 2025** (`rr_bridge.mid_year`, `step_label`; `mid_year()`). In their rows, "RR 2025" is 2023 and the step is the 2025 one. Cost changes in 2024 and 2025 are not shown.
 
 **Reading the bridge.**
 - **Con Edison:** taxes other than income (mostly property taxes) are the largest driver, +$633M, consistent with the Commission's statement that property taxes are about 26% of the 2026 increase. Its reported O&M is flat because A&G fell from $557M to $115M between the two Form 1 years. Pension and retiree-benefit credits drive that fall; normalised O&M rises by $452M (grouped view below).
@@ -2030,6 +2107,13 @@ Grouped bridge, $M nominal:
 | United Illuminating | 478 | +12 (+4 / +4 / +3 / +2) | −3 | +122 (+111 / +11) | 0 | 612 | +68 | 680 |
 | PECO | 1,431 | +241 (+181 / +82 / +1 / −22) | +12 | +211 (+159 / +52) | 0 | 1,895 | +64 | 1,959 |
 | PPL Electric | 1,023 | +82 (+63 / 0 / 0 / +19) | +22 | +41 (+29 / +13) | 0 | 1,168 | +275 | 1,443 |
+| Duquesne Light | 624 | +89 (+51 / +23 / +1 / +15) | +5 | +44 (+29 / +15) | 0 | 763 | 0 | 763 |
+| Met-Ed | 429 | +1 (+11 / +9 / +1 / −19) | +3 | +42 (+27 / +14) | +68 | 542 | +40 | 582 |
+| Penelec | 426 | +8 (+11 / +11 / 0 / −14) | −5 | +59 (+46 / +13) | +53 | 541 | +58 | 599 |
+| Penn Power | 128 | +4 (+3 / +2 / 0 / −1) | −3 | +23 (+22 / +1) | +7 | 159 | +25 | 184 |
+| West Penn Power | 418 | +12 (+12 / +8 / 0 / −8) | +6 | +48 (+37 / +11) | +20 | 503 | +103 | 606 |
+
+**FirstEnergy's pension line.** Account 926 (pensions and benefits) was a credit of $14M to $81M in each district in 2021 and much closer to zero by 2023 (+$23M at Met-Ed), which alone raises reported O&M. The account is taken out of operating costs in both years and shown in the pension column. It is the whole account, not only its non-service part.
 
 Connecticut also has a programme line, `programme_outside_base_rates`: CL&P +91, UI +3. It is the change in Form 1 account 908 (customer assistance), where the utilities book C&LM (recovered through the CAM) and hardship and arrearage programmes (recovered through the SBC). These are not base-rate costs, so "operating" is base-rate O&M (`programme_normalisation`). The other utilities have no such line, and their bridges are unchanged.
 
@@ -2089,6 +2173,8 @@ These are set by wholesale markets, FERC formula rates or fuel markets. The dist
   - **PECO:** distribution and its riders rose $23.73 and supply with transmission $43.86. On the EIA series, which stops in 2025, delivery drove the rise (+$22.98 of +$37.93). On the tariff bills to December 2026, supply is the larger part.
   - **PPL Electric:** ten years without a base-rate case kept the distribution line almost flat until July 2026. Supply is 60% of the rise and transmission 19%, with the charge in force from 1 December 2026 (4.295¢).
   - **Transmission revenue requirement:** PPL $659M (January 2022) → $890M (June 2026); PECO $159M → $248M.
+  - **Duquesne Light** (May 2021 → December 2026, 600 kWh): $100.12 → $162.82. Supply +$37.03, distribution and riders +$14.09, transmission +$7.91, program surcharges +$3.73.
+  - **FirstEnergy's districts** (January 2021 → December 2026, 1,000 kWh): Met-Ed $123.24 → $229.12, Penelec $135.01 → $242.33, Penn Power $126.26 → $222.19, West Penn Power $102.08 → $195.42. Supply with transmission is between 75% and 82% of each rise; transmission was inside supply in 2021.
 
 ### 12.6 Dominion: Virginia riders and the bill bridge
 
@@ -2158,6 +2244,12 @@ Every base rate case filed 2021–2026 is listed, with Pepco's Case 9655 added: 
 | PECO | R-2024-3046931 | decided (settlement) | 464.0 | 354.0 (less a one-time 64.0 credit in 2025) | 10.95% → not stated |
 | PECO | R-2026-3060859 | withdrawn | 429.0 | – | `_VERIFY` → – |
 | PPL Electric | R-2025-3057164 | decided (settlement) | 356.3 | 275.0 | 11.30% → not stated |
+| Duquesne Light | R-2021-3024750 | decided (settlement) | 85.8 | 45.0 | `_VERIFY` → not stated |
+| Duquesne Light | R-2024-3046523 | decided (settlement) | 101.1 | 53.0 | 11.50% → not stated |
+| Met-Ed | R-2024-3047068 | decided (settlement) | 146.3 | 39.6 | 11.30% → not stated |
+| Penelec | R-2024-3047068 | decided (settlement) | 133.0 | 57.7 | 11.30% → not stated |
+| Penn Power | R-2024-3047068 | decided (settlement) | 54.8 | 25.0 | 11.30% → not stated |
+| West Penn Power | R-2024-3047068 | decided (settlement) | 169.8 | 102.7 | 11.30% → not stated |
 | Eversource CT | Docket 17-10-46 | decided | 255.8/44.7/36.4 | 97.1/32.7/24.7 (`_VERIFY` split) | – → 9.25% |
 | Eversource CT | 2021 settlement | decided | – | −75.0 (one-time credits) | – → 9.25% |
 | Eversource CT | Docket 25-12-13 (storm costs) | decided | 974.2 (one-time) | 869.4 found prudent | – |
@@ -2183,12 +2275,17 @@ RG&E's $25.9M is **temporary rates**, pending the final order. It is excluded fr
 | Pepco MD | 9655, 9702, 9820 | 274.5 | 116.2 | 42.3% |
 | PECO | R-2021-3024601, R-2024-3046931 | 710.0 | 486.0 | 68.5% |
 | PPL Electric | R-2025-3057164 | 356.3 | 275.0 | 77.2% |
+| Duquesne Light | R-2021-3024750, R-2024-3046523 | 186.9 | 98.0 | 52.4% |
+| Met-Ed | R-2024-3047068 | 146.3 | 39.6 | 27.1% |
+| Penelec | R-2024-3047068 | 133.0 | 57.7 | 43.4% |
+| Penn Power | R-2024-3047068 | 54.8 | 25.0 | 45.6% |
+| West Penn Power | R-2024-3047068 | 169.8 | 102.7 | 60.5% |
 | Eversource CT | 17-10-46 (first rate year; filed 2017, its rates applied throughout 2021-2026) | 255.8 | 97.1 | 38.0% |
 | United Illuminating | 22-08-08, 24-10-04 | 196.5 | 90.9 | 46.3% |
 
 Connecticut: the 2021 settlement (bill credits), the storm-cost docket (one-time amounts) and the pending Docket 26-05-10 are listed but not in the totals. The annual RAM dockets (21-01-03 / 21-01-04 to 26-01-03 / 26-01-04) were not reviewed for disallowances (`_VERIFY`).
 
-Pennsylvania: PECO withdrew its 2026 filing on 16 April 2026, before any decision. It is listed with status `withdrawn` and is not in the totals.
+Pennsylvania: PECO withdrew its 2026 filing on 16 April 2026, before any decision. It is listed with status `withdrawn` and is not in the totals. Duquesne Light's amounts are net of revenue already collected in surcharges. FirstEnergy Pennsylvania filed one case for the four districts; each row is that district's part. The statewide table, with the small utilities, is in `exports/Pennsylvania_summary.json` (12.10).
 
 Dominion's base rate reviews alone: $822.0M requested against $515.7M approved (62.7%). PUR-2023-00101 is now resolved: the February 2024 order approved a settlement that kept base rates unchanged, with $15M of one-time credits and $45M of storm costs recovered through base rates (Dominion 2024 10-K).
 
@@ -2210,6 +2307,11 @@ For each rate case, the look-back records:
 | Pepco MD | 9820 | `_VERIFY` | – / 41.0% | → 8.44 |
 | PECO | R-2021-3024601; R-2024-3046931 | `_VERIFY` | – / 39.3%; 39.0% | `_VERIFY` → 10.51; 10.54 → 11.29 |
 | PPL Electric | R-2025-3057164 | 70.3% (Rates RS and RTS; joint petition) | – / 39.9% | 14.09 → 15.00 |
+| Duquesne Light | R-2021-3024750; R-2024-3046523 | 55.9%; 56.5% | – / 33.5%; 31.6% | 12.50 → 12.50; 12.50 → 13.00 |
+| Met-Ed | R-2024-3047068 | 73.6% | – / 40.4% | 11.25 → 11.25 |
+| Penelec | R-2024-3047068 | 67.9% | – / 32.2% | 11.25 → 11.25 |
+| Penn Power | R-2024-3047068 | 75.6% | – / 35.2% | 11.00 → 11.00 |
+| West Penn Power | R-2024-3047068 | 71.3% | – / 36.2% | 7.44 → 9.00 |
 | Eversource CT | 17-10-46; 26-05-10 (proposed) | `_VERIFY` | – / 49.2%; 49.8% | → 9.62; 9.62 → `_VERIFY` |
 | United Illuminating | 24-10-04; 22-08-08 | `_VERIFY` | – / 44.0%; 42.7% | → 13.02; `_VERIFY` |
 
@@ -2231,6 +2333,30 @@ Notes:
   - Dominion's jurisdictional proxy;
   - the residential shares of increases for RG&E, Dominion and Pepco Cases 9655 and 9820;
   - Dominion Riders CERC, SMR, PIPP and VCR revenue requirements.
-  - the return on equity for PECO and PPL Electric (settlements state none; the 10.05% proxy is used in both years, so the bridge shows no ROE effect);
+  - the return on equity for the Pennsylvania utilities (settlements state none; the 10.05% proxy is used in both years, so the bridge shows no ROE effect);
   - the class shares of PECO's two increases, and the split of its January 2022 distribution charge.
+
+### 12.10 Pennsylvania together
+
+`exports/Pennsylvania_summary.json` (`state_summary()` in `scripts/export_results.py`) adds up the seven modelled utilities, which serve 5,918,987 customers.
+
+**What is added and what is not.**
+- Customer savings and shared savings earnings are dollars, so they are summed, by scenario and pace.
+- Bills and monthly savings are not summed. Averages are weighted by customers, and starting bills are also shown like for like at 1,000 kWh a month (customer-weighted $232.12).
+- Each dollar is counted once. The lower share of zonal transmission costs is a cost shift, in no total: Met-Ed's and Penelec's fall largely on each other.
+
+$B nominal, undiscounted unless marked:
+
+| | Cautious | Central | Ambitious |
+|---|---:|---:|---:|
+| Customer savings, utility-forecast pace | 8.42 | 20.52 | 42.05 |
+| Customer savings, NPV 3% (2026 $), utility-forecast pace | 5.25 | 12.60 | 25.74 |
+| Shared savings earnings, utility-forecast pace | 3.61 | 8.79 | 18.02 |
+| Customer savings, state-policy pace | 9.29 | 22.81 | 46.71 |
+| Customer savings, NPV 3% (2026 $), state-policy pace | 5.76 | 13.92 | 28.40 |
+| Shared savings earnings, state-policy pace | 3.98 | 9.78 | 20.02 |
+
+**Small utilities, for context only.** Citizens' Electric, Pike County Light & Power, UGI Electric and Wellsboro Electric serve 82,116 customers together. They have no forward model. Their figures are in `shared/pennsylvania/context.json`.
+
+**Base rate cases decided since 2021.** The seven utilities asked for $1,757.0M a year in six cases and were granted $1,084.0M (62%). With eight cases at the small utilities the total is $1,803.9M asked and $1,119.7M granted (62%). PECO's withdrawn 2026 request ($429M) is shown apart. Asked and granted amounts can be on different bases between cases.
 

@@ -32,8 +32,13 @@ from the layered model as it stands (no model changes here):
     revenue-requirement bridge, supply-side series, asked against granted, class
     allocation;
   - metadata: source commit, date, dollar basis, pool setting.
+Also writes exports/Pennsylvania_summary.json (state_summary()): the seven
+Pennsylvania utilities added up in dollars, their starting bills, the four small
+utilities as context, and every base rate case since 2021.
+
     python scripts/export_results.py                        # everything
     python scripts/export_results.py ConEd                  # one utility
+    python scripts/export_results.py Pennsylvania_summary   # the state summary only
 
 tests/test_export.py checks that each export's flows balance and its totals
 match the headline figures (system_summary(), bill differences).
@@ -70,6 +75,9 @@ SETUP = ('# ============================================================\n# SECT
          '# ============================================================\n# SECTION 1b: NEAR-TERM',
          'def load_utility(key):')
 YEARS = LY.YEARS
+PENNSYLVANIA = tuple(k for k, nb in UTILITIES.items() if nb == 'GridDividend_Pennsylvania.ipynb')
+FE_PA = ('MetEd', 'Penelec', 'PennPower', 'WestPenn')     # FirstEnergy Pennsylvania's rate districts
+STATE_SUMMARY, STATE_BILL_KWH = 'Pennsylvania_summary', 1000
 DISTRICT_NOTE = ('This utility is a rate district of FirstEnergy Pennsylvania Electric Company. District look-back figures stop in '
                  '2023: the bridge runs 2021 -> 2023, then the rate-case step of 1 January 2025. lookback.company_series holds the '
                  'merged company for 2024-2025; the two are not joined.')
@@ -596,11 +604,106 @@ def build_export(key):
     return out
 
 
+def _bill(uj, kwh):
+    """Starting residential bill at a given usage, $/month nominal (the forward model's year-zero lines)."""
+    u = copy.deepcopy(uj)
+    u['starting_bill']['benchmark_kwh_month'] = kwh
+    return float(sum(d['month'] for d in LY.starting_lines(u)))
+
+
+def state_rate_cases(ctx):
+    """
+    Base rate cases since 2021: (decided rows, withdrawn rows, totals). The seven utilities come from their look-back
+    files on the comparable basis stated there; the four FirstEnergy districts filed one case, so they are one row.
+    """
+    rows, out_, fe = [], [], []
+    for k in PENNSYLVANIA:
+        name = load_utility(k)[0]['short_name']
+        for p in LB.load_lookback(k)['proceedings']:
+            c = p['comparison']
+            r = {'docket': p['docket'], 'utility': name, 'filed': LB._v(p['filed']), 'decided': LB._v(p['decided']),
+                 'requested_m': LB._v(c['requested_m']), 'granted_m': LB._v(c['approved_m']), 'basis': c['basis'],
+                 'roe_requested': LB._v(p['roe_requested']), 'roe_granted': LB._v(p['roe_granted']), 'small_utility': False}
+            if p['status'] == 'withdrawn':
+                out_.append({**r, 'status': 'withdrawn', 'notes': p['notes']})
+            elif k in FE_PA:
+                fe.append(r)
+            else:
+                rows.append({**r, 'status': 'decided'})
+    rows.append({**fe[0], 'utility': 'FirstEnergy Pennsylvania (four rate districts, one filing)', 'status': 'decided',
+                 'requested_m': sum(r['requested_m'] for r in fe), 'granted_m': sum(r['granted_m'] for r in fe),
+                 'basis': 'annual increase requested against settled, sum of the four districts',
+                 'districts': [{x: r[x] for x in ('utility', 'requested_m', 'granted_m')} for r in fe]})
+    for c in ctx['small_utility_rate_cases']:
+        rows.append({'docket': c['docket'], 'utility': c['utility'], 'filed': None, 'decided': c['decided'],
+                     'effective': c['effective'], 'requested_m': LB._v(c['requested_m']), 'granted_m': LB._v(c['granted_m']),
+                     'basis': 'annual increase requested against granted', 'roe_requested': None,
+                     'roe_granted': LB._v(c['roe_granted']) if 'roe_granted' in c else None, 'small_utility': True,
+                     'status': c['status'], 'source': c['requested_m']['source'], **({'notes': c['notes']} if 'notes' in c else {})})
+    tot = lambda rs: {'cases': len(rs), 'requested_m': sum(r['requested_m'] for r in rs), 'granted_m': sum(r['granted_m'] for r in rs),
+                      'granted_pct_of_requested': 100 * sum(r['granted_m'] for r in rs) / sum(r['requested_m'] for r in rs)}
+    return rows, out_, {'seven_utilities': tot([r for r in rows if not r['small_utility']]),
+                        'small_utilities': tot([r for r in rows if r['small_utility']]), 'all': tot(rows)}
+
+
+def state_summary():
+    """
+    exports/Pennsylvania_summary.json: the seven modelled utilities together. Dollars are added; bills are never
+    averaged without customer weights. Customer savings exclude the lower share of zonal transmission costs, which is a
+    shift between customers (Met-Ed and Penelec share one transmission requirement), so the state total counts nothing twice.
+    """
+    with open(os.path.join(ROOT, 'shared', 'pennsylvania', 'context.json')) as f:
+        ctx = json.load(f)
+    h, dirty = source_commit()
+    dollars = ('customer_savings_b_undiscounted', 'customer_savings_b_npv3', 'shared_savings_earnings_b')
+    monthly = ('monthly_saving_2035', 'monthly_saving_2050')
+    util, res = {}, {pace: {sc: {} for sc in LY.SCENARIOS} for pace in LY.PACES}
+    for k in PENNSYLVANIA:
+        uj0, params = load_utility(k)
+        kwh = uj0['starting_bill']['benchmark_kwh_month']
+        util[k] = {'short_name': uj0['short_name'], 'customers': uj0['electric_customers'],
+                   'residential_customers': LB._v(uj0['forward_assumptions']['layers']['mechanism']['params']['residential_customers']),
+                   'benchmark_kwh_month': kwh, 'starting_bill_usd_month': _bill(uj0, kwh),
+                   f'starting_bill_usd_month_at_{STATE_BILL_KWH}_kwh': _bill(uj0, STATE_BILL_KWH),
+                   'starting_bill_as_of': uj0['starting_bill']['as_of'], 'runs': {}}
+        for pace in LY.PACES:
+            uj = with_pace(uj0, pace)
+            util[k]['runs'][pace] = {}
+            for sc in LY.SCENARIOS:
+                run = LY.project_layers(uj, params, scenario=sc)
+                hd = headline(run)
+                util[k]['runs'][pace][sc] = res[pace][sc][k] = {
+                    **{x: hd[x] for x in dollars + monthly},
+                    'of_which_avoided_distribution_losses_gross_b':
+                        LY.system_summary(run)['of which avoided distribution losses ($B, undiscounted nominal)']}
+    rc = {k: u['residential_customers'] for k, u in util.items()}
+    w = lambda f: sum(rc[k] * f(k) for k in util) / sum(rc.values())
+    add = dollars + ('of_which_avoided_distribution_losses_gross_b',)
+    totals = {pace: {sc: {**{x: sum(r[x] for r in d.values()) for x in add},
+                          **{f'{x}_customer_weighted': w(lambda k: d[k][x]) for x in monthly}}
+                     for sc, d in by.items()} for pace, by in res.items()}
+    seven = sum(u['customers'] for u in util.values())
+    small = sum(LB._v(s['customers']) for s in ctx['small_utilities'])
+    decided, withdrawn, rc_tot = state_rate_cases(ctx)
+    return {'metadata': {'state': 'Pennsylvania', 'source_commit': h, 'source_modified_since_commit': dirty,
+                         'generated': date.today().isoformat(), 'years': YEARS, 'scenarios': list(LY.SCENARIOS), 'paces': list(LY.PACES),
+                         'dollar_basis': 'Nominal dollars. Cumulative 2026-2050 figures in $B, undiscounted unless labelled npv3 (NPV at 3%, 2026 $). Bills and monthly savings are residential, $/month nominal. Monthly savings are for each utility\'s average residential customer.',
+                         'note': 'Illustrative scenarios, not forecasts. Totals add the seven utilities in dollars. Monthly figures for the state are weighted by residential customers.',
+                         'no_double_counting_note': 'Customer savings leave out the lower share of zonal transmission costs, which moves cost to other customers (between Met-Ed and Penelec, which share one transmission requirement, and to Ohio, Maryland, West Virginia and Virginia for the ATSI and APS zones). Each utility\'s capacity saving is its own avoided obligation; no market-price effect is counted.',
+                         'bill_note': f'starting_bill_usd_month uses each utility\'s own benchmark usage; starting_bill_usd_month_at_{STATE_BILL_KWH}_kwh prices the same tariffs at {STATE_BILL_KWH} kWh for a like-for-like comparison.'},
+            'utilities': util, 'totals': totals,
+            'customers': {'seven_utilities': seven, 'small_utilities': small, 'small_utilities_share': small / (seven + small)},
+            'starting_bill_customer_weighted': {f'at_{STATE_BILL_KWH}_kwh_usd_month': w(lambda k: util[k][f'starting_bill_usd_month_at_{STATE_BILL_KWH}_kwh'])},
+            'small_utilities': {'note': 'Context only: no forward model, because no published capital plan was located.', 'rows': ctx['small_utilities']},
+            'rate_cases': {'note': 'Every base rate case located since 2021, $M a year nominal. Duquesne Light is net of revenue already collected in surcharges; PECO 2024 is before its one-time 2025 credit. Withdrawn cases are listed separately and are in no total.',
+                           'decided': decided, 'withdrawn': withdrawn, 'totals': rc_tot}}
+
+
 def main(argv):
-    keys = argv or list(UTILITIES)
+    keys = argv or list(UTILITIES) + [STATE_SUMMARY]
     os.makedirs(OUT_DIR, exist_ok=True)
     for k in keys:
-        data = build_export(k)
+        data = state_summary() if k == STATE_SUMMARY else build_export(k)
         path = os.path.join(OUT_DIR, f'{k}.json')
         with open(path, 'w') as f:
             json.dump(data, f, indent=1)

@@ -8,7 +8,8 @@ and runs code to build an interactive explorer from them. Give it the export fil
 ## The prompt
 
 Build an interactive explorer for the GridDividend results in exports/<utility>.json
-(ConEd, RGE, DomVA, PepcoMD, EversourceCT, UI_CT, PECO, PPL).
+(ConEd, RGE, DomVA, PepcoMD, EversourceCT, UI_CT, PECO, PPL, DLC, MetEd, Penelec,
+PennPower, WestPenn) and, for the state view, exports/Pennsylvania_summary.json.
 Use only figures from those files: don't estimate, round away or invent any number.
 Read docs/GLOSSARY.md for the terms, and each file's metadata notes (flows_note,
 share_sweep_note, objective_sweep_note, objective_sweep_run_note, fast_start_note,
@@ -91,9 +92,20 @@ The data, per utility file:
   (bill_bridge_line_items: rows with usd_month_start, usd_month_2026,
   change_usd_month; Connecticut and Pennsylvania files only, each with its own
   start_label and basis). A rate case with status withdrawn had no decision: list it,
-  but keep it out of any total. In Connecticut's grouped bridge,
+  but keep it out of any total. For MetEd, Penelec, PennPower and
+  WestPenn the district accounts stop in 2023: bill_trend carries
+  change_2021_2023_usd_month instead of change_2021_2025_usd_month, the bridge's
+  middle year is 2023, and company_series holds the merged company's 2021–2025
+  figures. Show that series apart and never join the two lines;
+  metadata.lookback_district_note says why. In Connecticut's grouped bridge,
   programme_outside_base_rates is programme O&M recovered through public-benefits
   charges, not base rates; show it apart from operating costs.
+- exports/Pennsylvania_summary.json (the seven Pennsylvania utilities): utilities (customers,
+  starting bills at their own benchmark and at 1,000 kWh, results by pace and
+  scenario), totals[pace][scenario], customers, starting_bill_customer_weighted,
+  small_utilities (context only, no results) and rate_cases (decided, withdrawn,
+  totals). Use its totals; don't add up monthly savings or the
+  transmission cost shifts yourself.
 - Ignore the advance blocks (runs[...].advance and advance_fast_start, the top-level
   advance_stress and advance_fast_start_stress, and metadata.advance_note): the
   dividend advance is a parked option.
@@ -125,7 +137,10 @@ Build these views, in this order:
    saving.
 9. What moves the result: the largest sensitivities, coloured policy or external.
 10. The utility's share (20/30/40%) and the additional savings objective compared.
-11. A glossary at the bottom, linked from the top.
+11. Pennsylvania together: the seven utilities' customer savings and earnings by
+   scenario, starting bills like for like at 1,000 kWh, and rate cases asked against
+   granted, with PECO's withdrawn case and the small utilities shown apart.
+12. A glossary at the bottom, linked from the top.
 
 Use plain names, not the model's internal ones:
 system_needs = "Load growth (both cases)"; deferral = "Grid upgrades deferred";

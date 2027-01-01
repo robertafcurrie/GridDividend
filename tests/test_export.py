@@ -448,3 +448,53 @@ def test_export_large_load_scenarios(key):
         for case in ('bau', 'shared_savings'):
             e = b['transmission_line_effect_usd_month'][case]
             np.testing.assert_allclose(np.add(e['building'], e['sharing']), e['net'], atol=2e-4)
+
+
+# ── Pennsylvania summary ─────────────────────────────────────────────────────
+
+def _state():
+    with open(os.path.join(ROOT, 'exports', 'Pennsylvania_summary.json')) as f:
+        return json.load(f)
+
+
+def test_state_summary_adds_up():
+    """Totals are the sum of the seven utilities' own export headlines; bills are customer-weighted; nothing is shifted cost."""
+    s = _state()
+    assert tuple(s['utilities']) == E.PENNSYLVANIA and len(E.PENNSYLVANIA) == 7
+    add = ('customer_savings_b_undiscounted', 'customer_savings_b_npv3', 'shared_savings_earnings_b')
+    ex = {}
+    for k in E.PENNSYLVANIA:
+        with open(os.path.join(ROOT, 'exports', f'{k}.json')) as f:
+            ex[k] = json.load(f)
+    rc = {k: u['residential_customers'] for k, u in s['utilities'].items()}
+    for pace, by in s['totals'].items():
+        for sc, t in by.items():
+            hd = {k: ex[k]['runs'][pace][sc]['headline'] for k in ex}
+            for m in add:
+                assert t[m] == pytest.approx(sum(h[m] for h in hd.values()), abs=5e-4)
+            for m in ('monthly_saving_2035', 'monthly_saving_2050'):
+                assert t[f'{m}_customer_weighted'] == pytest.approx(
+                    sum(rc[k] * hd[k][m] for k in hd) / sum(rc.values()), abs=5e-4)
+    c = s['customers']
+    assert c['seven_utilities'] == sum(E.load_utility(k)[0]['electric_customers'] for k in E.PENNSYLVANIA)
+    assert c['small_utilities_share'] == pytest.approx(0.014, abs=0.0005)
+
+
+def test_state_summary_bills():
+    """Like-for-like bills at 1,000 kWh equal the starting bill wherever 1,000 kWh is the benchmark."""
+    for k, u in _state()['utilities'].items():
+        uj, _ = E.load_utility(k)
+        assert u['starting_bill_usd_month'] == pytest.approx(sum(d['month'] for d in LY.starting_lines(uj)), abs=1e-9)
+        same = u['benchmark_kwh_month'] == 1000
+        assert (u['starting_bill_usd_month'] == pytest.approx(u['starting_bill_usd_month_at_1000_kwh'])) == same
+
+
+def test_state_rate_cases():
+    """FirstEnergy's one filing is one row; PECO's withdrawn case is separate and in no total."""
+    r = _state()['rate_cases']
+    fe = [c for c in r['decided'] if c['docket'] == 'R-2024-3047068']
+    assert len(fe) == 1 and fe[0]['granted_m'] == pytest.approx(225.0, abs=0.01) and len(fe[0]['districts']) == 4
+    assert [c['docket'] for c in r['withdrawn']] == ['R-2026-3060859']
+    assert r['totals']['all']['requested_m'] == pytest.approx(sum(c['requested_m'] for c in r['decided']))
+    assert all(0 < c['granted_m'] < c['requested_m'] for c in r['decided'])
+    assert r['totals']['all']['cases'] == len(r['decided']) == r['totals']['seven_utilities']['cases'] + r['totals']['small_utilities']['cases']
