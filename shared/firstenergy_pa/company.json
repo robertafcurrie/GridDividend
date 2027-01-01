@@ -1,0 +1,517 @@
+{
+  "_note": "FirstEnergy Pennsylvania Electric Company: figures published for the company only, and the allocation to its four rate districts. utilities/MetEd_PA.json, Penelec_PA.json, PennPower_PA.json and WestPenn_PA.json take rate base, capex and large loads from here; tests/test_firstenergy_pa.py checks that the districts add back to the company. Nominal $M.",
+  "as_of": "2027-01-01",
+  "districts": [
+    "MetEd",
+    "Penelec",
+    "PennPower",
+    "WestPenn"
+  ],
+  "company": {
+    "rate_base_2025_m": {
+      "value": 6900,
+      "unit": "$M, year end, distribution",
+      "source": "FirstEnergy FactBook, Q4 2025 (17 Feb 2026), slide 27: $6.9B",
+      "as_of": "2027-01-01",
+      "status": "sourced"
+    },
+    "plan_years": {
+      "value": [
+        2026,
+        2027,
+        2028,
+        2029,
+        2030
+      ],
+      "unit": "years",
+      "source": "FirstEnergy FactBook, Q4 2025 (17 Feb 2026), slide 26",
+      "as_of": "2027-01-01",
+      "status": "sourced"
+    },
+    "plan_dist_capex_m": {
+      "value": [
+        1110,
+        1505,
+        1660,
+        1220,
+        1220
+      ],
+      "unit": "$M nominal a year",
+      "source": "FirstEnergy FactBook, Q4 2025 (17 Feb 2026), slide 26: Pennsylvania distribution capital by year, $6.7B for 2026-2030",
+      "as_of": "2027-01-01",
+      "status": "sourced"
+    },
+    "rate_base_path_m": {
+      "value": [
+        7700,
+        8800,
+        10100,
+        10800,
+        11700
+      ],
+      "unit": "$M, year end, distribution",
+      "source": "FirstEnergy FactBook, Q4 2025 (17 Feb 2026), slide 27: $7.7B / $8.8B / $10.1B / $10.8B / $11.7B (Pennsylvania is on a year-end basis, slide 2)",
+      "as_of": "2027-01-01",
+      "status": "sourced"
+    },
+    "capex_split": {
+      "value": {
+        "infrastructure_renewal": 3400,
+        "grid_modernisation": 3300
+      },
+      "unit": "$M nominal, 2026-2030",
+      "source": "FirstEnergy FactBook, Q4 2025 (17 Feb 2026), slide 26. No separate growth line: new connections sit inside infrastructure renewal",
+      "as_of": "2027-01-01",
+      "status": "sourced"
+    },
+    "electric_customers": {
+      "value": 2100878,
+      "unit": "customers",
+      "source": "Derived: sum of the four districts, PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026) (2025). The four districts are the whole company in Pennsylvania",
+      "as_of": "2027-01-01",
+      "status": "derived"
+    },
+    "large_load_contracted_mw": {
+      "value": {
+        "2026": 275,
+        "2031": 495,
+        "2035": 495
+      },
+      "unit": "MW",
+      "source": "FirstEnergy investor presentation, April 2026, slide 13, Pennsylvania. Contracted = contract to construct; whether any of it is energised is not stated",
+      "as_of": "2027-01-01",
+      "status": "sourced"
+    },
+    "large_load_pipeline_mw": {
+      "value": {
+        "2026": 0,
+        "2031": 1350,
+        "2035": 2700
+      },
+      "unit": "MW",
+      "source": "FirstEnergy investor presentation, April 2026, slide 13, Pennsylvania (the February FactBook gave 550 MW in 2031 and 1,930 MW in 2035)",
+      "as_of": "2027-01-01",
+      "status": "sourced"
+    }
+  },
+  "allocation": {
+    "method": {
+      "value": "rate_base_settled_estimate",
+      "unit": "basis",
+      "source": "Setting. District rate base in the 2024 rate-case exhibits is the first choice; the other bases below are checks",
+      "as_of": "2027-01-01",
+      "status": "setting"
+    },
+    "rate_base_filed_m": {
+      "value": {
+        "MetEd": 2157.612,
+        "Penelec": 2269.068,
+        "PennPower": 644.947,
+        "WestPenn": 2094.172
+      },
+      "unit": "$M by district",
+      "source": "PA PUC Docket R-2024-3047068, FirstEnergy Pennsylvania, rate filing of 2 Apr 2024, Volume II, fully projected future test year 2025",
+      "as_of": "2027-01-01",
+      "status": "sourced"
+    },
+    "unamortised_deferral_m": {
+      "value": {
+        "MetEd": 100.48,
+        "Penelec": 51.782,
+        "PennPower": 30.24,
+        "WestPenn": 50.696
+      },
+      "unit": "$M by district",
+      "source": "PA PUC Docket R-2024-3047068, FirstEnergy Pennsylvania, rate filing of 2 Apr 2024, Volume II, fully projected future test year 2025: deferral inside the filed rate base, left out of the settled estimate",
+      "as_of": "2027-01-01",
+      "status": "sourced"
+    },
+    "rate_base_settled_estimate_m": {
+      "value": {
+        "MetEd": 2057.132,
+        "Penelec": 2217.286,
+        "PennPower": 614.707,
+        "WestPenn": 2043.476
+      },
+      "unit": "$M by district",
+      "source": "Derived: filed rate base less the unamortised deferral. The sum, $6,932.6M, compares with the $6.9B FirstEnergy publishes for 2025; the settlement gives no district figure",
+      "as_of": "2027-01-01",
+      "status": "derived"
+    },
+    "share": {
+      "value": {
+        "MetEd": 0.296733,
+        "Penelec": 0.319835,
+        "PennPower": 0.088669,
+        "WestPenn": 0.294763
+      },
+      "unit": "share of company rate base and capex",
+      "source": "Derived: rate_base_settled_estimate_m / sum",
+      "as_of": "2027-01-01",
+      "status": "derived"
+    },
+    "large_load_share": {
+      "value": {
+        "MetEd": 0.252975,
+        "Penelec": 0.255296,
+        "PennPower": 0.096219,
+        "WestPenn": 0.39551
+      },
+      "unit": "share of company large loads",
+      "source": "Derived from 2025 industrial sales by district (PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026)). No source names sites by district. PJM shows none in the Penelec zone to 2046 and 75 MW in the Met-Ed zone in 2030 (PJM 2026 Load Forecast Report (Jan 2026) data tables, Table B-9)",
+      "as_of": "2027-01-01",
+      "status": "_VERIFY"
+    },
+    "checks": {
+      "plant_in_service_filed": {
+        "value": {
+          "MetEd": 0.2949,
+          "Penelec": 0.3212,
+          "PennPower": 0.0839,
+          "WestPenn": 0.3
+        },
+        "unit": "share",
+        "source": "Derived: PA PUC Docket R-2024-3047068, FirstEnergy Pennsylvania, rate filing of 2 Apr 2024, Volume II, fully projected future test year 2025, plant in service",
+        "as_of": "2027-01-01",
+        "status": "derived"
+      },
+      "plant_additions_2025": {
+        "value": {
+          "MetEd": 0.2799,
+          "Penelec": 0.3106,
+          "PennPower": 0.083,
+          "WestPenn": 0.3265
+        },
+        "unit": "share",
+        "source": "Derived: 2025 gross additions to electric plant by district (https://www.puc.pa.gov/pcdocs/1926855.pdf)",
+        "as_of": "2027-01-01",
+        "status": "derived"
+      },
+      "ltiip_iii_2025_2029": {
+        "value": {
+          "MetEd": 0.2688,
+          "Penelec": 0.3783,
+          "PennPower": 0.0936,
+          "WestPenn": 0.2593
+        },
+        "unit": "share",
+        "source": "Derived: third long-term infrastructure improvement plan, $1,422.3M (https://www.puc.pa.gov/pcdocs/1860101.pdf)",
+        "as_of": "2027-01-01",
+        "status": "derived"
+      },
+      "customers_2025": {
+        "value": {
+          "MetEd": 0.2838,
+          "Penelec": 0.2803,
+          "PennPower": 0.0823,
+          "WestPenn": 0.3537
+        },
+        "unit": "share",
+        "source": "Derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026)",
+        "as_of": "2027-01-01",
+        "status": "derived"
+      }
+    }
+  },
+  "company_series": {
+    "note": "FirstEnergy Pennsylvania before and after the merger of 1 January 2024. 2021-2023 add up the four districts; 2024-2025 are the merged company. Two bases, so the 2023-2024 step is not presented as a change.",
+    "break_year": 2024,
+    "years": {
+      "2021": {
+        "basis": "Sum of the four districts",
+        "residential_bundled_cents_kwh": {
+          "value": 12.2679,
+          "unit": "cents/kWh nominal",
+          "source": "Derived: EIA Form 861, 2021, residential revenue / sales, Part A. Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "residential_delivery_only_cents_kwh": {
+          "value": 6.2562,
+          "unit": "cents/kWh nominal",
+          "source": "Derived: EIA Form 861, 2021, residential revenue / sales, Part C. Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "np_distribution_m": {
+          "value": 6651.4,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "dep_distribution_m": {
+          "value": 217.4,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "om_distribution_m": {
+          "value": 242.1,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "om_admin_general_m": {
+          "value": -57.4,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "om_ag_employee_pensions_benefits_m": {
+          "value": -193.8,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "operating_revenues_m": {
+          "value": 2929.3,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2021 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        }
+      },
+      "2022": {
+        "basis": "Sum of the four districts",
+        "residential_bundled_cents_kwh": {
+          "value": 14.1583,
+          "unit": "cents/kWh nominal",
+          "source": "Derived: EIA Form 861, 2022, residential revenue / sales, Part A. Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "residential_delivery_only_cents_kwh": {
+          "value": 6.2875,
+          "unit": "cents/kWh nominal",
+          "source": "Derived: EIA Form 861, 2022, residential revenue / sales, Part C. Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "np_distribution_m": {
+          "value": 6749.2,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2022 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "dep_distribution_m": {
+          "value": 233.2,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2022 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "om_distribution_m": {
+          "value": 337.1,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2022 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "om_admin_general_m": {
+          "value": 107.6,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2022 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "om_ag_employee_pensions_benefits_m": {
+          "value": -52.7,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2022 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "operating_revenues_m": {
+          "value": 3525.1,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2022 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        }
+      },
+      "2023": {
+        "basis": "Sum of the four districts",
+        "residential_bundled_cents_kwh": {
+          "value": 16.7198,
+          "unit": "cents/kWh nominal",
+          "source": "Derived: EIA Form 861, 2023, residential revenue / sales, Part A. Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "residential_delivery_only_cents_kwh": {
+          "value": 6.8299,
+          "unit": "cents/kWh nominal",
+          "source": "Derived: EIA Form 861, 2023, residential revenue / sales, Part C. Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "np_distribution_m": {
+          "value": 7023.6,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2023 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "dep_distribution_m": {
+          "value": 244.4,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2023 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "om_distribution_m": {
+          "value": 303.2,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2023 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "om_admin_general_m": {
+          "value": 187.5,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2023 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "om_ag_employee_pensions_benefits_m": {
+          "value": 19.3,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2023 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "operating_revenues_m": {
+          "value": 3760.5,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2023 (PUDL). Sum of the four districts",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        }
+      },
+      "2024": {
+        "basis": "FirstEnergy Pennsylvania Electric Company",
+        "residential_bundled_cents_kwh": {
+          "value": 17.3728,
+          "unit": "cents/kWh nominal",
+          "source": "Derived: EIA Form 861, 2024, residential revenue / sales, Part A. FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "residential_delivery_only_cents_kwh": {
+          "value": 7.1648,
+          "unit": "cents/kWh nominal",
+          "source": "Derived: EIA Form 861, 2024, residential revenue / sales, Part C. FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "np_distribution_m": {
+          "value": 7316.3,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2024 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        },
+        "dep_distribution_m": {
+          "value": 257.8,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2024 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        },
+        "om_distribution_m": {
+          "value": 312.5,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2024 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        },
+        "om_admin_general_m": {
+          "value": 120.7,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2024 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        },
+        "om_ag_employee_pensions_benefits_m": {
+          "value": -25.8,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2024 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        },
+        "operating_revenues_m": {
+          "value": 3868.3,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2024 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        }
+      },
+      "2025": {
+        "basis": "FirstEnergy Pennsylvania Electric Company",
+        "residential_bundled_cents_kwh": {
+          "value": 18.7719,
+          "unit": "cents/kWh nominal",
+          "source": "Derived: EIA Form 861, 2025, residential revenue / sales, Part A. FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "residential_delivery_only_cents_kwh": {
+          "value": 7.754,
+          "unit": "cents/kWh nominal",
+          "source": "Derived: EIA Form 861, 2025, residential revenue / sales, Part C. FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "np_distribution_m": {
+          "value": 8233.0,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        },
+        "dep_distribution_m": {
+          "value": 291.1,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        },
+        "om_distribution_m": {
+          "value": 414.5,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        },
+        "om_admin_general_m": {
+          "value": 69.4,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        },
+        "om_ag_employee_pensions_benefits_m": {
+          "value": -85.9,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        },
+        "operating_revenues_m": {
+          "value": 4336.0,
+          "unit": "$M nominal",
+          "source": "FERC Form 1, 2025 (PUDL). FirstEnergy Pennsylvania Electric Company",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        }
+      }
+    }
+  }
+}

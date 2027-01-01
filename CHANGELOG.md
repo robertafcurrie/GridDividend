@@ -6,6 +6,23 @@ One entry per commit on `main`, newest first, from the commits pushed on 31 Octo
 
 ---
 
+## 2027-01-01: FirstEnergy Pennsylvania's four rate districts (Part F)
+
+**Adds four utilities. No existing utility's results change.** Met-Ed (`MetEd`), Penelec (`Penelec`), Penn Power (`PennPower`) and West Penn Power (`WestPenn`); notes in `docs/utilities/FirstEnergy_PA.md`.
+
+| Central, utility-forecast pace, nominal $ | Met-Ed | Penelec | Penn Power | West Penn Power |
+|---|---:|---:|---:|---:|
+| Starting bill, $/month at 1,000 kWh | 229.12 | 242.33 | 222.19 | 195.42 |
+| Monthly saving 2035 / 2050 | 4.04 / 11.33 | 3.61 / 11.00 | 4.23 / 12.19 | 3.27 / 9.40 |
+| Customer savings 2026–50, $B undiscounted (NPV 3%) | 2.27 (1.41) | 2.26 (1.40) | 0.63 (0.38) | 2.49 (1.55) |
+| Shared savings earnings, $B undiscounted | 0.97 | 0.97 | 0.27 | 1.07 |
+
+- **One company plan, four districts.** Rate base and capex are allocated by each district's filed rate base (`shared/firstenergy_pa/company.json`). `tests/test_firstenergy_pa.py` checks that the districts add back to the company.
+- **Capex split:** FirstEnergy's own (renewal 50.7%, grid modernisation 49.3%, no growth line), with RG&E's as the high case. Both results are in the note.
+- **Look-back:** district accounts stop in 2023, when the companies merged. `rr_bridge` takes an optional `mid_year`, `step_label` and `end_label`; `company_series_file` adds the merged company's own series. In those exports the bill-trend change is named `change_2021_2023_usd_month`.
+- `PJM.json` gains the METED, PENELEC, ATSI and APS zones.
+- The exports' "modified since commit" stamp now also covers `shared/`.
+
 ## 2027-01-01: Duquesne Light (Part E)
 
 **Adds a utility. No existing utility's results change.** Key `DLC`; data `utilities/Duquesne_PA.json` and `utilities/Duquesne_PA_lookback.json`; notes in `docs/utilities/Duquesne_PA.md`.

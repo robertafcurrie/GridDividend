@@ -1,0 +1,2089 @@
+{
+  "_instructions": "Penelec (Pennsylvania Electric rate district of FirstEnergy Pennsylvania Electric Company, electric distribution). Wires-only in a restructured state: default service supply is bought at auction under a PUC-approved plan and passed through. Pennsylvania settlements usually state no ROE, capital structure or rate base, so those come from investor filings and FERC Form 1. Fields marked _VERIFY are derived or estimated. Dollar values are nominal $M unless stated. Data centres and similar loads are kept out of every system figure (forward_assumptions.large_load).",
+  "name": "Penelec (Pennsylvania Electric rate district of FirstEnergy Pennsylvania Electric Company, electric distribution)",
+  "short_name": "Penelec",
+  "state": "Pennsylvania",
+  "territory": "Northern and western Pennsylvania, including Erie, Johnstown, Altoona and Towanda",
+  "filing_case": "PA PUC Docket R-2024-3047068 (settlement approved 21 Nov 2024; rates effective 1 Jan 2025; no new base rates before 1 Jan 2027)",
+  "capacity_market": "PJM",
+  "capacity_market_zone": "PENELEC",
+  "_capacity_note": "Capacity cost read from shared/capacity_markets/PJM.json zone PENELEC: $333.44/MW-day (2027/28 BRA, RTO-wide cap) x 365 / 1e6 = $0.1217M/MW-yr. The capacity cost sits in the default service price.",
+  "_supply_transmission_note": "WIRES-ONLY: transmission is FERC formula-rate base. It is owned by affiliates and stays outside the utility's own earnings. Customers pay it inside the Price to Compare and, for regional projects, in the Default Service Support Rider.",
+  "residential_kwh_month": 1000,
+  "_residential_kwh_note": "1000 kWh/month: the benchmark FirstEnergy and the PUC use for bill impacts.",
+  "_rate_base_VERIFY": "Derived: FirstEnergy Pennsylvania year-end 2025 distribution rate base $6.9B (FirstEnergy FactBook, Q4 2025 (17 Feb 2026), slide 27) x Penelec share 0.3198 (shared/firstenergy_pa/company.json: district rate base in the 2024 rate filing less the unamortised deferral, $2,217.3M). The settlement states none.",
+  "rate_base_start_m": 2206.9,
+  "_capex_note": "Average of the 2026-2030 plan years in bau_plan, the district's share of the company plan.",
+  "annual_capex_m": 430,
+  "_revenue_VERIFY": "Derived: FirstEnergy Pennsylvania 2025 electric operating revenues $4,336.0M (FERC Form 1) x the district's share of the four districts' 2023 revenues (1,059.1 of 3,760.4, the last year with district figures).",
+  "total_revenue_m": 1221.2,
+  "_roe_VERIFY": "PUC equity return for the electric Distribution System Improvement Charge (DSIC), 10.05% effective 27 Aug 2026 (PPL Q3 2026 Investor Update, 6 Nov 2026). A proxy, not an authorised base-rate ROE: recent Pennsylvania settlements state no ROE. FirstEnergy uses the same benchmark (2026 FactBook).",
+  "roe": 0.1005,
+  "_equity_note": "FirstEnergy FactBook, Q4 2025 (17 Feb 2026), slide 29: actual equity ratio 54% (31 Dec 2025), company. The filing requested 53.81%; the settlement states none.",
+  "equity_ratio": 0.54,
+  "_customers_note": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026): 588,827 customers (2025)",
+  "electric_customers": 588827,
+  "_peak_note": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026): 2025 summer peak 2,895 MW. FirstEnergy does not say whether any of its 275 MW of contracted data centres was energised in 2025; none is assumed to be in the peak.",
+  "peak_demand_mw": 2895,
+  "_energy_note": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026): 2025 sales 15,868 GWh (residential 4,379; commercial 3,249; industrial 5,380; other 2,860).",
+  "annual_energy_gwh": 15868,
+  "_tariff_note": "Rate RS. delivery_rate_kwh is the base charge only, without riders.",
+  "delivery_rate_kwh": 0.06815,
+  "_supply_rate_note": "Generation + transmission charges of the starting bill (the Price to Compare).",
+  "supply_rate_kwh": 0.13564,
+  "basic_charge_month": 11.25,
+  "_delivery_share_VERIFY": "Derived: distribution revenue at settlement rates $529.3M (PA PUC Docket R-2024-3047068, FirstEnergy Pennsylvania, joint petition for settlement (https://www.puc.pa.gov/pcdocs/1848725.pdf), Appendix E) / total_revenue_m.",
+  "delivery_share_rr": 0.4334,
+  "_property_tax_note": "Derived: public utility realty tax and real estate tax $1.856M / net plant $2,787.9M (PA PUC Docket R-2024-3047068, FirstEnergy Pennsylvania, rate filing of 2 Apr 2024, Volume II, fully projected future test year 2025). Pennsylvania utilities pay little local property tax on plant.",
+  "property_tax_rate": 0.00067,
+  "_income_tax_note": "Derived: federal 21% + Pennsylvania corporate net income tax 7.49% (tax year 2026, Act 53 of 2022 schedule) x (1 - 0.21) = 26.92%. Recorded for calibration; not used by the engine.",
+  "income_tax_rate_combined": 0.2692,
+  "dc_load_growth_annual": 0.0,
+  "_dc_note": "Zero by design: data centres and similar loads are in forward_assumptions.large_load, outside the core load path.",
+  "dc_load_mw_start": 0,
+  "dc_load_growth_rate": 0.0,
+  "dc_distribution_share": 0.25,
+  "dc_flexibility_share": 0.2,
+  "_storage_VERIFY": "No distribution-connected storage enrolled with the utility was located; 0 MW.",
+  "der_storage_mw_start": 0,
+  "_ev_VERIFY": "Share of Pennsylvania residential customers (EIA-861 2023: 497,375; state 2025: 5,565,993), applied to statewide EVs. No county-level match to the territory was made.",
+  "ev_territory_share": 0.089,
+  "_ev_managed_VERIFY": "Placeholder 5% (Pepco MD value). No Pennsylvania enrolment figure was located: PPL's EV charging pilot had 137 participants in program year 17 (Act 129 annual report, 30 Sep 2026).",
+  "ev_managed_charging_pct_bau": 0.05,
+  "_nws_VERIFY": "Pepco MD proxy (18% rising to 30%). No split of capex by driver was located.",
+  "nws_eligible_capex_share_start": 0.18,
+  "_grid_utilization_VERIFY": "No feeder-loading data located; Dominion's grid-utilization filing is the proxy.",
+  "nws_eligible_capex_share_max": 0.3,
+  "_dist_upgrade_VERIFY": "Pepco MD proxy, $2.2M/MW (White Flint range $1.74-3.08M/MW).",
+  "dist_upgrade_cost_per_mw": 2.2,
+  "_notes": "One of the four rate districts of FirstEnergy Pennsylvania Electric Company (merged 1 January 2024). Rates and bills are set by district; rate base and the capital plan are published for the company only and allocated here (shared/firstenergy_pa/company.json). The 2024 settlement states no rate base, ROE or capital structure.",
+  "report_context": {
+    "regulator": "Pennsylvania Public Utility Commission (PUC)",
+    "case": "PA PUC Docket R-2024-3047068 (settlement approved 21 Nov 2024; rates effective 1 Jan 2025; no new base rates before 1 Jan 2027)",
+    "statutes": [
+      "Act 129 of 2008 (66 Pa.C.S. s. 2806.1): five-year efficiency and peak-reduction targets; Phase V June 2026-May 2031",
+      "DSIC (66 Pa.C.S. s. 1350 et seq.)",
+      "Act 58 of 2018 (66 Pa.C.S. s. 1330): performance-based rates, decoupling, formula rates and multiyear plans may be proposed in a base rate case"
+    ],
+    "note": "Wires-only utility: supply and transmission are pass-through charges outside the distribution rate case."
+  },
+  "_class_shares_note": "EIA Form 861, 2023 (PUDL core_eia861__yearly_sales), Pennsylvania, bundled + delivery-only rows (the last year with district figures): residential sales 4,134,922 of 12,858,132 MWh; residential customers 497,375 of 584,325.",
+  "residential_sales_share": 0.3216,
+  "residential_customer_share": 0.8512,
+  "starting_bill": {
+    "_note": "Today's residential bill at residential_kwh_month, line by line. Data only: the engine does not read it yet. Validate with scripts/check_starting_bill.py. Schema: CLAUDE.md 'Starting-point bill (starting_bill)'.",
+    "as_of": "2026-12-01",
+    "benchmark_kwh_month": 1000,
+    "location": "Penelec territory, Rate RS with default service",
+    "notes": "Rates in force on 1 December 2026.",
+    "published_check": {
+      "description": "Secondary site. It applies the DSIC to fewer lines than the tariff does (the tariff applies it to distribution service including all riders), so the total here is slightly higher.",
+      "value": 241.71,
+      "unit": "$/month at 1,000 kWh, December 2026",
+      "source": "theday.company, FirstEnergy Pennsylvania rates (secondary)",
+      "as_of": "2026-12-01",
+      "status": "_VERIFY"
+    },
+    "lines": [
+      {
+        "id": "customer_charge",
+        "name": "Customer Charge",
+        "rate": 11.25,
+        "unit": "$/month",
+        "category": "distribution_base",
+        "bill_section": "delivery",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "FirstEnergy Pennsylvania Electric Company, Electric Service Tariff, Supplements effective to 1 Dec 2026, Rate Schedule RS",
+        "as_of": "2025-01-01",
+        "status": "sourced"
+      },
+      {
+        "id": "distribution_kwh",
+        "name": "Distribution Charge",
+        "rate": 0.06815,
+        "unit": "$/kWh",
+        "category": "distribution_base",
+        "bill_section": "delivery",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "FirstEnergy Pennsylvania Electric Company, Electric Service Tariff, Supplements effective to 1 Dec 2026, Rate Schedule RS",
+        "as_of": "2025-01-01",
+        "status": "sourced"
+      },
+      {
+        "id": "dsic",
+        "name": "Distribution System Improvement Charge (DSIC)",
+        "rate": 2.7,
+        "unit": "pct",
+        "category": "distribution_rider",
+        "bill_section": "delivery",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "applies_to": "delivery",
+        "source": "FirstEnergy Pennsylvania Electric Company, Electric Service Tariff, Supplements effective to 1 Dec 2026, Rate Schedule RS, Rider DSIC",
+        "as_of": "2026-10-01",
+        "status": "sourced",
+        "notes": "Quarterly tracker (66 Pa.C.S. s. 1350 et seq.): recovers part of plan capex between rate cases and resets to zero when base rates change."
+      },
+      {
+        "id": "smart_meter",
+        "name": "Smart Meter Technologies Charge",
+        "rate": 0.05,
+        "unit": "$/month",
+        "category": "distribution_rider",
+        "bill_section": "delivery",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "FirstEnergy Pennsylvania Electric Company, Electric Service Tariff, Supplements effective to 1 Dec 2026, Rate Schedule RS, smart meter rider",
+        "as_of": "2026-12-01",
+        "status": "sourced"
+      },
+      {
+        "id": "eec_act129",
+        "name": "Energy Efficiency and Conservation Charge (Act 129 Phase V)",
+        "rate": 0.00222,
+        "unit": "$/kWh",
+        "category": "program_surcharge",
+        "bill_section": "delivery",
+        "program_type": "energy_efficiency",
+        "run_by": "utility",
+        "core_business_under_shared_savings": true,
+        "included_in_benchmark": true,
+        "annual_recovery_m": 19.5,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "FirstEnergy Pennsylvania Electric Company, Electric Service Tariff, Supplements effective to 1 Dec 2026, Rate Schedule RS, EE&C rider",
+        "as_of": "2026-06-01",
+        "status": "sourced",
+        "notes": "annual_recovery_m: Phase V budget $97.4M / 5 years, all classes."
+      },
+      {
+        "id": "usc",
+        "name": "Universal Service Cost Rider",
+        "rate": 0.01844,
+        "unit": "$/kWh",
+        "category": "program_surcharge",
+        "bill_section": "delivery",
+        "program_type": "low_income",
+        "run_by": "utility (PUC universal service programs)",
+        "core_business_under_shared_savings": false,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "FirstEnergy Pennsylvania Electric Company, Electric Service Tariff, Supplements effective to 1 Dec 2026, Rate Schedule RS, universal service rider",
+        "as_of": "2026-01-01",
+        "status": "sourced"
+      },
+      {
+        "id": "dss_other",
+        "name": "Default Service Support Rider, other than transmission",
+        "rate": 0.002749,
+        "unit": "$/kWh",
+        "category": "distribution_rider",
+        "bill_section": "delivery",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "FirstEnergy Pennsylvania Electric Company, Electric Service Tariff, Supplements effective to 1 Dec 2026, Rate Schedule RS, default service support rider",
+        "as_of": "2026-12-01",
+        "status": "derived",
+        "notes": "Derived: rider 0.375 c/kWh less its transmission component 0.1001 c. Mostly uncollectible accounts."
+      },
+      {
+        "id": "dss_transmission",
+        "name": "Default Service Support Rider, regional transmission component",
+        "rate": 0.001001,
+        "unit": "$/kWh",
+        "category": "transmission",
+        "bill_section": "delivery",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "FirstEnergy Pennsylvania Electric Company, Electric Service Tariff, Supplements effective to 1 Dec 2026, Rate Schedule RS, default service support rider",
+        "as_of": "2026-12-01",
+        "status": "derived",
+        "notes": "Non-market-based transmission charges billed to every customer: 0.0942 c/kWh before gross receipts tax, x 1.062699 = 0.1001 c."
+      },
+      {
+        "id": "led",
+        "name": "LED street light conversion",
+        "rate": 7e-05,
+        "unit": "$/kWh",
+        "category": "distribution_rider",
+        "bill_section": "delivery",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "FirstEnergy Pennsylvania Electric Company, Electric Service Tariff, Supplements effective to 1 Dec 2026, Rate Schedule RS, LED conversion rider",
+        "as_of": "2026-12-01",
+        "status": "sourced"
+      },
+      {
+        "id": "stas",
+        "name": "State Tax Adjustment Surcharge (STAS), on delivery",
+        "rate": -0.02,
+        "unit": "pct",
+        "category": "taxes_and_fees",
+        "bill_section": "tax",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "applies_to": "delivery",
+        "source": "FirstEnergy Pennsylvania Electric Company, Electric Service Tariff, Supplements effective to 1 Dec 2026, Rate Schedule RS, STAS: applies to all billings",
+        "as_of": "2026-12-01",
+        "status": "sourced"
+      },
+      {
+        "id": "stas_supply",
+        "name": "State Tax Adjustment Surcharge (STAS), on supply",
+        "rate": -0.02,
+        "unit": "pct",
+        "category": "taxes_and_fees",
+        "bill_section": "tax",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "applies_to": "supply",
+        "source": "FirstEnergy Pennsylvania Electric Company, Electric Service Tariff, Supplements effective to 1 Dec 2026, Rate Schedule RS, STAS: applies to all billings",
+        "as_of": "2026-12-01",
+        "status": "sourced"
+      },
+      {
+        "id": "gross_receipts",
+        "name": "Pennsylvania gross receipts tax (5.9%, inside the rates)",
+        "rate": 0.0,
+        "unit": "$/kWh",
+        "category": "taxes_and_fees",
+        "bill_section": "tax",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "72 P.S. s. 8101 (gross receipts tax on electric distribution and supply, 59 mills); the tariffs quote rates that include it. Residential electricity is exempt from Pennsylvania sales tax",
+        "as_of": "2026-12-27",
+        "status": "sourced",
+        "notes": "Zero line: the 5.9% gross receipts tax is embedded in the distribution, transmission and generation rates, so it is not added again."
+      },
+      {
+        "id": "generation",
+        "name": "Price to Compare, generation (default service)",
+        "rate": 0.11177,
+        "unit": "$/kWh",
+        "category": "supply_energy",
+        "bill_section": "supply",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "FirstEnergy Pennsylvania Supplement No. 41, Price to Compare, 1 Dec 2026 to 31 May 2027",
+        "as_of": "2026-12-01",
+        "status": "derived",
+        "notes": "Derived: Price to Compare 13.564 c/kWh (sourced) less the embedded network transmission, 2.387 c. PJM capacity is embedded too."
+      },
+      {
+        "id": "capacity",
+        "name": "PJM capacity (embedded in default service)",
+        "rate": null,
+        "unit": "$/kWh",
+        "category": "capacity",
+        "bill_section": "supply",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": false,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "FirstEnergy Pennsylvania default service structure",
+        "as_of": "2026-12-01",
+        "status": "sourced"
+      },
+      {
+        "id": "transmission",
+        "name": "Network transmission (embedded in the Price to Compare)",
+        "rate": 0.02387,
+        "unit": "$/kWh",
+        "category": "transmission",
+        "bill_section": "supply",
+        "program_type": null,
+        "run_by": null,
+        "core_business_under_shared_savings": null,
+        "included_in_benchmark": true,
+        "annual_recovery_m": null,
+        "spend_capex_m": null,
+        "spend_opex_m": null,
+        "source": "FirstEnergy Pennsylvania default service proceeding (DSP VII), company exhibit, residential auction price components, November 2025",
+        "as_of": "2026-12-01",
+        "status": "_VERIFY",
+        "notes": "Derived: $21.24/MWh (company witness, November 2025 auctions) x loss factor 1.0573 x gross receipts tax 1.062699 = 2.387 c/kWh. The Price to Compare blends auctions of several dates, so this may be high: the FactBook shows about $12 a month for the company at 1,000 kWh on 1 January 2026. From 1 June 2027 it becomes its own component. The total bill does not depend on it."
+      }
+    ]
+  },
+  "forward_assumptions": {
+    "_note": "Forward assumptions for the layer engine (engine/layers.py). v1.0 / CORRECTED do not read this section. Levels: for layer assumptions 'low' gives customers a SMALLER shared-savings effect and 'high' a LARGER one. For growth assumptions (projection, system_needs, capacity price growth) low/high = lower/higher growth. Scenarios (Cautious / Central / Ambitious) set the programs, deferral and load_enabled layers together and hold growth assumptions and the utility share at central.",
+    "as_of": "2027-01-01",
+    "scenarios": {
+      "Cautious": {
+        "description": "Today's programs grown modestly, no flexible connections, high cost per kW-year, low locational match; growth and utility share central.",
+        "default_level": "central",
+        "levels": {
+          "programs": "low",
+          "deferral": "low",
+          "load_enabled": "low",
+          "bau_plan.addressable_growth": "low",
+          "bau_plan.addressable_replacement": "low",
+          "bau_plan.addressable_gridmod": "low",
+          "transmission.avoided_build_share": "low"
+        },
+        "network": {}
+      },
+      "Central": {
+        "description": "Every assumption at central; demand response and managed charging anchored to the state potential study, storage and other DER to the low end of the DOE range.",
+        "default_level": "central",
+        "levels": {},
+        "network": {}
+      },
+      "Ambitious": {
+        "description": "DOE national range (20% of peak) or the state anchor if higher, low cost per kW-year, high locational match, more flexible connections; growth and utility share central.",
+        "default_level": "central",
+        "levels": {
+          "programs": "high",
+          "deferral": "high",
+          "load_enabled": "high",
+          "bau_plan.addressable_growth": "high",
+          "bau_plan.addressable_replacement": "high",
+          "bau_plan.addressable_gridmod": "high",
+          "transmission.avoided_build_share": "high"
+        },
+        "network": {}
+      }
+    },
+    "projection": {
+      "inflation_rate": {
+        "value": 0.025,
+        "unit": "per year",
+        "source": "notebooks/GridDividend_Pennsylvania.ipynb Section 1 INFLATION_RATE",
+        "as_of": "2026-10-31",
+        "status": "sourced"
+      },
+      "supply_energy_growth": {
+        "low": 0.015,
+        "central": 0.025,
+        "high": 0.04,
+        "unit": "per year, nominal",
+        "source": "Assumption: central = INFLATION_RATE (flat real energy prices)",
+        "as_of": "2026-10-31",
+        "status": "_VERIFY"
+      },
+      "transmission_growth": {
+        "low": 0.015,
+        "central": 0.025,
+        "high": 0.05,
+        "unit": "per year, nominal",
+        "source": "Assumption: central = INFLATION_RATE; high reflects transmission build-out",
+        "as_of": "2026-10-31",
+        "status": "_VERIFY"
+      },
+      "program_surcharge_growth": {
+        "low": 0.0,
+        "central": 0.025,
+        "high": 0.05,
+        "unit": "per year, nominal $/kWh",
+        "source": "Assumption: BAU surcharge rates grow with inflation (policy-driven)",
+        "as_of": "2026-10-31",
+        "status": "_VERIFY"
+      }
+    },
+    "efficiency_potential": {
+      "label": "Efficiency potential (caps the efficiency-at-scale what-ifs; no scenario reads it)",
+      "params": {
+        "max_incremental_pct": {
+          "value": 0.006199,
+          "unit": "most first-year savings above BAU, share of sales per year",
+          "source": "Pennsylvania Act 129 Phase V Market Potential Study, Statewide Evaluator (7 Feb 2025, Docket M-2025-3052827, https://www.puc.pa.gov/pcdocs/1867286.pdf), Appendix A, maximum achievable, 2026-2035 average 154.1 GWh a year, less the Phase V plan, 55.7 GWh a year (the high level of ee_incremental_savings_pct).",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        }
+      }
+    },
+    "layers": {
+      "system_needs": {
+        "enabled": true,
+        "label": "System needs: load, peak and forward capex",
+        "params": {
+          "baseline_energy_growth": {
+            "low": -0.006,
+            "central": -0.001,
+            "high": 0.004,
+            "unit": "per year",
+            "source": "Derived from PJM 2026 Load Forecast Report (Jan 2026) data tables: PJM 2026 zone summer peak without large-load adjustments and EVs 2,813 MW (2026) to 2,774 MW (2046) = -0.07% a year, rounded to -0.1%; +/-0.5 pt.",
+            "as_of": "2027-01-01",
+            "status": "derived"
+          },
+          "electrification_growth": {
+            "low": 0.00378,
+            "central": 0.00756,
+            "high": 0.01134,
+            "unit": "per year, share of 2026 non-DC sales",
+            "source": "Derived from PJM 2026 Load Forecast Report (Jan 2026) data tables, Table B-8c: PENELEC zone electric-vehicle summer peak 7 MW (2026) to 347 MW (2046) = 0.0060 of the 2026 zone peak a year, divided by the 0.80 EV share of electrification. Used at the state-policy pace. Pennsylvania has no enacted EV sales or heat-pump target, so this is a PJM forecast and not a policy path. low/high x0.5 / x1.5.",
+            "as_of": "2027-01-01",
+            "status": "derived"
+          },
+          "ev_share_of_electrification": {
+            "value": 0.8,
+            "unit": "share of electrification energy",
+            "source": "NREL Electrification Futures Study: transportation is 1,424 of 1,782 TWh (80%) of the 2050 increase in the High scenario and 810 of 932 TWh (87%) in Medium",
+            "as_of": "2026-10-31",
+            "status": "sourced",
+            "note": "Reconciliation: the notebook ramp is TOTAL electrification (its sources cite EVs and heat pumps). It is split 80% EVs / 20% buildings and other using the EFS High-scenario sector split, so both segments contribute and total electrification equals the v1.0 load forecast. The EV count curve is no longer used for energy (at 3,600 kWh/EV it implied more energy than the whole ramp for Con Edison, RG&E and Pepco)."
+          },
+          "dc_growth": {
+            "low": 0.0,
+            "central": 0.0,
+            "high": 0.0,
+            "unit": "per year",
+            "source": "Setting: zero. Data centres and similar loads are in the large_load block, outside the core load path.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "dc_load_factor": {
+            "low": 0.6,
+            "central": 0.75,
+            "high": 0.9,
+            "unit": "fraction",
+            "source": "Assumption for data-centre energy from MW",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "peak_elasticity": {
+            "low": 0.8,
+            "central": 1.0,
+            "high": 1.2,
+            "unit": "peak growth / non-DC energy growth",
+            "source": "Assumption: v1.0 grows peak with load one-for-one (central)",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "dist_upgrade_cost_per_mw": {
+            "low": 1.74,
+            "central": 2.2,
+            "high": 3.08,
+            "unit": "$M per MW of new peak",
+            "source": "Proxy: Pepco MD range, White Flint $1.74-3.08M/MW (MD PSC Order No. 92607). No Pennsylvania project cost per MW located.",
+            "as_of": "2026-12-27",
+            "status": "_VERIFY"
+          }
+        }
+      },
+      "programs": {
+        "enabled": true,
+        "label": "Programs as core business: flexible MW and energy efficiency",
+        "params": {
+          "transition_year": {
+            "value": 2028,
+            "unit": "year",
+            "source": "Setting (default 2028)",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "amortisation_years": {
+            "value": 10,
+            "unit": "years",
+            "source": "notebooks/GridDividend_Pennsylvania.ipynb Section 1 NWS_AMORTISATION_YEARS",
+            "as_of": "2026-10-31",
+            "status": "sourced"
+          },
+          "existing_capitalised": {
+            "value": 0.0,
+            "unit": "share of today's surcharge-funded spend capitalised",
+            "source": "Setting: today's programs are expensed through surcharges",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "split_dr": {
+            "value": 0.45,
+            "unit": "share of flexible MW",
+            "source": "Illustrative split pending a utility potential study (thermostats, water heaters, C&I DR)",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY",
+            "note": "Used only to split statewide/DOE totals across types where no type-specific source exists."
+          },
+          "split_ev": {
+            "value": 0.25,
+            "unit": "share of flexible MW",
+            "source": "Illustrative split (managed EV charging)",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY",
+            "note": "Used only to split statewide/DOE totals across types where no type-specific source exists."
+          },
+          "split_storage": {
+            "value": 0.2,
+            "unit": "share of flexible MW",
+            "source": "Illustrative split (behind-the-meter and distribution-connected batteries)",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY",
+            "note": "Used only to split statewide/DOE totals across types where no type-specific source exists."
+          },
+          "split_der": {
+            "value": 0.1,
+            "unit": "share of flexible MW",
+            "source": "Illustrative split (distributed solar and other DER)",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY",
+            "note": "Used only to split statewide/DOE totals across types where no type-specific source exists."
+          },
+          "cost_kw_yr_dr": {
+            "low": 80,
+            "central": 60,
+            "high": 40,
+            "unit": "$ per kW-yr (2026 $)",
+            "source": "Proxy: Pepco MD. Check: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, Docket M-2025-3052827) models incentives of $80/kW-year plus 30% administration ($104). Pepco MD Rider R-DLC pays $40-80 per controlled device per year (tariff p. 49); Brattle VPP study net cost ~$43/kW-yr",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "cost_kw_yr_ev": {
+            "low": 100,
+            "central": 60,
+            "high": 30,
+            "unit": "$ per kW-yr (2026 $)",
+            "source": "Assumption for managed-charging incentives and platform",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "cost_kw_yr_storage": {
+            "low": 250,
+            "central": 150,
+            "high": 100,
+            "unit": "$ per kW-yr (2026 $)",
+            "source": "Assumption for distributed battery capacity payments",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "cost_kw_yr_der": {
+            "low": 100,
+            "central": 60,
+            "high": 40,
+            "unit": "$ per kW-yr (2026 $)",
+            "source": "Assumption for other DER dispatch payments",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "capitalised_dr": {
+            "low": 0.5,
+            "central": 0.0,
+            "high": 0.0,
+            "unit": "share capitalised",
+            "source": "Assumption: DR incentives are mostly OPEX",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "capitalised_ev": {
+            "low": 0.75,
+            "central": 0.5,
+            "high": 0.25,
+            "unit": "share capitalised",
+            "source": "Assumption: chargers/telemetry part capital",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "capitalised_storage": {
+            "low": 1.0,
+            "central": 0.75,
+            "high": 0.5,
+            "unit": "share capitalised",
+            "source": "Assumption: utility-owned or capitalised contracts",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "capitalised_der": {
+            "low": 0.5,
+            "central": 0.25,
+            "high": 0.0,
+            "unit": "share capitalised",
+            "source": "Assumption",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "derate_dr": {
+            "low": 0.69,
+            "central": 0.92,
+            "high": 0.92,
+            "unit": "capacity accreditation",
+            "source": "PJM 2027/2028 BRA report (Dec 2025): Demand Resource class rating 92% (69% in 2026/27)",
+            "as_of": "2026-10-31",
+            "status": "sourced"
+          },
+          "derate_ev": {
+            "low": 0.3,
+            "central": 0.5,
+            "high": 0.7,
+            "unit": "capacity accreditation",
+            "source": "Assumption: no ELCC class for managed charging",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "derate_storage": {
+            "value": 0.59,
+            "unit": "capacity accreditation",
+            "source": "PJM ELCC class ratings for the 2028/2029 BRA: 4-hour storage 59%",
+            "as_of": "2026-10-31",
+            "status": "sourced"
+          },
+          "derate_der": {
+            "value": 0.08,
+            "unit": "capacity accreditation",
+            "source": "PJM 2027/2028 ELCC: fixed-tilt solar 7%, tracking 8% (as cited by NJ Rate Counsel, 5 Mar 2026)",
+            "as_of": "2026-10-31",
+            "status": "sourced"
+          },
+          "ee_incremental_savings_pct": {
+            "low": 0.003414,
+            "central": 0.004806,
+            "high": 0.006199,
+            "unit": "first-year savings above BAU, share of sales per year",
+            "source": "Derived. BAU = FirstEnergy Pennsylvania Act 129 Phase V plan, revised 19 Feb 2026 (https://www.puc.pa.gov/pcdocs/1923306.pdf), Table 2a: 278.7 of 1,116.5 GWh over five years, allocated by sales, 55.7 GWh a year. Shared savings closes the gap to the state potential, as in Pepco's method: Pennsylvania Act 129 Phase V Market Potential Study, Statewide Evaluator (7 Feb 2025, Docket M-2025-3052827, https://www.puc.pa.gov/pcdocs/1867286.pdf), Appendix A, 2026-2035 average: program achievable 109.9 GWh a year (low, floored at zero), maximum achievable 154.1 GWh a year (high); central is the midpoint. Pennsylvania has no efficiency target above Phase V. The study gives Met-Ed and Penelec the same program figures in every year, which may be a copying error.",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "ee_levelised_cost_kwh": {
+            "low": 0.0411,
+            "central": 0.034,
+            "high": 0.02,
+            "unit": "$ per kWh saved (levelised, 2026 $)",
+            "source": "Derived from the Phase V plan: $97.4M / 3,336 GWh lifetime = $0.0292 per lifetime kWh undiscounted; levelised over 11.97 years at a 2.4% real rate (5% nominal, 2.5% inflation) = $0.0340. Low (dearer): program potential acquisition cost $422.0/MWh first-year (Pennsylvania Act 129 Phase V Market Potential Study, Statewide Evaluator (7 Feb 2025, Docket M-2025-3052827, https://www.puc.pa.gov/pcdocs/1867286.pdf), Table 13), same life. High: residential program cost (LBNL 2017).",
+            "as_of": "2027-01-01",
+            "status": "derived"
+          },
+          "ee_measure_life": {
+            "value": 12,
+            "unit": "years",
+            "source": "Derived: Phase V plan lifetime / first-year savings = 3,336 / 278.7 GWh = 11.97 years, rounded.",
+            "as_of": "2027-01-01",
+            "status": "derived"
+          },
+          "ee_capitalised": {
+            "low": 1.0,
+            "central": 0.5,
+            "high": 0.0,
+            "unit": "share capitalised",
+            "source": "Assumption (EE regulatory asset, e.g. EmPOWER amortisation)",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "mw_start_dr": {
+            "value": 4.0,
+            "unit": "MW",
+            "source": "FirstEnergy Pennsylvania Act 129 Phase V plan, revised 19 Feb 2026 (https://www.puc.pa.gov/pcdocs/1923306.pdf), Table 3: daily load shifting 14.9 / 18.5 / 21.0 / 22.0 / 22.8 MW for the company, allocated by 2025 peak (0.270); no district split is published. Planned and not enrolled; no other utility-run demand response in MW located.",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "mw_2035_dr": {
+            "low": 6.2,
+            "central": 42.5,
+            "high": 259.4,
+            "unit": "MW nameplate",
+            "source": "Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, https://www.puc.pa.gov/pcdocs/1867287.pdf), realistic achievable potential, summer: C&I load shifting 19.7 MW in 2030 = 25% of the mature level on a 20-year linear ramp (50% by 2035, 100% by 2045), plus connected thermostats 3.1 MW. FirstEnergy figure x Penelec's share of the four districts (peak for demand response, residential customers for EVs). Ambitious: DOE, Pathways to Commercial Liftoff: Virtual Power Plants, 2025 Update: 80-160 GW by 2030 = 10-20% of US peak; 20% of BAU peak, split by type (or Central if higher). Cautious: today x1.5 (2035) / x2 (2050), judgement, capped at Central, never below the Phase V plan. BAU peak (utility_forecast pace, central) 2,882 MW (2035), 2,861 MW (2050).",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "mw_2050_dr": {
+            "low": 8.0,
+            "central": 81.9,
+            "high": 257.5,
+            "unit": "MW nameplate",
+            "source": "Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, https://www.puc.pa.gov/pcdocs/1867287.pdf), realistic achievable potential, summer: C&I load shifting 19.7 MW in 2030 = 25% of the mature level on a 20-year linear ramp (50% by 2035, 100% by 2045), plus connected thermostats 3.1 MW. FirstEnergy figure x Penelec's share of the four districts (peak for demand response, residential customers for EVs). Ambitious: DOE, Pathways to Commercial Liftoff: Virtual Power Plants, 2025 Update: 80-160 GW by 2030 = 10-20% of US peak; 20% of BAU peak, split by type (or Central if higher). Cautious: today x1.5 (2035) / x2 (2050), judgement, capped at Central, never below the Phase V plan. BAU peak (utility_forecast pace, central) 2,882 MW (2035), 2,861 MW (2050).",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "mw_start_ev": {
+            "value": 0.0,
+            "unit": "MW",
+            "source": "No enrolment in MW located; managed charging planned under Act 129 is in bau_path_dr",
+            "as_of": "2026-12-27",
+            "status": "_VERIFY"
+          },
+          "mw_2035_ev": {
+            "low": 0.0,
+            "central": 12.4,
+            "high": 144.1,
+            "unit": "MW nameplate",
+            "source": "Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, https://www.puc.pa.gov/pcdocs/1867287.pdf), managed EV charging realistic achievable potential, summer 3.5 MW in 2030, scaled with PJM's electric-vehicle summer peak for the PENELEC zone (PJM 2026 Load Forecast Report (Jan 2026) data tables, Table B-8c; 2046 value for 2050). FirstEnergy figure x Penelec's share of the four districts (peak for demand response, residential customers for EVs). Ambitious: DOE, Pathways to Commercial Liftoff: Virtual Power Plants, 2025 Update: 80-160 GW by 2030 = 10-20% of US peak; 20% of BAU peak, split by type (or Central if higher). Cautious: none above Phase V. BAU peak (utility_forecast pace, central) 2,882 MW (2035), 2,861 MW (2050).",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "mw_2050_ev": {
+            "low": 0.0,
+            "central": 56.4,
+            "high": 143.1,
+            "unit": "MW nameplate",
+            "source": "Central: Pennsylvania Act 129 Phase V Demand Response Potential Study, Statewide Evaluator (Feb 2025, https://www.puc.pa.gov/pcdocs/1867287.pdf), managed EV charging realistic achievable potential, summer 3.5 MW in 2030, scaled with PJM's electric-vehicle summer peak for the PENELEC zone (PJM 2026 Load Forecast Report (Jan 2026) data tables, Table B-8c; 2046 value for 2050). FirstEnergy figure x Penelec's share of the four districts (peak for demand response, residential customers for EVs). Ambitious: DOE, Pathways to Commercial Liftoff: Virtual Power Plants, 2025 Update: 80-160 GW by 2030 = 10-20% of US peak; 20% of BAU peak, split by type (or Central if higher). Cautious: none above Phase V. BAU peak (utility_forecast pace, central) 2,882 MW (2035), 2,861 MW (2050).",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "mw_start_storage": {
+            "value": 0.0,
+            "unit": "MW",
+            "source": "No utility-enrolled resource located",
+            "as_of": "2026-12-27",
+            "status": "_VERIFY"
+          },
+          "mw_2035_storage": {
+            "low": 0.0,
+            "central": 57.6,
+            "high": 115.3,
+            "unit": "MW nameplate",
+            "source": "Central: no enacted Pennsylvania target. DOE low end (10% of peak) x storage split 0.2. Ambitious: DOE, Pathways to Commercial Liftoff: Virtual Power Plants, 2025 Update: 80-160 GW by 2030 = 10-20% of US peak; 20% of BAU peak, split by type (or Central if higher). Cautious: none. BAU peak (utility_forecast pace, central) 2,882 MW (2035), 2,861 MW (2050). HB 2380 (utility storage procurement) is not enacted and is not used.",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "mw_2050_storage": {
+            "low": 0.0,
+            "central": 57.2,
+            "high": 114.4,
+            "unit": "MW nameplate",
+            "source": "Central: no enacted Pennsylvania target. DOE low end (10% of peak) x storage split 0.2. Ambitious: DOE, Pathways to Commercial Liftoff: Virtual Power Plants, 2025 Update: 80-160 GW by 2030 = 10-20% of US peak; 20% of BAU peak, split by type (or Central if higher). Cautious: none. BAU peak (utility_forecast pace, central) 2,882 MW (2035), 2,861 MW (2050). HB 2380 (utility storage procurement) is not enacted and is not used.",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "mw_start_der": {
+            "value": 0.0,
+            "unit": "MW",
+            "source": "No utility-enrolled resource located",
+            "as_of": "2026-12-27",
+            "status": "_VERIFY"
+          },
+          "mw_2035_der": {
+            "low": 0.0,
+            "central": 28.8,
+            "high": 57.6,
+            "unit": "MW nameplate",
+            "source": "Central: no enacted Pennsylvania target. DOE low end (10% of peak) x other DER split 0.1. Ambitious: DOE, Pathways to Commercial Liftoff: Virtual Power Plants, 2025 Update: 80-160 GW by 2030 = 10-20% of US peak; 20% of BAU peak, split by type (or Central if higher). Cautious: none. BAU peak (utility_forecast pace, central) 2,882 MW (2035), 2,861 MW (2050).",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "mw_2050_der": {
+            "low": 0.0,
+            "central": 28.6,
+            "high": 57.2,
+            "unit": "MW nameplate",
+            "source": "Central: no enacted Pennsylvania target. DOE low end (10% of peak) x other DER split 0.1. Ambitious: DOE, Pathways to Commercial Liftoff: Virtual Power Plants, 2025 Update: 80-160 GW by 2030 = 10-20% of US peak; 20% of BAU peak, split by type (or Central if higher). Cautious: none. BAU peak (utility_forecast pace, central) 2,882 MW (2035), 2,861 MW (2050).",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "ev_hub_share": {
+            "value": 0.2,
+            "unit": "share of EV peak growth at large charging hubs",
+            "source": "Assumption",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "flex_conn_share": {
+            "low": 0.0,
+            "central": 0.1,
+            "high": 0.25,
+            "unit": "share of new distribution-connected DC and EV-hub MW on flexible connections",
+            "source": "Duke University Nicholas Institute, \"Rethinking Load Growth\" (Feb 2025): 76 / 98 / 126 GW of new large load could connect to the US bulk system with 0.25% / 0.5% / 1% of annual energy curtailed. Bulk-system study; evidence for distribution-level flexible connections is thinner. Central modest; Cautious zero.",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "flex_conn_peak_depth": {
+            "value": 1.0,
+            "unit": "share of a flexible connection curtailable at network peak",
+            "source": "Assumption: flexible connections accept full curtailment in constrained hours",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "flex_conn_energy_curtailed": {
+            "low": 0.01,
+            "central": 0.005,
+            "high": 0.0025,
+            "unit": "share of the flexible load's annual energy curtailed",
+            "source": "Duke University Nicholas Institute, \"Rethinking Load Growth\" (Feb 2025): 76 / 98 / 126 GW of new large load could connect to the US bulk system with 0.25% / 0.5% / 1% of annual energy curtailed. Bulk-system study; evidence for distribution-level flexible connections is thinner",
+            "as_of": "2026-10-31",
+            "status": "sourced"
+          },
+          "ramp_pct_peak_dr": {
+            "low": 0.004,
+            "central": 0.0137,
+            "high": null,
+            "unit": "maximum MW added per year, share of the utility's 2026 peak (null = no cap)",
+            "source": "Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW in 2011 (2012 report, Table 16), its fastest build-out = 50 / 3,644 MW Pepco MD peak = 1.37% of peak per year (central). Long-run 2009-2025: 0 to 247 MW (2026 EmPOWER report, Table 13) = 14.5 MW/yr = 0.40% of peak per year (low, Cautious). High (Ambitious): no cap, the target path applies. Expressed as a share of each utility's 2026 peak",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "ramp_pct_peak_ev": {
+            "low": 0.004,
+            "central": 0.0137,
+            "high": null,
+            "unit": "maximum MW added per year, share of the utility's 2026 peak (null = no cap)",
+            "source": "Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW in 2011 (2012 report, Table 16), its fastest build-out = 50 / 3,644 MW Pepco MD peak = 1.37% of peak per year (central). Long-run 2009-2025: 0 to 247 MW (2026 EmPOWER report, Table 13) = 14.5 MW/yr = 0.40% of peak per year (low, Cautious). High (Ambitious): no cap, the target path applies. Expressed as a share of each utility's 2026 peak. No observed utility program ramp for this resource type in these territories; the Maryland DLC ramp is used as the closest analogue",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "ramp_pct_peak_storage": {
+            "low": 0.004,
+            "central": 0.0137,
+            "high": null,
+            "unit": "maximum MW added per year, share of the utility's 2026 peak (null = no cap)",
+            "source": "Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW in 2011 (2012 report, Table 16), its fastest build-out = 50 / 3,644 MW Pepco MD peak = 1.37% of peak per year (central). Long-run 2009-2025: 0 to 247 MW (2026 EmPOWER report, Table 13) = 14.5 MW/yr = 0.40% of peak per year (low, Cautious). High (Ambitious): no cap, the target path applies. Expressed as a share of each utility's 2026 peak. No observed utility program ramp for this resource type in these territories; the Maryland DLC ramp is used as the closest analogue",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "ramp_pct_peak_der": {
+            "low": 0.004,
+            "central": 0.0137,
+            "high": null,
+            "unit": "maximum MW added per year, share of the utility's 2026 peak (null = no cap)",
+            "source": "Proxy: Observed ramp: Pepco Energy Wise Rewards direct load control added 50 MW in 2010 (EmPOWER Maryland 2011 report, Table 16) and 44 MW in 2011 (2012 report, Table 16), its fastest build-out = 50 / 3,644 MW Pepco MD peak = 1.37% of peak per year (central). Long-run 2009-2025: 0 to 247 MW (2026 EmPOWER report, Table 13) = 14.5 MW/yr = 0.40% of peak per year (low, Cautious). High (Ambitious): no cap, the target path applies. Expressed as a share of each utility's 2026 peak. No observed utility program ramp for this resource type in these territories; the Maryland DLC ramp is used as the closest analogue",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "ee_kw_per_mwh": {
+            "low": 0.0969,
+            "central": 0.1093,
+            "high": 0.1172,
+            "unit": "kW summer peak saved per MWh/yr of first-year savings",
+            "source": "Proxy: EmPOWER Maryland evaluated ratios, as for every other utility. Check: the Phase V plan implies 191.2 MW / 1,116,455 MWh = 0.171 (company) kW per MWh (average of summer and winter, planned and not evaluated), so the proxy may be low. EmPOWER Maryland 2024 program year, independent evaluation (Guidehouse; 2026 EmPOWER Standard Report, p.21): verified gross first-year savings 861,804 MWh and 94.183 MW summer = 0.1093 kW per MWh (central); net 706,841 MWh and 68.514 MW = 0.0969 (low); reported (verified / realisation rates 0.89 energy, 0.83 demand) = 0.1172 (high). Replaces ee_peak_coincidence (central 1.0 = savings shaped like system load, ~2x higher)",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "bau_path_dr": {
+            "value": {
+              "2026": 4.0,
+              "2027": 5.0,
+              "2028": 5.7,
+              "2029": 5.9,
+              "2030": 6.2
+            },
+            "unit": "MW by year (BAU; linear between years, flat after 2030)",
+            "source": "FirstEnergy Pennsylvania Act 129 Phase V plan, revised 19 Feb 2026 (https://www.puc.pa.gov/pcdocs/1923306.pdf), Table 3: daily load shifting 14.9 / 18.5 / 21.0 / 22.0 / 22.8 MW for the company, allocated by 2025 peak (0.270); no district split is published. It is BAU policy recovered through the Act 129 rider, so shared savings pays only for MW above it.",
+            "as_of": "2027-01-01",
+            "status": "derived"
+          }
+        }
+      },
+      "deferral": {
+        "enabled": true,
+        "label": "Deferral: flexible headroom counted by the network planner",
+        "params": {
+          "locational_match": {
+            "low": 0.2,
+            "central": 0.4,
+            "high": 0.6,
+            "unit": "share of new firm MW located where growth capex is needed",
+            "source": "Assumption; feeder-level constraint data (e.g. COMAR 20.50.15 plans, DSIPs) should replace it",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          }
+        }
+      },
+      "load_enabled": {
+        "enabled": true,
+        "label": "Load enabled: waiting load connects sooner without reinforcement",
+        "params": {
+          "enable_share": {
+            "low": 0.5,
+            "central": 1.0,
+            "high": 1.0,
+            "unit": "share of flexible headroom offered to waiting load first (rest to deferral)",
+            "source": "Setting: priority to connecting waiting load where the network is constrained",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "connection_cost_kw": {
+            "low": 300,
+            "central": 150,
+            "high": 50,
+            "unit": "$ per kW connected, not covered by CIAC (2026 $)",
+            "source": "Assumption: connection works not paid by the customer",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "incremental_om_mwh": {
+            "low": 5.0,
+            "central": 2.0,
+            "high": 0.0,
+            "unit": "$ per MWh served to enabled load (2026 $)",
+            "source": "Assumption",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "uplift_mode": {
+            "value": "derived",
+            "unit": "'derived' | 'direct'",
+            "source": "Setting. 'derived': headroom = firm flexible MW x locational match + flexible connections; 'direct': assumed % uplift in existing network capacity (what-if)",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "direct_uplift_pct": {
+            "low": 0.02,
+            "central": 0.05,
+            "high": 0.1,
+            "unit": "uplift in existing network capacity (direct mode)",
+            "source": "What-if lever, no source",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "customer_funded_share": {
+            "value": 1.0,
+            "unit": "share of network upgrade cost per MW counted as connection cost avoided by new customers",
+            "source": "Setting: upper bound (all upgrade cost for MW connected sooner, at dist_upgrade_cost_per_mw). The share new customers pay through CIAC is tariff-specific; access metric only, not on the bill Flexible connections are counted once, as network headroom, not here.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          }
+        }
+      },
+      "capacity": {
+        "enabled": true,
+        "label": "Capacity: avoided obligation at the long-run price",
+        "params": {
+          "price_m_per_mw_yr": {
+            "value": 0.12014705,
+            "unit": "$M per MW-yr (2026 anchor)",
+            "source": "PENELEC zone 2026/27 BRA $329.17/MW-day (RTO-wide cap, PJM 2026/2027 BRA Report) x 365 / 1e6, the same price as capacity_carve_out, so the capacity line and the capacity layer start from one year-zero price.",
+            "as_of": "2027-01-01",
+            "status": "derived"
+          },
+          "price_growth": {
+            "low": 0.0,
+            "central": 0.025,
+            "high": 0.05,
+            "unit": "per year, nominal",
+            "source": "central = INFLATION_RATE (flat real); high = market file growth (5%); low = flat nominal",
+            "as_of": "2026-10-31",
+            "status": "derived"
+          },
+          "price_path": {
+            "value": "today",
+            "unit": "'today' | 'long_run'",
+            "source": "Setting. 'today': the 2026 price grown at price_growth; 'long_run': linear ramp to the long-run cost of new entry by long_run_year (sensitivity).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "long_run_price_m_per_mw_yr": {
+            "value": 0.19272,
+            "unit": "$M per MW-year (2025 $)",
+            "source": "Brattle, 2025 CONE Report for PJM (Apr 2025): indicative Net CONE of the dual-fuel CT reference resource $528/MW-day UCAP x 365 = $192,720/MW-year. RTO-wide value; no zone-specific net figure is used.",
+            "as_of": "2026-12-27",
+            "status": "derived"
+          },
+          "long_run_price_year": {
+            "value": 2025,
+            "unit": "year",
+            "source": "Price year of long_run_price_m_per_mw_yr (study year), inflated at inflation_rate.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "long_run_year": {
+            "value": 2040,
+            "unit": "year",
+            "source": "Setting: year the long-run price is reached (Brattle New York reference ~$200+/kW-year by 2040, as specified).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "published_prices": {
+            "value": {
+              "2027": 0.1217056
+            },
+            "unit": "{year: $M per MW-year}",
+            "source": "PJM 2027/2028 Base Residual Auction: RTO-wide clearing price at the FERC-approved cap $333.44/MW-day (2027/2028 BRA planning parameters and results) x 365 / 1e6 = $0.12171M per MW-year, applied from 2027 (published-plan BAU only), then price_growth.",
+            "as_of": "2026-10-31",
+            "status": "derived"
+          },
+          "formulation": {
+            "value": "avoided_obligation",
+            "unit": "'embedded' | 'avoided_obligation'",
+            "source": "Setting. 'avoided_obligation' (default since 2 Nov 2026): avoided capacity obligation from the contribution to the RTO / NYCA peak, accredited by resource type, coincidence-adjusted, lagged by the auction cycle and priced on the long-run avoided capacity price path (METHODOLOGY 3.6a). 'embedded' (the earlier formulation, kept as an option): firm flexible MW (programs derates) + efficiency MW x the bill-line capacity price. The BAU capacity line is the same in both.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "obligation_factor": {
+            "value": 0.926,
+            "unit": "UCAP MW per MW of coincident peak",
+            "source": "PJM, 2027/2028 RPM BRA Planning Period Parameters (26 Aug 2025), Table 1: Forecast Pool Requirement 0.926 = (1 + IRM 20.00%) x pool-wide accredited UCAP factor 77.20%. An LSE's UCAP obligation = Peak Load Contribution (share of the 5 coincident peaks) x FPR (x zonal scaling). 2028/29 FPR 0.9401 (PJM MRC, 13 Feb 2026).",
+            "as_of": "2026-11-01",
+            "status": "sourced"
+          },
+          "system_coincidence": {
+            "value": 0.9507,
+            "unit": "share",
+            "source": "Derived: PJM 2026 Load Forecast Report (Jan 2026) data tables, PENELEC zone 2026 summer peak at the RTO coincident peak 2,681 MW (Table B-10) / 2,820 MW (Table B-1), zone non-coincident.",
+            "as_of": "2027-01-01",
+            "status": "derived"
+          },
+          "local_coincidence": {
+            "low": 0.5,
+            "central": 0.75,
+            "high": 1.0,
+            "unit": "share",
+            "source": "Assumption (_VERIFY): share of a locally dispatched flexible MW's reduction (feeder or substation peak relief, the deferral layer's locational_match share) that also falls in the system's peak hours. High 1.0 = full alignment (what the current formulation credits). Low 0.5 proxies the ~50% capacity credit Brattle finds when flexibility is used for a need other than the one its dispatch targets (New York's Grid Flexibility Potential, Vol. I, Jan 2025, p.30: ~50% ability of grid flexibility to reduce distribution loading, range across programs); central = midpoint. Brattle allocates generation capacity value to the top 50 hours of statewide net load and distribution value to the top 50 hours of utility-region load (p.31) and notes the two 'may not fully temporally align'; Brattle's Pepco DC study (Nov 2025) finds managed EV charging relieves mainly the summer-peaking locations of a winter-peaking system. Confirm with feeder load shapes against RTO/NYCA peak hours.",
+            "as_of": "2026-11-01",
+            "status": "_VERIFY"
+          },
+          "accr_dr": {
+            "value": 0.91,
+            "unit": "share",
+            "source": "PJM, ELCC Class Ratings for the 2028/2029 Base Residual Auction: Demand Resource 91% (92% in 2027/28).",
+            "as_of": "2026-11-01",
+            "status": "sourced"
+          },
+          "accr_storage_by_duration": {
+            "value": {
+              "4": 0.59,
+              "6": 0.68,
+              "8": 0.71,
+              "10": 0.78
+            },
+            "unit": "{hours: share}",
+            "source": "PJM, ELCC Class Ratings for the 2028/2029 Base Residual Auction: 4-hr Storage 59%, 6-hr 68%, 8-hr 71%, 10-hr 78%.",
+            "as_of": "2026-11-01",
+            "status": "sourced"
+          },
+          "storage_duration_hr": {
+            "value": 4,
+            "unit": "hours",
+            "source": "Setting: storage duration used to pick accr_storage from accr_storage_by_duration (4-hour, the duration of the existing storage cost and derate inputs).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "accr_der": {
+            "value": 0.07,
+            "unit": "share",
+            "source": "PJM, ELCC Class Ratings for the 2028/2029 Base Residual Auction: Fixed-Tilt Solar 7% (Tracking 10%).",
+            "as_of": "2026-11-01",
+            "status": "sourced"
+          },
+          "accr_ee": {
+            "value": 1.0,
+            "unit": "share of measured peak kW",
+            "source": "Energy efficiency lowers the peak load forecast, so its measured peak kW (ee_kw_per_mwh, EmPOWER summer peak-period basis) reduces the obligation one for one. PJM: FERC accepted removal of Energy Efficiency Resources from the supply side of RPM from the 2026/2027 BRA, with efficiency recognised on the demand side through the load forecast (Docket ER24-2995, order 5 Nov 2024; affirmed D.C. Cir. No. 25-1091, Feb 2026). NYISO: efficiency is netted in the Gold Book / ICAP peak forecast. _VERIFY: the forecast may not credit measured savings in full.",
+            "as_of": "2026-11-01",
+            "status": "_VERIFY"
+          },
+          "auction_lag_years": {
+            "low": 3,
+            "central": 3,
+            "high": 1,
+            "unit": "years",
+            "source": "PJM RPM: the Base Residual Auction procures capacity about three years before the delivery year (PJM Manual 18; the 2026/27-2029/30 auctions ran on a compressed schedule), so the RTO quantity reflects a load reduction in the forecast used ~3 years ahead (low and central). High 1: an LSE's capacity obligation is allocated by its Peak Load Contribution, set from the previous summer's 5 coincident peaks, so the zone's customers pay less one year after the reduction (the RTO total is unchanged until the forecast catches up).",
+            "as_of": "2026-11-01",
+            "status": "_VERIFY"
+          },
+          "avoided_price_path": {
+            "value": "long_run",
+            "unit": "'long_run' | 'today'",
+            "source": "Setting ('avoided_obligation' formulation only). 'long_run' (default): avoided capacity is priced on the long-run path, from today's clearing price (and published auction prices) trending to the long-run net cost of new entry (long_run_price_m_per_mw_yr) by long_run_year, then with inflation, whatever price_path the bill line uses. 'today': the bill-line price path (consistency check).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "suppression_enabled": {
+            "value": false,
+            "unit": "bool",
+            "source": "Setting. Capacity price suppression (lower clearing price on the remaining obligation) as a separate sensitivity, 'avoided_obligation' formulation only. Off in every scenario; never in the central case.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "suppression_elasticity": {
+            "value": 16.7,
+            "unit": "% price change per 1% of requirement",
+            "source": "Derived (_VERIFY): slope of PJM's proposed RTO VRR curve (PJM MRC, 23 Jul 2025, VRR curve comparison, informational): price falls from 0.5 x price cap at 101.5% of the Reliability Requirement to $0 at 104.5%, i.e. 0.5 / 0.03 = 16.7 x the cap price per unit of requirement. The curve in force for 2026/27-2027/28 has the cap and floor (Docket ER25-1357), under which the 2027/28 and 2028/29 auctions cleared at the cap, so the slope there is 0.",
+            "as_of": "2026-11-01",
+            "status": "_VERIFY"
+          },
+          "suppression_start_year": {
+            "value": 2030,
+            "unit": "year",
+            "source": "Setting (_VERIFY): first delivery year without the FERC-approved cap and floor (in force for the 2026/27-2028/29 BRAs; secondary sources report an extension through 2029/30). Clearing at the cap, a lower obligation does not lower the price.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "market_peak_mw": {
+            "value": 164579,
+            "unit": "MW",
+            "source": "PJM, 2027/2028 BRA Planning Period Parameters: forecast RTO peak load 164,579 MW (market size for price suppression).",
+            "as_of": "2026-11-01",
+            "status": "sourced"
+          }
+        }
+      },
+      "wholesale_energy": {
+        "enabled": true,
+        "label": "Wholesale energy: flexible load shifted from on-peak to off-peak hours",
+        "_note": "Values the MWh that incremental flexible resources move out of on-peak hours at the on/off-peak price spread (storage net of round-trip losses). Efficiency's lower energy purchases are already counted (lower usage on the bill; efficiency energy line in system_summary), so they are not added here.",
+        "params": {
+          "spread_mwh": {
+            "low": 11.24,
+            "central": 19.0,
+            "high": 38.68,
+            "unit": "$/MWh on-peak minus off-peak, 2026 (grows at supply_energy_growth)",
+            "source": "Monitoring Analytics, 2025 State of the Market Report for PJM, Vol. 2 Sec. 3 (Mar 2026), Table 3-50: real-time average LMP 2025 on peak $57.08 / off peak $38.08 per MWh (spread $19.00); 2024 $37.32 / $26.08 ($11.24); Table 3-39: July 2025 load-weighted on peak $77.77 / off peak $39.08 ($38.68). Low 2024, central 2025, high July 2025.",
+            "as_of": "2026-10-31",
+            "status": "derived"
+          },
+          "offpeak_price_mwh": {
+            "value": 38.08,
+            "unit": "$/MWh off-peak price, 2026 (grows at supply_energy_growth); prices storage round-trip losses",
+            "source": "Monitoring Analytics, 2025 State of the Market Report for PJM, Vol. 2 Sec. 3 (Mar 2026), Table 3-50: real-time average LMP 2025 on peak $57.08 / off peak $38.08 per MWh (spread $19.00); 2024 $37.32 / $26.08 ($11.24); Table 3-39: July 2025 load-weighted on peak $77.77 / off peak $39.08 ($38.68).",
+            "as_of": "2026-10-31",
+            "status": "derived"
+          },
+          "storage_rte": {
+            "value": 0.85,
+            "unit": "battery round-trip efficiency",
+            "source": "Potomac Economics, 2025 NYISO State of the Market Report, Appendix VII.D (energy storage net revenue assumptions): round-trip efficiency 85% for a 4-hour battery",
+            "as_of": "2026-10-31",
+            "status": "sourced"
+          },
+          "mwh_per_mw_dr": {
+            "low": 61,
+            "central": 61,
+            "high": 74,
+            "unit": "MWh shifted per MW of demand response per year (event hours)",
+            "source": "Potomac Economics, 2025 State of the Market Report for the NYISO Markets (May 2026), Appendix Table A-24: SCR/EDRP activations in 2025 total 61 event-hours across Zones A-K (21-22 Jan, 23-25 Jun, 16 Jul, 28-30 Jul) and 74 in Zone J (adding 17 Jul G-K and 25 Jul J-K). Low and central statewide, high New York City. Used as a proxy for this utility (_VERIFY).",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "mwh_per_mw_ev": {
+            "low": 500,
+            "central": 900,
+            "high": 1460,
+            "unit": "MWh shifted per MW of managed EV charging per year",
+            "source": "Assumption: managed MW is evening-peak charging moved overnight; low 2 h x 250 days, central 3 h x 300 days, high 4 h x 365 days. No utility program reports shifted MWh per MW",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "mwh_per_mw_storage": {
+            "low": 1000,
+            "central": 1200,
+            "high": 1460,
+            "unit": "MWh discharged per MW of distributed storage per year",
+            "source": "4-hour duration (the NYISO 2025 State of the Market reference battery) x cycles a year: low 250, central 300, high 365 (daily). Cycle counts are an assumption",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "mwh_per_mw_der": {
+            "low": 61,
+            "central": 61,
+            "high": 74,
+            "unit": "MWh shifted per MW of other DER per year",
+            "source": "Treated like demand response (event-based dispatch): Potomac Economics, 2025 State of the Market Report for the NYISO Markets (May 2026), Appendix Table A-24: SCR/EDRP activations in 2025 total 61 event-hours across Zones A-K (21-22 Jan, 23-25 Jun, 16 Jul, 28-30 Jul) and 74 in Zone J (adding 17 Jul G-K and 25 Jul J-K)",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "in_pool": {
+            "value": true,
+            "unit": "value counted in the shared-savings pool",
+            "source": "Model setting",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          }
+        }
+      },
+      "transmission": {
+        "enabled": true,
+        "label": "Avoided transmission: transmission cost avoided by peak reduction",
+        "_note": "Firm flexible MW plus efficiency peak MW x transmission cost per kW-year x avoidable share. PJM NITS rates are average embedded costs: a lower zonal peak shifts cost within the zone in the short run (low 0%) and avoids network upgrades in the long run. New York values are marginal costs of service. Split formulation (default; METHODOLOGY 3.8a): (a) lower share of zonal transmission costs = the change in the utility's share of the fixed zonal transmission revenue requirement (PJM network service peak load shares; 0 in New York), reported separately with the cost shifted to other zone customers, outside the pool and headline customer savings (allocation_in_headline off); (b) transmission upgrades deferred = load_driven_share x the published transmission investment, deferred by avoided_build_share (realisation: PJM 0 / 0.5 / 1.0; New York, which plans its own local transmission, 0.5 / 0.8 / 1.0 as the growth-capex addressable share) x min(1, planning-peak reduction planning_lag_years earlier / peak growth since 2026), through rate base at the model's carrying cost. 'single' formulation kept as an option. Transmission rates and returns are FERC-jurisdictional.",
+        "params": {
+          "cost_kw_yr": {
+            "value": 96.07,
+            "unit": "$/kW-yr, 2026 (grows at transmission_growth)",
+            "source": "PJM, Annual Transmission Revenue Requirements (ATRR) and NITS Rates, as of 1 Jun 2026: PENELEC zone $96,066.49/MW-yr (zonal ATRR / network service peak load)",
+            "as_of": "2027-01-01",
+            "status": "sourced"
+          },
+          "avoidable_share": {
+            "low": 0.0,
+            "central": 0.5,
+            "high": 1.0,
+            "unit": "share of that cost avoided by each kW of peak reduction",
+            "source": "PJM NITS is an average embedded rate: low 0 (cost shift within the zone), central 0.5, high 1.0 (embedded cost fully avoidable in the long run). Assumption",
+            "as_of": "2026-10-31",
+            "status": "_VERIFY"
+          },
+          "bill_basis": {
+            "value": "transmission_lines",
+            "unit": "'transmission_lines' = lowers the transmission lines on the bill in proportion to peak reduction; 'delivery' = transmission is recovered in delivery rates, so the avoided cost lowers the delivery bill",
+            "source": "Starting bill structure (starting_bill)",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "in_pool": {
+            "value": true,
+            "unit": "value counted in the shared-savings pool",
+            "source": "Model setting",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "formulation": {
+            "value": "split",
+            "unit": "single | split",
+            "source": "Setting. 'split' (default since 2 Nov 2026; METHODOLOGY 3.8a): (a) lower share of zonal transmission costs, reported separately and outside the pool and headline, + (b) transmission upgrades deferred. 'single' (the earlier default): firm flexible MW + efficiency MW x cost_kw_yr x avoidable_share, one value for both effects; kept as an option.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "avoided_build_enabled": {
+            "value": true,
+            "unit": "bool",
+            "source": "Setting (split formulation only): include (b), the avoided build. Off = (a) only.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "avoided_build_share": {
+            "low": 0.0,
+            "central": 0.5,
+            "high": 1.0,
+            "unit": "share of the load-driven investment deferral that planning realises",
+            "source": "Documented assumption by scenario: PJM plans regional transmission (RTEP), so the utility can only offer a lower peak for PJM to count. Cautious 0 (PJM does not count distribution-level flexibility as a planning-peak reduction), Central 0.5 (half credited, e.g. firm demand response and flexible connections accepted as load modifiers in the load forecast), Ambitious 1.0 (fully credited). Context, not calibration: PJM 2024 RTEP Window 1 (Board approval Feb 2025: $4.65B regional + $1.27B local, driven by 10-15 GW of data-centre load growth); Duke Nicholas Institute, Rethinking Load Growth (Feb 2025: ~76-126 GW of new load could connect with 0.25-1% curtailment).",
+            "as_of": "2026-11-02",
+            "status": "_VERIFY"
+          },
+          "planning_lag_years": {
+            "low": 5,
+            "central": 7,
+            "high": 10,
+            "unit": "years",
+            "source": "Setting (split formulation only): years between a planning-peak reduction and the transmission investment it defers (load forecast -> RTEP / local plan -> in service). Default 7, range 5-10.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "allocation_effect": {
+            "value": "zonal_share",
+            "unit": "none | zonal_share",
+            "source": "Setting (split formulation only). 'zonal_share': PJM recovers each zone's fixed annual transmission revenue requirement (ATRR, FERC formula rate) by network service peak load share, so a lower peak lowers these customers' share and raises the zonal rate for everyone else in the zone (the cost shifted is reported).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "zone_nspl_mw": {
+            "value": 5908.5,
+            "unit": "MW (zone network service peak load, 2026)",
+            "source": "Derived: PJM, Annual Transmission Revenue Requirements (ATRR) and NITS Rates, as of 1 Jun 2026: PENELEC zone revenue requirement $567,608,844 / NITS rate $96,066.49/MW-yr. One MAIT requirement and peak for the Met-Ed and Penelec zones together",
+            "as_of": "2027-01-01",
+            "status": "derived"
+          },
+          "utility_share_of_zone": {
+            "value": 0.49,
+            "unit": "share of zone network service peak load",
+            "source": "Derived: Penelec 2025 peak 2,895 MW / zone network service peak load 5,908 MW. Transmission owner: MAIT, a FirstEnergy transmission affiliate regulated by FERC, whose one revenue requirement covers the Met-Ed and Penelec zones. Customers who take on the shifted cost: Met-Ed and the other users of the two zones.",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "load_driven_share": {
+            "low": 0.0,
+            "central": 0.0,
+            "high": 0.0,
+            "unit": "share of planned transmission investment that is load-driven",
+            "source": "Assumption: zero at every level. Penelec's peak is forecast flat or falling without large loads, so load growth in the transmission plan comes from elsewhere, and flexibility here does not avoid it. No split of the plan by driver was located.",
+            "as_of": "2027-01-01",
+            "status": "_VERIFY"
+          },
+          "allocation_in_headline": {
+            "value": false,
+            "unit": "bool",
+            "source": "Setting (off by default, for comparison): include (a), the lower share of zonal transmission costs, on the bill and in headline customer savings. It is a cost shift to other customers in the zone, not a saving, so by default it is reported separately and never enters the shared-savings pool (the utility earns nothing on it), whatever this setting.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          }
+        }
+      },
+      "losses": {
+        "enabled": true,
+        "label": "Avoided distribution losses: marginal losses avoided by efficiency and peak reduction",
+        "_note": "Retail rates already price average losses into every kWh, so the energy value is efficiency GWh x average loss x (marginal multiplier - 1) at the supply rate. Capacity is priced at the meter, so peak losses are firm flexible + efficiency peak MW x average loss x peak multiplier at the capacity price.",
+        "params": {
+          "avg_loss_pct": {
+            "value": 0.0605,
+            "unit": "average distribution (or T&D) energy losses, share of energy",
+            "source": "Derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), 2025 losses / (sales + losses) = 1,021,144 / (15,868,249 + 1,021,144) MWh = 6.05% (transmission and distribution; no distribution-only figure located)",
+            "as_of": "2027-01-01",
+            "status": "derived"
+          },
+          "marginal_mult_energy": {
+            "low": 1.0,
+            "central": 1.5,
+            "high": 2.0,
+            "unit": "marginal / average losses, energy",
+            "source": "Lazar & Baldwin, Valuing the Contribution of Energy Efficiency to Avoided Marginal Line Losses and Reserve Requirements, RAP (Aug 2011), and Lazar, ACEEE 2011 slides: marginal resistive losses are 2x average resistive losses each hour; with ~25% no-load losses, avoided marginal energy losses are about 1.5x system-average losses; on-peak marginal losses about 3x average losses (resistive losses can be ~4x as great at the summer afternoon peak). Low 1.0 = no value above average losses; high 2.0 = all losses resistive",
+            "as_of": "2026-10-31",
+            "status": "derived"
+          },
+          "marginal_mult_peak": {
+            "low": 2.0,
+            "central": 3.0,
+            "high": 4.0,
+            "unit": "marginal / average losses at the system peak",
+            "source": "Lazar & Baldwin, Valuing the Contribution of Energy Efficiency to Avoided Marginal Line Losses and Reserve Requirements, RAP (Aug 2011), and Lazar, ACEEE 2011 slides: marginal resistive losses are 2x average resistive losses each hour; with ~25% no-load losses, avoided marginal energy losses are about 1.5x system-average losses; on-peak marginal losses about 3x average losses (resistive losses can be ~4x as great at the summer afternoon peak). Low 2.0 (resistive rule at any hour), central 3.0 (on-peak), high 4.0",
+            "as_of": "2026-10-31",
+            "status": "derived"
+          },
+          "in_pool": {
+            "value": true,
+            "unit": "value counted in the shared-savings pool",
+            "source": "Model setting",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          }
+        }
+      },
+      "objective": {
+        "enabled": true,
+        "label": "Additional savings objective",
+        "_note": "Savings the utility commits to find by means the model does not specify, measured against this run's BAU (published-plan by default), net of cost to achieve. Additional to the other layers by assumption: the model cannot test for overlap. Default 0%, so results are unchanged. engine.layers.project_layers().",
+        "params": {
+          "objective_pct": {
+            "low": 0.0,
+            "central": 0.0,
+            "high": 0.1,
+            "unit": "share of the objective base",
+            "source": "Setting: savings objective as a share of the base, reached after the ramp. Default 0% (off); tornado low 0% / high 10%. Scenarios may set it through levels ('objective.objective_pct').",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "objective_base": {
+            "value": "dist_revenue_requirement",
+            "unit": "'dist_opex' | 'capex_plan' | 'dist_revenue_requirement'",
+            "source": "Setting: what the objective is a share of. 'dist_revenue_requirement' (default) and 'dist_opex' reduce the shared-savings distribution revenue requirement (other O&M) directly; 'capex_plan' reduces shared-savings distribution capex, so the reduction flows through rate base, depreciation, property tax and return, as deferral does.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "objective_start_year": {
+            "value": 2027,
+            "unit": "year",
+            "source": "Setting: first year the objective applies.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "objective_ramp_years": {
+            "value": 3,
+            "unit": "years",
+            "source": "Setting: years over which the objective ramps linearly to its full level.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "objective_persistence": {
+            "value": "persistent",
+            "unit": "'persistent' or years",
+            "source": "Setting: 'persistent' keeps the full level once reached; a number of years fades it linearly to zero over that period after the ramp.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "objective_cost_to_achieve_pct": {
+            "value": 0.2,
+            "unit": "share of gross savings",
+            "source": "Setting: cost of achieving the savings (programmes, process change, staff, systems), as a share of gross savings, netted off before the savings reach the pool; expensed when the base is capex_plan.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          }
+        }
+      },
+      "mechanism": {
+        "enabled": true,
+        "label": "Shared savings mechanism and earnings opportunity",
+        "params": {
+          "utility_share": {
+            "low": 0.4,
+            "central": 0.3,
+            "high": 0.1,
+            "unit": "share of savings pool (shared savings earnings)",
+            "source": "notebooks/GridDividend_Pennsylvania.ipynb Section 1 UTILITY_SAVINGS_SHARE 0.30; guidance range 0.10-0.40 (low = larger utility share)",
+            "as_of": "2026-10-31",
+            "status": "derived"
+          },
+          "pool_basis": {
+            "value": "revenue_requirement",
+            "unit": "'revenue_requirement' (the only basis in the layered model)",
+            "source": "Setting. 'revenue_requirement' = reduction in distribution RR + program surcharges + capacity cost vs BAU, plus value streams in the pool (EE energy-purchase savings go wholly to customers). The v1.0-style 'capex' basis was removed from the layered model (it gave customers the capacity and value streams about 1.7 times over).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "fast_start": {
+            "value": false,
+            "unit": "true | false",
+            "source": "Setting (fast start): true makes 2027 the first savings year (programs as core business, flexible MW and efficiency, value streams, plan right-sizing) instead of programs.transition_year. Default off.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "near_term_ramp_capacity": {
+            "value": null,
+            "unit": "{year: fraction} for 2026-2030, or null",
+            "source": "Setting: near-term ramp of the capacity credit (fraction of the credit in each listed year, 2026-2030); null = full credit from the first savings year. Lets capacity be brought forward or held back independently.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "near_term_ramp_programs_mw": {
+            "value": null,
+            "unit": "{year: fraction} for 2026-2030, or null",
+            "source": "Setting: near-term programs MW, as the fraction of the way from today's MW to the 2035 target in each listed year (2026-2030), still subject to the ramp limit; null = the linear target path.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "near_term_ramp_addressable": {
+            "value": null,
+            "unit": "{year: fraction} for 2026-2030, or null",
+            "source": "Setting: near-term ramp of the published plan's addressable shares (replaces the addressable_ramp_years ramp, and scales the growth cap, in each listed year 2026-2030); null = the default ramp.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "advance_enabled": {
+            "value": false,
+            "unit": "true | false",
+            "source": "Setting (customer dividend advance): true pays customers a level annual bill credit from advance_start_year, financed as a balance and recovered from the savings pool before sharing. Default off.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "advance_start_year": {
+            "value": 2027,
+            "unit": "year",
+            "source": "Setting: first year of the advance credit.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "advance_sizing_fraction": {
+            "value": 0.5,
+            "unit": "fraction",
+            "source": "Setting: the advance as a fraction of the sizing scenario's recoverable savings, PV at the financing rate (advance_sizing_basis 'recoverable', default 0.5), or of the NPV at 3% of its customer savings ('customer_savings' basis, the earlier sizing).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "advance_sizing_scenario": {
+            "value": "Cautious",
+            "unit": "'Cautious' | 'Central'",
+            "source": "Setting: the scenario whose customer-savings NPV sizes the advance. Default Cautious.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "advance_credit_years": {
+            "value": 5,
+            "unit": "years",
+            "source": "Setting: years over which the level credit is paid (the model's choice; not specified in the request).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "advance_financing": {
+            "value": "securitized",
+            "unit": "'securitized' | 'utility_regulatory_asset'",
+            "source": "Setting: securitized (default) = the balance accrues at advance_securitized_rate (4%), interest paid to bondholders; utility_regulatory_asset = it accrues at the utility's after-tax WACC and that return is the utility's, reported separately from shared savings earnings.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "advance_securitized_rate": {
+            "value": 0.04,
+            "unit": "per year",
+            "source": "Setting: financing rate when the advance is securitized.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "advance_cap": {
+            "value": true,
+            "unit": "true | false",
+            "source": "Setting: recoveries are limited so that customers' net saving in any year (all customers, system level) is never negative: no year's shared-savings bill exceeds BAU because of the advance.",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "advance_recovery_source": {
+            "value": "bill_savings",
+            "unit": "'bill_savings' | 'pool'",
+            "source": "Setting: bill_savings (default) = recovered through a rider that withholds a share of each year's total customer saving compared with BAU (efficiency energy and value streams included, after shared savings earnings); pool = recovered from the positive savings pool before sharing (the earlier behaviour, which also reduces shared savings earnings).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "advance_sizing_basis": {
+            "value": "recoverable",
+            "unit": "'recoverable' | 'customer_savings'",
+            "source": "Setting: recoverable (default) = size the advance on the sizing scenario's recoverable savings (the recovery base: positive customer saving for bill_savings, positive pool for pool), PV at the financing rate; customer_savings = NPV at 3% of the sizing scenario's customer savings (the earlier sizing, which the pool cannot repay).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "customer_allocation": {
+            "value": "by_sales",
+            "unit": "'by_sales' | 'per_customer' | 'custom'",
+            "source": "Setting: how the customers' share of the shared savings pool is split between residential and non-residential customers. Costs follow the benefits they buy; only savings are reallocated: the network (distribution) revenue-requirement reduction net of shared savings earnings, in years it is positive, goes to residential customers at the option's share. Program costs (flexible and efficiency spend, including capitalised amortisation and return), supply, capacity, transmission, losses and efficiency energy savings, and any year's negative network remainder, stay allocated by sales. 'by_sales' (default, the earlier method): residential share of sales (residential_sales_share, EIA-861). 'per_customer': equal per customer, by the class customer counts below. 'custom': custom_residential_share. The setting drives the engine's residential bill (an allocation adjustment line in the delivery rider category), headlines and the dividend advance's bill cap (METHODOLOGY 3.10b).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "custom_residential_share": {
+            "value": 0.5,
+            "unit": "share (0-1)",
+            "source": "Setting: residential share of the pool's customer share under customer_allocation 'custom' (export allocation_sweep uses 0.5).",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          },
+          "residential_customers": {
+            "value": 497375,
+            "unit": "customers",
+            "source": "EIA Form 861, 2023 (PUDL core_eia861__yearly_sales), Pennsylvania, bundled + delivery-only rows (the last year with district figures): residential",
+            "as_of": "2027-01-01",
+            "status": "sourced"
+          },
+          "nonresidential_customers": {
+            "value": 86950,
+            "unit": "customers",
+            "source": "EIA Form 861, 2023 (PUDL core_eia861__yearly_sales), Pennsylvania, bundled + delivery-only rows (the last year with district figures): commercial, industrial and transportation",
+            "as_of": "2027-01-01",
+            "status": "derived"
+          }
+        }
+      },
+      "roe": {
+        "enabled": true,
+        "label": "ROE: allowed return on equity in the shared-savings case relative to BAU (separate lever)",
+        "_note": "Applies from the transition year to the wires rate base and the program regulatory asset. Outside the shared-savings pool, so it changes the equity return, not shared savings earnings. Central 0: the reform rewards through shared savings earnings with the allowed ROE unchanged.",
+        "params": {
+          "roe_delta": {
+            "low": -0.006,
+            "central": 0.0,
+            "high": 0.006,
+            "unit": "change in allowed ROE, shared savings vs BAU (0.006 = 60 basis points)",
+            "source": "Illinois CEJA performance-based ratemaking: performance metrics may move the allowed ROE by +/- 20 to 60 basis points, symmetrical (Ameren, Illinois Energy Legislation slides, 13 Sep 2021); Ameren Illinois electric multi-year rate plan (ICC order Dec 2023): seven metrics, +/- 24 basis points in total. Low / high = the CEJA maximum penalty / incentive; central 0 (no ROE change)",
+            "as_of": "2026-10-31",
+            "status": "derived"
+          },
+          "roe_in_pool": {
+            "value": false,
+            "unit": "count the ROE change inside the shared-savings pool (false keeps it a separate lever)",
+            "source": "Model setting",
+            "as_of": "2026-12-27",
+            "status": "setting"
+          }
+        }
+      }
+    },
+    "network": {
+      "label": "Network: existing headroom, planning limit, constrained sub-band, reinforcement, flexibility targeting",
+      "_note": "Every headroom input. Set at three levels, highest wins: notebook NETWORK_OVERRIDES (Section 13) > scenarios[name]['network'] (value or low/central/high level) > these values. Dominion PUR-2026-00164 proxy throughout (_VERIFY) until this utility's feeder-loading data is found. Constrained sub-band on in every scenario.",
+      "params": {
+        "band_mode": {
+          "value": "explicit",
+          "unit": "'explicit' = the bands list; 'generated' = n_bands equal-capacity bands from mean_utilisation and utilisation_spread",
+          "source": "Model setting",
+          "as_of": "2026-12-27",
+          "status": "setting"
+        },
+        "bands": {
+          "value": [
+            {
+              "name": "Most loaded",
+              "capacity_share": 0.2,
+              "loading": 1.0
+            },
+            {
+              "name": "High",
+              "capacity_share": 0.2,
+              "loading": 0.88
+            },
+            {
+              "name": "Middle",
+              "capacity_share": 0.2,
+              "loading": 0.78
+            },
+            {
+              "name": "Low",
+              "capacity_share": 0.2,
+              "loading": 0.7
+            },
+            {
+              "name": "Least loaded",
+              "capacity_share": 0.2,
+              "loading": 0.63
+            }
+          ],
+          "unit": "bands of substation loading, most to least loaded: share of firm capacity, starting loading (network peak / firm capacity); growth_share and flex_share optional (default pro rata to load)",
+          "source": "Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3: substation-transformer zones at their own local peak average 79.8% planning utilisation (78.3% general; capacity net of a 0.70 x largest-transformer N-1 reserve); 82 of ~1,900 feeders (4.3%) exceed 100% planning utilisation (load / (0.80 x rating - contract reserves)), the filing's definition of a constrained feeder. No published utility-wide loading distribution found: Pepco publishes hosting-capacity maps; no aggregate loading distribution found in Maryland PSC filings (COMAR 20.50.15 text not located); Dominion's measured distribution (the only US utility-wide figure found) is used as a proxy. Replace with utility data.",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "n_bands": {
+          "value": 5,
+          "unit": "number of bands (generated mode)",
+          "source": "Same count as the explicit bands (quintiles of firm capacity)",
+          "as_of": "2026-10-31",
+          "status": "derived"
+        },
+        "mean_utilisation": {
+          "low": 0.7,
+          "central": null,
+          "high": 0.9,
+          "unit": "capacity-weighted mean starting planning utilisation (network peak / planning capacity); null = bands as given (79.8%). Set a number to shift every band by one amount to that mean, each capped at 1.0 (load above the planning limit goes in the sub-band); generated mode uses it as the centre (null = the explicit bands' mean)",
+          "source": "Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3, Metric (i): substation-transformer zones at their own local peak average 79.8% planning utilisation (78.3% general utilisation) Dominion value used as a proxy until this utility's own feeder data is found. Range for the tornado: every loading band shifted to a mean of 70% / 90%, about 10 points either side of Dominion's 79.8%. An assumption.",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "utilisation_spread": {
+          "value": 0.37,
+          "unit": "most minus least loaded band (generated mode; linear spread)",
+          "source": "Derived from the explicit bands (1.00 - 0.63); the filing reports only the mean and the count of feeders above 100%, so the shape is assumed Dominion value used as a proxy until this utility's own feeder data is found.",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "planning_limit_factor": {
+          "value": 0.8,
+          "unit": "planning capacity / feeder rating (planning utilisation = load / (factor x rating - contract reserves))",
+          "source": "Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Metric (iv): planning utilisation = (SCADA net load + DER generation + flexibility) / (0.80 x applicable feeder rating - contract reserves); the 0.80 factor reserves 20% of the rating for contingencies and distribution-automation transfers (not applied to data-centre, industrial or grouped single-customer feeders) Dominion value used as a proxy until this utility's own feeder data is found.",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "operating_limit": {
+          "value": null,
+          "unit": "operating limit as a multiple of planning capacity; null = 1 / planning_limit_factor (1.25 at 0.80). Existing load is served up to it",
+          "source": "Derived: the full feeder rating relative to 0.80 x rating (contract reserves ignored) Dominion value used as a proxy until this utility's own feeder data is found.",
+          "as_of": "2026-10-31",
+          "status": "derived"
+        },
+        "subband_enabled": {
+          "value": true,
+          "unit": "per-utility switch: carve a constrained sub-band (load above the planning limit) out of the most loaded bands; on in every scenario (a scenario's network values or NETWORK_OVERRIDES can switch it off)",
+          "source": "Model setting",
+          "as_of": "2026-12-27",
+          "status": "setting"
+        },
+        "subband_load_share": {
+          "value": 0.043,
+          "unit": "share of network load in the constrained sub-band",
+          "source": "Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Metric (iv): 82 of ~1,900 feeders (4.3%) exceed 100% planning utilisation at their local peak. Feeder share used as a proxy for load share Dominion value used as a proxy until this utility's own feeder data is found.",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "subband_utilisation": {
+          "value": 1.125,
+          "unit": "starting planning utilisation of the constrained sub-band",
+          "source": "Midpoint of the planning limit (1.00) and the operating limit (1.25); the filing gives only the count of feeders above 100%, not their loading Dominion value used as a proxy until this utility's own feeder data is found.",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "upgrade_delay_ordinary_years": {
+          "low": 0.5,
+          "central": 1.5,
+          "high": 3.0,
+          "unit": "Upgrade Delay for Interconnection, ordinary new load (EVs, heat pumps, small business) in constrained areas: years from request to connection (fractional years split between the two whole years)",
+          "source": "No Pennsylvania utility timeline found; Pepco Maryland values kept: Maryland PSC, Electric System Planning report under PUA s. 7-802 (Dec 2025) describes PHI's 10-year feeder/substation forecasts and new-business short-term forecasts but no connection times. Con Edison guide used as proxy. Con Edison, E-Mobility Interconnection Guide: New & Upgraded Electric Service Overview (coned.com, rev. 30 Apr 2026): project timeline from service determination to energization, including any upstream utility modifications and transformer or feeder reinforcement: <300 kW overhead / <500 kW underground 4-6 months; 300-2,000 kW 12-18 months; 500-5,000 kW network and 2,000-10,000 kW 24-36 months; >8,000 kW high-tension 36+ months. Low 0.5 / central 1.5 / high 3.0 yr",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "upgrade_delay_large_years": {
+          "low": 2.0,
+          "central": 3.0,
+          "high": 6.0,
+          "unit": "Upgrade Delay for Interconnection, large loads (data centres on the distribution system, fleet hubs) in constrained areas: years from request to connection",
+          "source": "No Pennsylvania utility timeline found; Pepco Maryland values kept: Maryland PSC, Electric System Planning report under PUA s. 7-802 (Dec 2025) describes PHI's 10-year feeder/substation forecasts and new-business short-term forecasts but no connection times. Con Edison guide used as proxy. Large loads: Con Edison guide low 2.0 yr (24 months), central 3.0 yr (36+ months, >8 MW); high 6.0 yr from Dominion Energy Virginia, Application for approval of large-load connection queue process standards, SCC Case No. PUR-2026-00011 (filed 2 Feb 2026), para. 5-6: ~25,000 MW of large-load delivery-point requests (>= ~100 MW, data centres) assigned projected connection dates through 31 Dec 2031; a further ~45,000 MW batched and still being studied; ~10 new requests (2,000-3,000 MW) a month",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "backlog_clearance_pct": {
+          "low": 0.06,
+          "central": 0.2,
+          "high": 0.33,
+          "unit": "share of the outstanding constrained backlog (existing load above the planning limit) the utility clears per year, in service the following year; replaces clearing as soon as lead time and build rate allow",
+          "source": "No utility publishes a clearance rate for constrained feeders. Low 6%/yr: Dominion Energy Virginia, Application for approval of large-load connection queue process standards, SCC Case No. PUR-2026-00011 (filed 2 Feb 2026), para. 5-6: ~25,000 MW of large-load delivery-point requests (>= ~100 MW, data centres) assigned projected connection dates through 31 Dec 2031; a further ~45,000 MW batched and still being studied; ~10 new requests (2,000-3,000 MW) a month - about 25 of 70 GW given dates over the ~6 years to 2031, ~6% of the backlog a year (large loads, transmission). Central 20%/yr (backlog cleared in about 5 years) is an assumption between that and high 33%/yr (cleared within the 3-year central reinforcement lead time, close to the earlier model assumption)",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "constrained_build_priority": {
+          "value": true,
+          "unit": "constrained areas get build-rate priority: their upgrades are not capped by max_build_pct (false = backlog clearance and new-load upgrades together capped at max_build_pct of the band capacity per year)",
+          "source": "Model setting (overloaded feeders are relieved first for reliability)",
+          "as_of": "2026-12-27",
+          "status": "setting"
+        },
+        "planning_headroom": {
+          "low": 0.05,
+          "central": 0.1,
+          "high": 0.15,
+          "unit": "firm network capacity above network peak, share",
+          "source": "No published system-wide figure. Con Edison publishes feeder hosting/load-capacity maps (coned.com/en/business-partners/hosting-capacity); Pepco must file feeder-level constraint data under COMAR 20.50.15. Neither is aggregated to a system headroom %.",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "reinforcement_lead_years": {
+          "low": 2,
+          "central": 3,
+          "high": 5,
+          "unit": "years from order to in service",
+          "source": "Assumption: distribution feeder and substation reinforcement typically takes 2-5 years",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "max_build_pct": {
+          "low": 0.02,
+          "central": 0.035,
+          "high": 0.05,
+          "unit": "maximum reinforcement ordered per year, share of capacity",
+          "source": "Assumption (supply chain, outages, crews)",
+          "as_of": "2026-10-31",
+          "status": "_VERIFY"
+        },
+        "seed_pipeline": {
+          "value": "derived",
+          "unit": "projects under way at 2026: 'derived' = the next lead-time years of network growth with planning headroom, allocated to bands by growth share (keeps the 2026 growth / asset-condition capex split independent of the bands); 'none'; or [{year, mw}]",
+          "source": "Model calibration; no utility publishes its in-flight distribution capacity pipeline in MW",
+          "as_of": "2026-10-31",
+          "status": "derived"
+        },
+        "constrained_loading": {
+          "value": 1.0,
+          "unit": "loading above which a band counts as constrained",
+          "source": "Dominion Energy Virginia, Grid Utilization Metrics Proposal, SCC Case No. PUR-2026-00164 (filed 15 Oct 2026), Section 4.3: substation-transformer zones at their own local peak average 79.8% planning utilisation (78.3% general; capacity net of a 0.70 x largest-transformer N-1 reserve); 82 of ~1,900 feeders (4.3%) exceed 100% planning utilisation (load / (0.80 x rating - contract reserves)), the filing's definition of a constrained feeder (constrained = above 100% planning utilisation)",
+          "as_of": "2026-10-31",
+          "status": "sourced"
+        },
+        "flex_targeting_enabled": {
+          "value": false,
+          "unit": "site flexible headroom first in bands above their planning limit; false = pro rata (flex_share)",
+          "source": "Model setting (policy lever: locational targeting of flexibility)",
+          "as_of": "2026-12-27",
+          "status": "setting"
+        },
+        "flex_targeting_share": {
+          "value": 1.0,
+          "unit": "maximum share of flexible headroom sited in bands above their planning limit when targeting is on (never more than the load above the limit); 1.0 = those bands first",
+          "source": "Model setting (policy lever)",
+          "as_of": "2026-12-27",
+          "status": "setting"
+        }
+      }
+    },
+    "bau_plan": {
+      "label": "Published-plan BAU",
+      "_note": "BAU distribution capex from the utility's published capital plan, split by category, with addressable shares; transmission from its own plan where it is a separate bill line. engine.layers.plan_paths().",
+      "params": {
+        "basis": {
+          "value": "published_plan",
+          "unit": "'published_plan' | 'model'",
+          "source": "Setting. 'published_plan': BAU distribution capex follows the utility's published capital plan, and the network model estimates how much of the plan's growth-driven spending flexibility could defer. 'model': BAU capex generated by the network model (reinforcement for load growth + asset-condition capex), the basis before this change.",
+          "as_of": "2026-10-31",
+          "status": "setting"
+        },
+        "plan_years": {
+          "value": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030
+          ],
+          "unit": "years",
+          "source": "Years covered by the published plan (see plan_dist_capex_m).",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "plan_dist_capex_m": {
+          "value": [
+            355.0,
+            481.4,
+            530.9,
+            390.2,
+            390.2
+          ],
+          "unit": "$M nominal per year (distribution)",
+          "source": "Derived: FirstEnergy FactBook, Q4 2025 (17 Feb 2026), slide 26, Pennsylvania distribution capital $1,110M / $1,505M / $1,660M / $1,220M / $1,220M (2026-2030) x the district share 0.3198 (shared/firstenergy_pa/company.json). The plan is not published by district.",
+          "as_of": "2027-01-01",
+          "status": "_VERIFY"
+        },
+        "rate_base_reconciliation": {
+          "value": "published_path",
+          "unit": "'published_path' | 'none'",
+          "source": "Setting. published_path: BAU closing distribution rate base equals dist_rate_base_published_m in plan years, through a separate non-cash adjustment (depreciation expense unchanged). After the plan the adjustment stays the same share of plant.",
+          "as_of": "2027-01-01",
+          "status": "setting"
+        },
+        "dist_rate_base_years": {
+          "value": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030
+          ],
+          "unit": "years",
+          "source": "Years of the published distribution rate base path.",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "dist_rate_base_published_m": {
+          "value": [
+            2462.7,
+            2814.5,
+            3230.3,
+            3454.2,
+            3742.1
+          ],
+          "unit": "$M (end of year)",
+          "source": "Derived: FirstEnergy FactBook, Q4 2025 (17 Feb 2026), slide 27, year-end rate base $7.7B / $8.8B / $10.1B / $10.8B / $11.7B (2026-2030) x the district share 0.3198 (shared/firstenergy_pa/company.json).",
+          "as_of": "2027-01-01",
+          "status": "_VERIFY"
+        },
+        "beyond_path": {
+          "value": "taper",
+          "unit": "'continue' | 'taper' | 'policy'",
+          "source": "Setting. Distribution capex beyond the plan horizon: 'continue' = plan CAGR; 'taper' = growth tapers linearly from the plan CAGR to load growth (BAU network peak growth, nominal) by taper_year; 'policy' = nominal network peak growth with electrification at its high level (state electrification and clean energy plans).",
+          "as_of": "2026-10-31",
+          "status": "setting"
+        },
+        "taper_year": {
+          "low": 2032,
+          "central": 2035,
+          "high": 2040,
+          "unit": "year",
+          "source": "Setting: year by which capex growth has tapered to load growth (taper path).",
+          "as_of": "2026-10-31",
+          "status": "setting"
+        },
+        "category_shares": {
+          "low": [
+            0.0,
+            0.5075,
+            0.4925,
+            0.0
+          ],
+          "central": [
+            0.0,
+            0.5075,
+            0.4925,
+            0.0
+          ],
+          "high": [
+            0.2584,
+            0.5304,
+            0.083,
+            0.1282
+          ],
+          "unit": "shares of distribution capex: growth, replacement, grid modernisation / resilience, other",
+          "source": "Derived: FirstEnergy FactBook, Q4 2025 (17 Feb 2026), slide 26: $3.4B infrastructure renewal and $3.3B grid modernisation in 2026-2030, company-wide. The plan has no growth line: new connections sit inside renewal, so the growth share is above zero by an unpublished amount. High: RG&E's split (growth 25.8%), the proxy used for PECO and PPL Electric. Both are reported in docs/utilities/FirstEnergy_PA.md.",
+          "as_of": "2027-01-01",
+          "status": "_VERIFY"
+        },
+        "addressable_growth": {
+          "low": 0.5,
+          "central": 0.8,
+          "high": 1.0,
+          "unit": "share of growth-driven capex",
+          "source": "Setting. Cap on the share of the plan's growth-driven capex that flexibility, efficiency and better planning could defer; the share actually deferred each year is the network model's cumulative reinforcement avoided vs BAU, up to this cap. Central 0.80 = the earlier model's NWS_AVOIDANCE_OF_ELIGIBLE_MATURE (Brattle, Value of Using DERs for Distribution System Services in Ontario, 2026: NWS cost-effective in 95% of feeder scenarios); low 0.5 / high 1.0 bracket it.",
+          "as_of": "2026-10-31",
+          "status": "setting"
+        },
+        "addressable_replacement": {
+          "low": 0.1,
+          "central": 0.2,
+          "high": 0.3,
+          "unit": "share of asset-replacement capex",
+          "source": "Setting: share of asset-replacement capex right-sized when assets are replaced (smaller transformers, cables and substation equipment where flexibility and efficiency lower the load the replacement must serve). Range 10% / 20% / 30% as specified for the sensitivity; no utility publishes a right-sizing share.",
+          "as_of": "2026-10-31",
+          "status": "setting"
+        },
+        "addressable_gridmod": {
+          "low": 0.0,
+          "central": 0.05,
+          "high": 0.1,
+          "unit": "share of grid modernisation / resilience capex",
+          "source": "Setting: share of grid modernisation and resilience capex that better planning could avoid or right-size (most of it is reliability-driven and stays). 0% / 5% / 10%.",
+          "as_of": "2026-10-31",
+          "status": "setting"
+        },
+        "addressable_other": {
+          "value": 0.0,
+          "unit": "share of other capex",
+          "source": "Setting: other capex (public works relocations, environmental, compliance, safety) is not addressable.",
+          "as_of": "2026-10-31",
+          "status": "setting"
+        },
+        "addressable_ramp_years": {
+          "value": 5,
+          "unit": "years",
+          "source": "Setting: years from the transition year over which right-sizing of replacement, grid modernisation and other capex ramps in (programmes and planning practice take time to reach full effect).",
+          "as_of": "2026-10-31",
+          "status": "setting"
+        },
+        "transmission_plan_years": {
+          "value": [
+            2025,
+            2026,
+            2027,
+            2028,
+            2029,
+            2030
+          ],
+          "unit": "years",
+          "source": "Years of the transmission rate base path.",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "transmission_plan_rate_base_m": {
+          "value": [
+            2925.7,
+            3457.6,
+            4096.4,
+            4751.8,
+            5243.4,
+            6390.4
+          ],
+          "unit": "$M (average of year)",
+          "source": "MAIT FERC formula-rate projections: rate base $2,925.7M (2025), $3,457.6M (2026), $4,096.4M (2027). 2028-2030 derived: growth of MAIT's FirstEnergy-owned rate base in the FactBook, slide 38 ($2.5B in 2027 to $2.9B / $3.2B / $3.9B). One path for the Met-Ed and Penelec zones.",
+          "as_of": "2027-01-01",
+          "status": "derived"
+        },
+        "link_growth_to_load": {
+          "value": false,
+          "unit": "true | false",
+          "source": "Setting: off under the model's rule (METHODOLOGY 3.3a): the link is off when the plan's core load growth is below 0.25% a year in absolute terms, or negative. Penelec's is -0.05%. The plan is kept as published, so the state-policy pace adds no growth capex.",
+          "as_of": "2027-01-01",
+          "status": "setting"
+        },
+        "plan_load_growth": {
+          "value": -0.0005,
+          "unit": "per year (summer peak)",
+          "source": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026): Penelec peak 2,895 MW (2025), -0.05% a year to 2030. Growth-driven deferral is small here.",
+          "as_of": "2027-01-01",
+          "status": "sourced"
+        },
+        "electrification_pace": {
+          "value": "utility_forecast",
+          "unit": "'utility_forecast' | 'state_policy'",
+          "source": "Setting (electrification pace). 'utility_forecast' (central): BAU load is calibrated to the load forecast behind the utility's published plan (plan_load_growth over the plan years) by scaling electrification growth (kept >= 0) and, if needed, lowering baseline growth; the growth-capex scale factor is then 1.0 in the last plan year. 'state_policy': the model's electrification assumptions (notebook ELECTRIFICATION_RAMP, state policy pace), which grow load faster than most utility forecasts.",
+          "as_of": "2026-11-01",
+          "status": "setting"
+        }
+      },
+      "_transmission_plan_note": "Penelec's transmission is owned by an affiliate regulated by FERC. Its path raises the bill in BAU and shared savings alike; none of its earnings are in the utility's figures."
+    },
+    "large_load": {
+      "label": "Large loads outside the core load path",
+      "_note": "Data centres and similar loads. Core sales, peak, efficiency and capacity exclude them (METHODOLOGY 3.2a). Their bills and savings are in no headline figure.",
+      "params": {
+        "mw_start": {
+          "value": 0.0,
+          "unit": "MW energised in 2026",
+          "source": "FirstEnergy has 275 MW contracted in Pennsylvania in 2026 and does not say how much is energised or where (investor presentation, April 2026, slide 13). None is assumed.",
+          "as_of": "2027-01-01",
+          "status": "_VERIFY"
+        },
+        "path_mw_added": {
+          "low": {
+            "2026": 0,
+            "2031": 0
+          },
+          "central": {
+            "2026": 0,
+            "2031": 56.2
+          },
+          "high": {
+            "2026": 0,
+            "2031": 400.8,
+            "2035": 745.5
+          },
+          "unit": "MW added since 2026, by year (linear between years, flat after the last)",
+          "source": "Derived: FirstEnergy investor presentation, April 2026, slide 13, Pennsylvania, MW above the 275 MW contracted for 2026: contracted 495 MW in 2031 (+220, central); plus a pipeline of 1,350 MW in 2031 and 2,700 MW in 2035 (+1,570 and +2,920, high). x 0.2553, the district's share of industrial sales (shared/firstenergy_pa/company.json): no source names sites by district. Years between are interpolated. Low none: the transmission plan stays as published.",
+          "as_of": "2027-01-01",
+          "status": "_VERIFY"
+        },
+        "load_factor": {
+          "value": 0.85,
+          "unit": "share",
+          "source": "Assumption, as for PECO and PPL Electric",
+          "as_of": "2027-01-01",
+          "status": "_VERIFY"
+        },
+        "distribution_connected_share": {
+          "value": 0.0,
+          "unit": "share of large-load MW",
+          "source": "Assumed zero: served at transmission voltage; no split located",
+          "as_of": "2027-01-01",
+          "status": "_VERIFY"
+        },
+        "transmission_cost_treatment": {
+          "value": "shared",
+          "unit": "'shared' | 'cost_causation'",
+          "source": "Setting. shared = today's tariff: large loads take their peak-load share of the whole transmission revenue requirement. cost_causation = large loads also pay for the transmission they cause, and keep their peak-load share of the rest (the rule PPL Electric has proposed: PPL Electric petition for a large-load transmission rider (CPTR), Docket P-2026-3065185, 14 Sep 2026; no FirstEnergy proposal located).",
+          "as_of": "2026-12-27",
+          "status": "setting"
+        },
+        "tx_large_load_capex_share": {
+          "low": 0.25,
+          "central": 0.5,
+          "high": 0.75,
+          "unit": "share of the growth in transmission rate base caused by large loads ('cost_causation', and the 'No data centres' scenario)",
+          "source": "Assumption: 0.50, range 0.25-0.75. No split located for this utility; the shares are illustrative. Not used under shared.",
+          "as_of": "2026-12-27",
+          "status": "_VERIFY"
+        },
+        "added_load_arrival_share": {
+          "value": 1.0,
+          "unit": "share of the added MW that arrives; the transmission plan stays as published",
+          "source": "Setting. 1 = the path as given. The scenario 'Built, but the load doesn't come' uses 0 and 0.5.",
+          "as_of": "2027-01-01",
+          "status": "setting"
+        },
+        "tx_growth_removed_share": {
+          "value": 0.0,
+          "unit": "share of the growth in transmission rate base taken out of the plan",
+          "source": "Setting. 0 = the published plan. The scenario 'No data centres' uses 0.5 (tx_large_load_capex_share, central) with no added load.",
+          "as_of": "2027-01-01",
+          "status": "setting"
+        }
+      }
+    },
+    "capacity_carve_out": {
+      "parents": [
+        {
+          "line": "generation",
+          "share": 1.0
+        }
+      ],
+      "price_usd_per_mw_day": 329.17,
+      "peak_mw": 2895,
+      "residential_share": 0.276,
+      "residential_customers": 497375,
+      "obligation_scaling": 0.9401,
+      "source": "Price: PENELEC zone 2026/27 BRA $329.17/MW-day. Peak and residential share of sales: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026) (2025). Residential customers: EIA-861 2023. Scaling: PJM forecast pool requirement 0.9401 (2028/29 BRA report). Default service prices include PJM capacity for the delivery year. Check: FirstEnergy's exhibit for the November 2025 auctions puts capacity at $31.64/MWh.",
+      "status": "_VERIFY",
+      "method": "Residential capacity obligation per customer = peak_mw x residential_share x obligation_scaling / residential_customers; $/month = obligation (kW) x price ($/kW-day) x 365/12. Assumes the residential share of the obligation equals its share of sales (residential load is peakier, so this likely understates it). The amount is moved out of the parent line(s); the total bill is unchanged.",
+      "as_of": "2027-01-01"
+    },
+    "starting_adjustments": []
+  }
+}

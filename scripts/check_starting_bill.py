@@ -37,6 +37,10 @@ UTILITIES = {  # key -> (json file, notebook holding UTILITY_BILL_PARAMS if not 
     'PECO': ('PECO.json', 'GridDividend_Pennsylvania.ipynb'),
     'PPL': ('PPL.json', 'GridDividend_Pennsylvania.ipynb'),
     'DLC': ('Duquesne_PA.json', 'GridDividend_Pennsylvania.ipynb'),
+    'MetEd': ('MetEd_PA.json', 'GridDividend_Pennsylvania.ipynb'),
+    'Penelec': ('Penelec_PA.json', 'GridDividend_Pennsylvania.ipynb'),
+    'PennPower': ('PennPower_PA.json', 'GridDividend_Pennsylvania.ipynb'),
+    'WestPenn': ('WestPenn_PA.json', 'GridDividend_Pennsylvania.ipynb'),
 }
 CATEGORIES = ('distribution_base', 'distribution_rider', 'program_surcharge', 'supply_energy',
               'capacity', 'transmission', 'taxes_and_fees')

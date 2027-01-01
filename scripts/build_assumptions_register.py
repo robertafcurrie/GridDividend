@@ -25,7 +25,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UTILITIES = OrderedDict([('ConEd', 'ConEd.json'), ('RGE', 'RGE.json'), ('DomVA', 'Dominion_VA.json'),
                          ('PepcoMD', 'Pepco_MD.json'), ('EversourceCT', 'Eversource_CT.json'), ('UI_CT', 'UI_CT.json'),
                          ('PECO', 'PECO.json'), ('PPL', 'PPL.json'),
-                         ('DLC', 'Duquesne_PA.json')])
+                         ('DLC', 'Duquesne_PA.json'),
+                         ('MetEd', 'MetEd_PA.json'),
+                         ('Penelec', 'Penelec_PA.json'),
+                         ('PennPower', 'PennPower_PA.json'),
+                         ('WestPenn', 'WestPenn_PA.json')])
 STATUSES = ('sourced', 'derived', '_VERIFY', 'setting')
 COLUMNS = ['utility', 'section', 'layer', 'input', 'name', 'value', 'low', 'central', 'high', 'unit', 'status',
            'source', 'source_link', 'as_of', 'notes']

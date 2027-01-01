@@ -28,7 +28,11 @@ from . import layers as LY
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOOKBACK_FILES = {'ConEd': 'ConEd', 'RGE': 'RGE', 'DomVA': 'Dominion_VA', 'PepcoMD': 'Pepco_MD',
                   'EversourceCT': 'Eversource_CT', 'UI_CT': 'UI_CT', 'PECO': 'PECO', 'PPL': 'PPL',
-                  'DLC': 'Duquesne_PA'}
+                  'DLC': 'Duquesne_PA',
+                  'MetEd': 'MetEd_PA',
+                  'Penelec': 'Penelec_PA',
+                  'PennPower': 'PennPower_PA',
+                  'WestPenn': 'WestPenn_PA'}
 CAPITAL_CATEGORIES = ('growth', 'replacement', 'grid_modernisation', 'storm_resilience', 'it_other')
 STATUSES = ('sourced', 'derived', '_VERIFY', 'setting')
 BRIDGE_START, BRIDGE_MID, BRIDGE_END = '2021', '2025', '2026'
@@ -38,6 +42,12 @@ def load_lookback(key, root=ROOT):
     """utilities/<utility>_lookback.json for a utility key ('ConEd', 'RGE', 'DomVA', 'PepcoMD', 'EversourceCT', 'UI_CT')."""
     with open(os.path.join(root, 'utilities', f'{LOOKBACK_FILES[key]}_lookback.json')) as f:
         return json.load(f)
+
+
+def mid_year(lb):
+    """The bridge's middle year: 2025, or lb['rr_bridge']['mid_year'] where the last functional accounts are
+    earlier (FirstEnergy Pennsylvania's rate districts: 2023, before the 2024 merger)."""
+    return lb['rr_bridge'].get('mid_year', BRIDGE_MID)
 
 
 def _v(spec):
@@ -133,7 +143,7 @@ def _step_rows(lb):
     (e.g. new revenue and revenue moved from riders). The parts must add up to the step."""
     step, parts = _v(lb['rr_bridge']['step_2026']), lb['rr_bridge'].get('step_2026_parts')
     if not parts:
-        return [('rate_case', f'Approved {BRIDGE_END} rate-case step', step)]
+        return [('rate_case', lb['rr_bridge'].get('step_label', f'Approved {BRIDGE_END} rate-case step'), step)]
     if abs(sum(_v(p) for p in parts) - step) > 1e-6:
         raise ValueError('step_2026_parts must sum to step_2026')
     return [('rate_case', f"Approved {BRIDGE_END} rate-case step: {p['item']}", _v(p)) for p in parts]
@@ -155,7 +165,7 @@ def rr_bridge(lb, utility_json):
     Output: DataFrame (group, item, value_m); the items sum from the 2021 revenue
     requirement to the 2026 one.
     """
-    a, b = functional_year(lb, BRIDGE_START), functional_year(lb, BRIDGE_MID)
+    a, b = functional_year(lb, BRIDGE_START), functional_year(lb, mid_year(lb))
     sh = capital_shares(utility_json)
     d_plant = b['functional_plant'] - a['functional_plant']
     w0 = a['wacc']
@@ -174,9 +184,9 @@ def rr_bridge(lb, utility_json):
              ('om', 'om', b['om'] - a['om']),
              ('taxes', 'taxes_other_than_income', b['taxes_other'] - a['taxes_other']),
              ('taxes', 'income_taxes', b['income_taxes'] - a['income_taxes']),
-             ('subtotal', f'Revenue requirement {BRIDGE_MID} (Form 1 functional basis)', b['rr']),
+             ('subtotal', f'Revenue requirement {mid_year(lb)} (Form 1 functional basis)', b['rr']),
              *_step_rows(lb),
-             ('end', f'Revenue requirement {BRIDGE_END}', b['rr'] + step)]
+             ('end', lb['rr_bridge'].get('end_label', f'Revenue requirement {BRIDGE_END}'), b['rr'] + step)]
     return pd.DataFrame(rows, columns=['group', 'item', 'value_m'])
 
 
@@ -210,7 +220,7 @@ def rr_bridge_grouped(lb, utility_json):
     Start, 2025 subtotal and end equal the detailed bridge (rr_bridge()).
     """
     det = rr_bridge(lb, utility_json)
-    a, b = functional_year(lb, BRIDGE_START), functional_year(lb, BRIDGE_MID)
+    a, b = functional_year(lb, BRIDGE_START), functional_year(lb, mid_year(lb))
     val = lambda item: det.loc[det['item'] == item, 'value_m'].iloc[0]
     rbg = det.loc[det['group'] == 'rate_base_growth', 'value_m'].sum()
     rows = [('start', det['item'].iloc[0], det['value_m'].iloc[0]),
@@ -428,7 +438,8 @@ def lookback_export(key, utility_json, root=ROOT):
     br = rr_bridge(lb, utility_json)
     grp = rr_bridge_grouped(lb, utility_json)
     trend = bill_trend(lb)
-    yrs = {y: functional_year(lb, y) for y in (BRIDGE_START, BRIDGE_MID)}
+    yrs = {y: functional_year(lb, y) for y in (BRIDGE_START, mid_year(lb))}
+    y0, y1 = int(trend.index[0]), int(trend.index[-1])
     num = lambda x: None if x is None or (isinstance(x, float) and pd.isna(x)) else float(x)
     rows = lambda df: [{'group': g, 'item': i, 'value_m': float(v)} for g, i, v in df.itertuples(index=False)]
     out = {
@@ -436,7 +447,7 @@ def lookback_export(key, utility_json, root=ROOT):
         'bill_trend': {'basis': lb['bill']['trend_basis'],
                        'rows': [{'year': int(y), 'total_usd_month': num(r['total']), 'delivery_usd_month': num(r['delivery']),
                                  'supply_usd_month': num(r['supply'])} for y, r in trend.iterrows()],
-                       'change_2021_2025_usd_month': {c: num(trend.loc[2025, c] - trend.loc[2021, c]) if trend[c].notna().all() else None
+                       f'change_{y0}_{y1}_usd_month': {c: num(trend.loc[y1, c] - trend.loc[y0, c]) if trend[c].notna().all() else None
                                                       for c in ('total', 'delivery', 'supply')},
                        'eia_series': lb['bill']['eia_series']},
         'bill_2026_tariff': {'basis': lb['bill']['2026']['basis'],
@@ -458,6 +469,9 @@ def lookback_export(key, utility_json, root=ROOT):
         'proceedings': lb['proceedings'],
         'asked_granted_totals': {'decided': asked_granted_totals(lb), 'including_temporary': asked_granted_totals(lb, True)},
         'class_allocation': lb['class_allocation']}
+    if 'company_series_file' in lb:            # districts of a merged company: its own series, never joined to the district's
+        with open(os.path.join(root, lb['company_series_file'])) as f:
+            out['company_series'] = json.load(f)['company_series']
     lib = line_item_bridge(lb, utility_json)
     if lib is not None:
         li = lb['bill']['line_items_start']

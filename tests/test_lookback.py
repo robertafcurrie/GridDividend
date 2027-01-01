@@ -20,6 +20,8 @@ from engine import lookback as LB  # noqa: E402
 import export_results as E         # noqa: E402
 
 KEYS = list(LB.LOOKBACK_FILES)
+FE_PA = ('MetEd', 'Penelec', 'PennPower', 'WestPenn')     # district accounts stop in 2023 (merger of 1 January 2024)
+MID = {k: '2023' if k in FE_PA else '2025' for k in KEYS}
 
 
 @pytest.mark.parametrize('key', KEYS)
@@ -31,7 +33,7 @@ def test_bridge_sums_to_change_in_revenue_requirement(key):
     start = br.loc[br['group'] == 'start', 'value_m'].iloc[0]
     mid = br.loc[br['group'] == 'subtotal', 'value_m'].iloc[0]
     end = br.loc[br['group'] == 'end', 'value_m'].iloc[0]
-    a, b = LB.functional_year(lb, '2021'), LB.functional_year(lb, '2025')
+    a, b = LB.functional_year(lb, '2021'), LB.functional_year(lb, MID[key])
     assert start == pytest.approx(a['rr'], rel=1e-12) and mid == pytest.approx(b['rr'], rel=1e-12)
     steps = br[~br['group'].isin(['start', 'subtotal', 'end', 'rate_case'])]['value_m'].sum()
     assert start + steps == pytest.approx(mid, rel=1e-12)
@@ -106,7 +108,8 @@ def test_grouped_bridge_sums_and_matches_detailed(key):
     # cost of capital and rate-base growth carry the detailed rows unchanged
     assert tot['cost_of_capital'] == pytest.approx(det[det['group'] == 'return']['value_m'].sum(), rel=1e-12)
     assert tot['rate_case'] == pytest.approx(lb['rr_bridge']['step_2026']['value'], rel=1e-12)
-    for y in ('2021', '2025'):
+    assert LB.mid_year(lb) == MID[key]
+    for y in ('2021', MID[key]):
         d = LB.functional_year(lb, y)
         # property tax split and O&M normalisation are attributions inside the reported totals
         assert d['plant_property_tax'] + d['non_plant_taxes'] == pytest.approx(d['taxes_other'], rel=1e-12)
@@ -120,18 +123,23 @@ def test_grouped_bridge_sums_and_matches_detailed(key):
 
 @pytest.mark.parametrize('key', KEYS)
 def test_om_normalisation_check(key):
-    """Con Edison's A&G fall is driven by pension and retiree-benefit credits (account 926); the others are not."""
+    """Con Edison's A&G fall is driven by pension and retiree-benefit credits (account 926); so are the 2021
+    accounts of FirstEnergy Pennsylvania's districts; the others are not."""
     lb = LB.load_lookback(key)
     nz = lb['rr_bridge']['om_normalisation']
     f1 = lb['rr_bridge']['form1']
-    a926 = [f1[y]['om_ag_employee_pensions_benefits']['value'] for y in ('2021', '2025')]
-    ag = [f1[y]['om_admin_general']['value'] for y in ('2021', '2025')]
-    ns = [nz['non_service_benefits_electric'][y]['value'] for y in ('2021', '2025')]
+    yrs = ('2021', MID[key])
+    a926 = [f1[y]['om_ag_employee_pensions_benefits']['value'] for y in yrs]
+    ag = [f1[y]['om_admin_general']['value'] for y in yrs]
+    ns = [nz['non_service_benefits_electric'][y]['value'] for y in yrs]
     if key == 'ConEd':
         assert nz['applied'] and a926[1] < 0 < a926[0]
         assert a926[0] - a926[1] > ag[0] - ag[1] > 0       # the 926 swing exceeds the whole A&G fall
         assert ns[1] < 0 < ns[0]
         assert all(nz['non_service_benefits_electric'][y]['status'] == 'derived' for y in ('2021', '2025'))
+    elif key in FE_PA:
+        assert nz['applied'] and a926[0] < 0 and a926[0] < a926[1]
+        assert ns == a926 and all(nz['non_service_benefits_electric'][y]['status'] == 'derived' for y in yrs)
     else:
         assert not nz['applied'] and ns == [0.0, 0.0]
         assert min(a926) >= 0
@@ -141,12 +149,13 @@ def test_om_normalisation_check(key):
 def test_bill_trend_like_for_like(key):
     lb = LB.load_lookback(key)
     t = LB.bill_trend(lb)
-    assert list(t.index) == [2021, 2022, 2023, 2024, 2025]
+    assert list(t.index) == list(range(2021, int(MID[key]) + 1))
     kwh = lb['benchmark_kwh_month']
     for y, d in lb['bill']['eia_series'].items():
         assert t.loc[int(y), 'total'] == pytest.approx(d['bundled_cents_kwh']['value'] * kwh / 100, rel=1e-12)
         # the series is the utility's own state (Virginia for Dominion, Maryland for Pepco, Connecticut)
-        st = {'DomVA': 'VA', 'PepcoMD': 'MD', 'EversourceCT': 'CT', 'UI_CT': 'CT', 'PECO': 'PA', 'PPL': 'PA', 'DLC': 'PA'}.get(key, 'NY')
+        st = {'DomVA': 'VA', 'PepcoMD': 'MD', 'EversourceCT': 'CT', 'UI_CT': 'CT', 'PECO': 'PA', 'PPL': 'PA', 'DLC': 'PA',
+              **dict.fromkeys(FE_PA, 'PA')}.get(key, 'NY')
         assert f' {st} part' in d['bundled_cents_kwh']['source']
     if key == 'DomVA':
         assert t['delivery'].isna().all()
@@ -212,6 +221,7 @@ def test_export_lookback_block(key):
         assert k in lk
     assert 'bill_comparison' not in lk          # the mixed-basis comparison is not presented as a change
     assert ('riders' in lk) == (key == 'DomVA')
+    assert ('company_series' in lk) == (key in FE_PA)
     uj, _ = E.load_utility(key)
     lb = LB.load_lookback(key)
     br, grp = LB.rr_bridge(lb, uj), LB.rr_bridge_grouped(lb, uj)

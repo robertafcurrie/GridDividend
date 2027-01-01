@@ -27,7 +27,11 @@ UTILS = [('ConEd', 'GridDividend_NewYork.ipynb'), ('RGE', 'GridDividend_NewYork.
          ('DomVA', 'GridDividend_Virginia.ipynb'), ('PepcoMD', 'GridDividend_Maryland.ipynb'),
          ('EversourceCT', 'GridDividend_Connecticut.ipynb'), ('UI_CT', 'GridDividend_Connecticut.ipynb'),
          ('PECO', 'GridDividend_Pennsylvania.ipynb'), ('PPL', 'GridDividend_Pennsylvania.ipynb'),
-         ('DLC', 'GridDividend_Pennsylvania.ipynb')]
+         ('DLC', 'GridDividend_Pennsylvania.ipynb'),
+         ('MetEd', 'GridDividend_Pennsylvania.ipynb'),
+         ('Penelec', 'GridDividend_Pennsylvania.ipynb'),
+         ('PennPower', 'GridDividend_Pennsylvania.ipynb'),
+         ('WestPenn', 'GridDividend_Pennsylvania.ipynb')]
 PA = [u for u in UTILS if u[1] == 'GridDividend_Pennsylvania.ipynb']
 FE_PA = ('MetEd', 'Penelec', 'PennPower', 'WestPenn')     # FirstEnergy Pennsylvania's rate districts
 FALLING = ('DLC', 'Penelec', 'WestPenn')                   # core peak forecast falls: no new load waits for an upgrade

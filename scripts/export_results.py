@@ -1,7 +1,7 @@
 """
 Results export for the web explorer.
 
-Writes exports/<utility>.json for the eight utilities: every scenario (Cautious /
+Writes exports/<utility>.json for every utility in UTILITIES: every scenario (Cautious /
 Central / Ambitious) x electrification pace (utility forecast / state policy),
 from the layered model as it stands (no model changes here):
   - yearly 2026-2050: BAU and shared-savings average residential bill by bill
@@ -32,9 +32,8 @@ from the layered model as it stands (no model changes here):
     revenue-requirement bridge, supply-side series, asked against granted, class
     allocation;
   - metadata: source commit, date, dollar basis, pool setting.
-
-    python scripts/export_results.py            # all eight utilities
-    python scripts/export_results.py ConEd      # one utility
+    python scripts/export_results.py                        # everything
+    python scripts/export_results.py ConEd                  # one utility
 
 tests/test_export.py checks that each export's flows balance and its totals
 match the headline figures (system_summary(), bill differences).
@@ -61,12 +60,19 @@ UTILITIES = {'ConEd': 'GridDividend_NewYork.ipynb', 'RGE': 'GridDividend_NewYork
              'DomVA': 'GridDividend_Virginia.ipynb', 'PepcoMD': 'GridDividend_Maryland.ipynb',
              'EversourceCT': 'GridDividend_Connecticut.ipynb', 'UI_CT': 'GridDividend_Connecticut.ipynb',
              'PECO': 'GridDividend_Pennsylvania.ipynb', 'PPL': 'GridDividend_Pennsylvania.ipynb',
-             'DLC': 'GridDividend_Pennsylvania.ipynb'}
+             'DLC': 'GridDividend_Pennsylvania.ipynb',
+             'MetEd': 'GridDividend_Pennsylvania.ipynb',
+             'Penelec': 'GridDividend_Pennsylvania.ipynb',
+             'PennPower': 'GridDividend_Pennsylvania.ipynb',
+             'WestPenn': 'GridDividend_Pennsylvania.ipynb'}
 SETUP = ('# ============================================================\n# SECTION 0: SETUP',
          '# ============================================================\n# SECTION 1: USER-ADJUSTABLE',
          '# ============================================================\n# SECTION 1b: NEAR-TERM',
          'def load_utility(key):')
 YEARS = LY.YEARS
+DISTRICT_NOTE = ('This utility is a rate district of FirstEnergy Pennsylvania Electric Company. District look-back figures stop in '
+                 '2023: the bridge runs 2021 -> 2023, then the rate-case step of 1 January 2025. lookback.company_series holds the '
+                 'merged company for 2024-2025; the two are not joined.')
 WATERFALL_YEARS = (2035, 2050)
 SHARE_SWEEP = (0.20, 0.30, 0.40)                 # utility share of the savings pool (default 0.30)
 OBJECTIVE_SWEEP = (0.0, 0.025, 0.05, 0.10)       # additional savings objective (default 0%)
@@ -533,7 +539,7 @@ def tornado_rows(uj, params):
 def source_commit():
     try:
         h = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-        dirty = bool(subprocess.check_output(['git', 'status', '--porcelain', '--', 'engine', 'utilities', 'scripts'],
+        dirty = bool(subprocess.check_output(['git', 'status', '--porcelain', '--', 'engine', 'utilities', 'scripts', 'shared'],
                                              cwd=ROOT, text=True).strip())
         return h, dirty
     except Exception:
@@ -573,6 +579,8 @@ def build_export(key):
         out['metadata']['large_load_note'] = LARGE_LOAD_NOTE
     if uj0['forward_assumptions']['bau_plan'].get('_transmission_plan_note'):
         out['metadata']['transmission_plan_note'] = uj0['forward_assumptions']['bau_plan']['_transmission_plan_note']
+    if 'company_series' in out['lookback']:
+        out['metadata']['lookback_district_note'] = DISTRICT_NOTE
     for pace in LY.PACES:
         uj = with_pace(uj0, pace)
         out['runs'][pace] = {sc: run_export(uj, params, sc) for sc in LY.SCENARIOS}
