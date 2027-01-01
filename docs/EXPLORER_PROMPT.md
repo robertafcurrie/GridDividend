@@ -55,10 +55,26 @@ The data, per utility file:
 - tornado[pace]: central_saving_usd_month and rows; each row is one input tested
   low and high at Central (low_2035, low_2050, high_2035, high_2050, swing_2050),
   with layer, assumption and type (policy or external).
+- efficiency_at_scale[pace]: what-ifs, not forecasts: max_incremental_pct (the
+  documented potential above BAU; null where none is documented), source,
+  status, and cases[] (scale 1 / 1.5 / 2, cost_scale 1 / 1.5, cap_binds,
+  scale_achieved, efficiency_above_bau_pct_sales_yr, efficiency_2050_gwh,
+  customer_savings_b_undiscounted, customer_savings_b_npv3,
+  shared_savings_earnings_b, monthly_saving_2035, monthly_saving_2050).
+  Label it "What if there were more efficiency?" and show cap_binds.
+- efficiency_income[pace]["0.0" | "0.5" | "1.0"] (share of program cost
+  capitalised; "0.5" is Central): program_cost_b, equity_return_b,
+  share_of_net_saving_b, both_b. Show the return and the share separately.
+- metadata.pool_setting.efficiency_energy_in_pool (true) and
+  metadata.transmission_usage_recovery ("respread"): the two choices behind the
+  headline figures; metadata.efficiency_at_scale_note explains them.
+- metadata.transmission_plan_note (PECO only): show it beside every PECO
+  transmission figure. The line rests on an unconfirmed plan.
 - large_load_scenarios[pace] (Pennsylvania files only; metadata.large_load_note):
   - scenarios: todays_tariff, pay_their_way_25 / _50 / _75, built_no_load,
     built_half_load, no_data_centres. Each has label, transmission_cost_treatment,
-    inputs, yearly (bills by line for both cases, shared_savings_earnings_m,
+    illustrative_share (true where the share is an assumption: say "illustrative"
+    beside the label), inputs, yearly (bills by line for both cases, shared_savings_earnings_m,
     large_load_mw) and headline. Shared savings are Central in all of them;
   - transmission_line_effect_usd_month: the data-centre effect on the household
     transmission line (building, sharing, net) for bau and shared_savings. It is the

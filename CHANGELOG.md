@@ -6,6 +6,45 @@ One entry per commit on `main`, newest first, from the commits pushed on 31 Octo
 
 ---
 
+## 2026-12-30: Efficiency energy in the savings pool, and monthly savings that count only avoided transmission
+
+**Two defaults change for every utility, so published results change.** v1.0 and CORRECTED do not. With both settings at their old values (and PECO's new input left out), all eight exports match 4669a54 in every number.
+
+Central, utility-forecast pace, nominal $. Monthly saving is the average residential bill:
+
+| Utility | Monthly saving 2035 / 2050: before | After change 1 | After both | Customer savings / earnings, $B undiscounted: before | After both |
+|---|---:|---:|---:|---:|---:|
+| Con Edison | 14.64 / 112.09 | 14.64 / 112.09 | 13.94 / 110.72 | 39.73 / 13.82 | 37.48 / 16.06 |
+| RG&E | 11.65 / 48.96 | 11.65 / 48.96 | 10.72 / 47.04 | 4.78 / 1.65 | 4.50 / 1.93 |
+| Dominion VA | 5.63 / 16.05 | 4.24 / 13.49 | 3.44 / 11.97 | 18.90 / 3.95 | 15.99 / 6.85 |
+| Pepco MD | 9.96 / 23.58 | 7.42 / 18.57 | 4.45 / 12.70 | 4.19 / 0.36 | 3.18 / 1.36 |
+| Eversource CT | 6.90 / 19.66 | 4.92 / 16.13 | 3.81 / 14.15 | 4.77 / 0.68 | 3.82 / 1.64 |
+| United Illuminating | 4.10 / 7.80 | 2.24 / 5.12 | 1.25 / 3.41 | 0.67 / 0.00 | 0.47 / 0.20 |
+| PECO | 5.40 / 20.48 | 4.78 / 18.66 | 4.34 / 17.72 | 6.38 / 1.65 | 5.62 / 2.41 |
+| PPL Electric | 7.47 / 21.77 | 5.93 / 18.13 | 4.60 / 15.01 | 6.81 / 0.77 | 5.31 / 2.27 |
+
+Change 1 does not move customer savings or earnings.
+
+**Change 1: `transmission_usage_recovery` is `respread` by default** (METHODOLOGY 3.8b). Most transmission cost is fixed. When usage falls, it is now recovered over the smaller sales, so the monthly saving counts only transmission that is really avoided. New York does not move, because its transmission is inside delivery rates.
+
+**Change 2: efficiency energy is in the savings pool** (`ee_energy_in_pool`, default true; METHODOLOGY 3.9b). The cost of efficiency above BAU was already in the pool and the energy it saves was not. Both are now, so the utility earns a share of the net saving. What the utility gains, customers give up: total value does not change. Efficiency quantities do not change either.
+- United Illuminating now has an earnings opportunity at Central ($0.20B, from nil).
+- At Cautious, UI's residential bill is about 1 cent a month above BAU in 2041–2043.
+- The parked customer dividend advance no longer clears by 2050 at Cautious for Pepco ($156M left) and UI ($34M) at its default settings, because the cap on the residential bill binds.
+
+**Added:**
+- "Efficiency at scale" what-ifs (`efficiency_at_scale()`): 1, 1.5 and 2 times Central's efficiency above BAU, at today's cost and 1.5 times it, capped at the documented potential. The cap binds at 1× for Dominion, 1.44× for RG&E and 1.48× for PPL Electric. No maximum is documented for Pepco.
+- `efficiency_income()`: the utility's return on capitalised efficiency and its share of the saving, separately, at `ee_capitalised` 0, 0.5 and 1.
+- Exports: `efficiency_at_scale`, `efficiency_income` and the two settings in the metadata.
+
+**PECO transmission:** capex after 2029 follows a range ($200M / $640M / $925M a year, 2029 $; `_VERIFY`) instead of a growth rate. The line in 2035 goes from $37.20 to $33.17 a month, and in 2050 from $54.09 to $65.72 (nominal). PECO's savings and earnings do not depend on it. The 2025–2029 series is confirmed as Exelon's labelled figures; no FERC or PJM filing confirms 2027–2029, so the line is marked as resting on an unconfirmed plan.
+
+**Large loads:** the 25, 50 and 75% shares of transmission growth are labelled illustrative everywhere. No net effect on PECO's bill is stated. The monthly saving is now the same in every large-load scenario.
+
+**Corrected:** Pepco's data note gave transmission-range figures from an earlier version.
+
+**Tests:** the pinned and fixture tests select the old settings explicitly. The suite grows from 848 to 889.
+
 ## 2026-12-27: PECO and PPL Electric review fixes (31ae844; exports regenerated in the next commit)
 
 **Effect on results:** none for the six existing utilities. PECO's headline results do not move. PPL Electric's monthly saving rises; its system-wide savings and earnings do not move.

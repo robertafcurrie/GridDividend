@@ -1,6 +1,6 @@
 # PPL Electric: data notes
 
-*Key `PPL`; notebook `GridDividend_Pennsylvania.ipynb`; data `utilities/PPL.json` and `utilities/PPL_lookback.json`. As of 27 December 2026.*
+*Key `PPL`; notebook `GridDividend_Pennsylvania.ipynb`; data `utilities/PPL.json` and `utilities/PPL_lookback.json`. As of 30 December 2026.*
 
 Every input with its value, source and status is in [../ASSUMPTIONS.md](../ASSUMPTIONS.md); the method is in [../METHODOLOGY.md](../METHODOLOGY.md). The rules for all Pennsylvania utilities (ROE proxy, DSIC, Act 129, proposals not in BAU) are in [PECO.md](PECO.md#pennsylvania-context).
 
@@ -43,40 +43,38 @@ Every input with its value, source and status is in [../ASSUMPTIONS.md](../ASSUM
 
 | | Cautious | Central | Ambitious |
 |---|---:|---:|---:|
-| Monthly saving 2035 / 2050 | 3.74 / 10.16 | 7.47 / 21.77 | 12.45 / 37.08 |
-| Customer savings 2026–50, $B undiscounted (NPV 3%) | 3.04 (1.89) | 6.81 (4.20) | 12.66 (7.79) |
-| Shared savings earnings, $B undiscounted | 0.19 | 0.77 | 2.23 |
+| Monthly saving 2035 / 2050 | 2.25 / 6.66 | 4.60 / 15.01 | 8.19 / 27.05 |
+| Customer savings 2026–50, $B undiscounted (NPV 3%) | 2.26 (1.41) | 5.31 (3.26) | 10.42 (6.39) |
+| Shared savings earnings, $B undiscounted | 0.97 | 2.27 | 4.47 |
 
-At the state-policy pace Central is $7.38 / $23.33 a month and $7.59B. The growth link is off, so that pace adds no growth capex and its savings may be understated.
+At the state-policy pace Central is $4.58 / $16.67 a month and $5.97B. The growth link is off, so that pace adds no growth capex and its savings may be understated.
 
 **Where the savings come from** (Central, $B undiscounted nominal, 2026–50):
 
-| Source | Gross value | In the pool | Earnings | To customers |
-|---|---:|---|---:|---:|
-| Delivery (deferred and right-sized capex) | 2.76 | yes | 0.83 | 1.93 |
-| Capacity | 1.91 | yes | 0.57 | 1.33 |
-| Distribution losses | 0.49 | yes | 0.15 | 0.35 |
-| Wholesale energy | 0.08 | yes | 0.03 | 0.06 |
-| Efficiency energy | 5.03 | **no** | 0 | 5.03 |
-| Program costs | −2.69 | yes | −0.81 | −1.88 |
-| **Total** | **7.58** | pool 2.55 | **0.77** | **6.81** |
+| Source | Gross value | Earnings | To customers |
+|---|---:|---:|---:|
+| Delivery (deferred and right-sized capex) | 2.76 | 0.83 | 1.93 |
+| Capacity | 1.91 | 0.57 | 1.33 |
+| Distribution losses | 0.49 | 0.15 | 0.35 |
+| Wholesale energy | 0.08 | 0.03 | 0.06 |
+| Efficiency energy | 5.03 | 1.51 | 3.52 |
+| Program costs | −2.69 | −0.81 | −1.88 |
+| **Total** | **7.58** | **2.27** | **5.31** |
 
-- **Efficiency energy is 74% of customer savings and is outside the pool.** That is the main reason PPL's earnings are 10% of the total net value and PECO's 21%.
-- **Costs work the other way.** The cost of efficiency programs is charged to the pool, while the energy they save is not credited to it. The pool is therefore smaller than the value the programs create.
+- **Efficiency energy is the largest source**, 49% of the gross value. It is in the pool since 30 December 2026, with the program costs that buy it (METHODOLOGY 3.9b). Before, PPL Electric's earnings were $0.77B.
 - **Upgrade Delay avoided is 21 MW-years in every scenario** because that is all there is to avoid. Core network demand grows about 4 MW a year, so only about 0.2 MW a year waits in BAU. Even Cautious flexibility removes the wait from 2028. It is a ceiling, not an error.
 
 **Sensitivities, Central** (apart from the scenarios and the tornado):
 
 | Case | Saving 2035 | Saving 2050 | Customer savings, $B undiscounted (NPV 3%) | Earnings, $B |
 |---|---:|---:|---:|---:|
-| Central | 7.47 | 21.77 | 6.81 (4.20) | 0.77 |
-| Transmission charge back to 3.326¢ from December 2027 | 7.13 | 20.95 | 6.81 (4.20) | 0.77 |
-| High large loads | 7.24 | 21.22 | 6.81 (4.20) | 0.77 |
-| `transmission_usage_recovery` `respread` | 5.93 | 18.13 | 6.81 (4.20) | 0.77 |
-| ROE 7.0% (HB 2224) in both cases | 7.11 | 20.34 | 6.59 (4.07) | 0.67 |
-| Capacity price +5% a year | 7.51 | 22.04 | 6.92 (4.27) | 0.81 |
+| Central | 4.60 | 15.01 | 5.31 (3.26) | 2.27 |
+| ROE 7.0% (HB 2224) in both cases | 4.24 | 13.57 | 5.08 (3.13) | 2.18 |
+| Capacity price +5% a year | 4.64 | 15.28 | 5.41 (3.32) | 2.32 |
+| Settings before 30 December 2026 (METHODOLOGY 3.8b, 3.9b) | 7.47 | 21.77 | 6.81 (4.20) | 0.77 |
 
 - **ROE:** the 2026 revenue requirement is held at the rate-case level, as for PECO.
+- **Transmission charge and large loads.** Returning the charge to 3.326¢ from December 2027, or changing the large-load path, moves the bill in both cases by the same amount. The saving does not move.
 - **Capacity price:** held flat in real terms at Central. That is a judgement: the PPL zone has the strongest load growth in Pennsylvania.
 
 ## Large loads
@@ -85,21 +83,21 @@ At the state-policy pace Central is $7.38 / $23.33 a month and $7.59B. The growt
 - **Contracted MW is not peak load.** Customers commit to about 80% of the contracted amount.
 - **Low is not a world without data centres.** It keeps the published transmission plan and adds no load: the plan is built and the load does not come.
 
-**Scenarios** (Central shared savings; nominal $/month, 1,000 kWh). Customer savings ($6.81B) and earnings ($0.77B) are the same in all of them:
+**Scenarios** (Central shared savings; nominal $/month, 1,000 kWh). Customer savings, earnings and the monthly saving are the same in all of them. **The 25, 50 and 75% shares are illustrative**:
 
-| Scenario | Transmission line 2030 / 2035 | Monthly saving 2035 / 2050 |
-|---|---|---|
-| Today's tariff (Central) | 32.21 / 37.42 | 7.47 / 21.77 |
-| Large loads pay their way, 25% of growth | 29.84 / 33.90 | 7.33 / 21.43 |
-| Large loads pay their way, 50% | 27.47 / 30.38 | 7.18 / 21.09 |
-| Large loads pay their way, 75% | 25.09 / 26.86 | 7.04 / 20.75 |
-| Built, but the load doesn't come: 0% arrives | 60.78 / 76.29 | 9.08 / 25.53 |
-| Built, but the load doesn't come: 50% arrives | 42.11 / 50.21 | 8.00 / 23.01 |
-| No data centres | 51.82 / 61.94 | 8.48 / 24.14 |
+| Scenario | Transmission line 2030 / 2035 |
+|---|---|
+| Today's tariff (Central) | 32.21 / 37.42 |
+| Large loads pay their way, 25% of growth (illustrative) | 29.84 / 33.90 |
+| Large loads pay their way, 50% (illustrative) | 27.47 / 30.38 |
+| Large loads pay their way, 75% (illustrative) | 25.09 / 26.86 |
+| Built, but the load doesn't come: 0% arrives | 60.78 / 76.29 |
+| Built, but the load doesn't come: 50% arrives | 42.11 / 50.21 |
+| No data centres (illustrative) | 51.82 / 61.94 |
 
 - **Large loads pay their way** stands for the transmission rider PPL proposed on 14 September 2026 (Docket P-2026-3065185): large loads pay for what they cause and keep being allocated a share of the overall system (paragraph 73). PPL asked for a decision by June 2027. It is pending, not policy. The share they cause is an assumption (`_VERIFY`).
 - **Built, but the load doesn't come** is an upper bound. The large-load class has collateral, minimum payments and exit fees that would offset part of it, and the model leaves them out.
-- **Data-centre effect on the transmission line.** Building what they cause adds $8.96 a month in 2030; their share of the whole system takes off $28.57; the net is −$19.61. It happens in BAU and shared savings alike, so it is not a shared saving.
+- **Data-centre effect on the transmission line (illustrative, 50% share).** Building what they cause adds $8.96 a month in 2030; their share of the whole system takes off $28.57; the net is −$19.61. It happens in BAU and shared savings alike, so it is not a shared saving.
 - **Check against PPL's figure.** PPL says the transmission part of a residential bill falls about $25 a month ($300 a year) at the full 11.4 GW ramp. On today's rate alone, 11.4 GW would cut the line by about 60%, or $26. The model gives $34 in 2030 with the High path (10.3 GW) and $45 in 2035 at 11.4 GW, because it is measured against a transmission rate base that rises 53% from 2025 to 2030.
 - **Context, not used:** 35.3 GW of advanced-stage requests. PPL submitted 12,764 MW by 2030 to PJM; that figure is the subject of a Consumer Advocate complaint of 2 October 2026.
 
@@ -116,7 +114,7 @@ At the state-policy pace Central is $7.38 / $23.33 a month and $7.59B. The growt
   | Model | 5.7 | 6.4 | 6.8 | 7.2 | 7.7 | 18.1 |
   | Without the adjustment | 5.83 | 6.65 | 7.32 | 7.94 | 8.58 | 20.2 |
 
-  The gap is a non-cash adjustment, with depreciation expense unchanged. After 2030 it stays 10% of plant, which assumes that its causes persist. PPL doesn't break the gap down; deferred taxes are a likely part. Customer savings and earnings do not change. The BAU bill in 2050 is $7 a month lower. The monthly saving in 2050 rises $0.12, because the fixed customer charge is re-spread too.
+  The gap is a non-cash adjustment, with depreciation expense unchanged. After 2030 it stays 10% of plant, which assumes that its causes persist. PPL doesn't break the gap down; deferred taxes are a likely part. Customer savings and earnings do not change. The BAU bill in 2050 is $7 a month lower. The monthly saving in 2050 rises by about $0.12, because the fixed customer charge is re-spread too.
 - **Act 129 Phase V daily load shifting** is BAU: 9.0 / 13.1 / 19.0 / 14.9 / 9.0 MW for 2026–2030. PPL's 180.6 MW plan also counts 167.6 MW from efficiency, which is BAU too. Shared savings counts only what is above both.
 - **Zone:** PPL Electric is 0.942 of the PPL zone (`_VERIFY`). The lower share of zonal transmission cost is $0.61B at Central (undiscounted), reported separately as a cost shift.
 
@@ -130,18 +128,16 @@ At the state-policy pace Central is $7.38 / $23.33 a month and $7.59B. The growt
 
 | Input | Range tested | Change in 2050 saving, $/month |
 |---|---|---:|
-| Supply price growth | low / high | −2.09 / +4.17 |
-| Large-load path | low (none arrives) / high | +3.76 / −0.55 |
-| Transmission growth after the plan | low / high | −0.59 / +1.97 |
+| Supply price growth | low / high | −1.44 / +2.86 |
 | Capex category split | no growth category / Con Edison's split | +0.33 / −1.82 |
 | Distribution revenue (total revenue × share) | ±10% | +1.41 / −1.15 |
 | Program surcharge growth | low / high | −0.55 / +0.97 |
-| Transmission true-up share | none / all | 0 / −0.82 |
 | Constrained sub-band loading | ±10% | −0.12 / −0.74 |
 | Maximum build rate | low / high | +0.61 / −0.73 |
 | Storage cost | low / high | −0.67 / +0.34 |
 | Network loading bands (mean) | 70% / 90% | −0.67 / +0.10 |
 | Planning headroom | low / high | +0.59 / +0.34 |
+| Peak demand | ±10% | +0.54 / −0.51 |
 | Reinforcement lead time | low / high | +0.18 / −0.51 |
 
 Every other `_VERIFY` input moves it by $0.47 or less, including the ROE at ±60 basis points (±$0.28).

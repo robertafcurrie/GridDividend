@@ -440,6 +440,18 @@
         "status": "_VERIFY"
       }
     },
+    "efficiency_potential": {
+      "label": "Efficiency potential (caps the efficiency-at-scale what-ifs; no scenario reads it)",
+      "params": {
+        "max_incremental_pct": {
+          "value": null,
+          "unit": "most first-year savings above BAU, share of sales per year",
+          "source": "None documented. The Maryland Office of People's Counsel (5 May 2023, p. 17) cites the 2022 AEG study only as 'well over 2%' of sales a year statewide, a lower bound and not a maximum. No cap is applied.",
+          "as_of": "2026-12-30",
+          "status": "_VERIFY"
+        }
+      }
+    },
     "layers": {
       "system_needs": {
         "enabled": true,

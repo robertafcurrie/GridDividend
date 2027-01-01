@@ -891,6 +891,7 @@ def render_layered_section(utility_key, utility_json, utility_params):
         f"figures are undiscounted unless marked NPV, which is in 2026 dollars at 3% (and 7% where shown). Savings "
         f"pool: the reduction in what customers pay versus BAU (distribution revenue requirement, program surcharges "
         f"and capacity cost)"
+        + (", plus the energy saved by efficiency above BAU" if mech.get('ee_energy_in_pool', LY.EE_ENERGY_IN_POOL_DEFAULT) else '')
         + (f", plus {', '.join(in_pool[:-1]) + ' and ' + in_pool[-1] if len(in_pool) > 1 else in_pool[0]}"
            if in_pool else '')
         + f"; the utility's share is {mech['utility_share']:.0%} (its shared savings earnings) and customers keep the "

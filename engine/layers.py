@@ -80,9 +80,12 @@ SCENARIOS = ('Cautious', 'Central', 'Ambitious')
 LARGE_LOAD_TX = ('shared', 'cost_causation')
 # How the transmission line recovers fixed cost when efficiency lowers usage (METHODOLOGY 3.8b)
 TRANSMISSION_USAGE_RECOVERY = ('none', 'respread')
-TRANSMISSION_USAGE_RECOVERY_DEFAULT = 'none'
+TRANSMISSION_USAGE_RECOVERY_DEFAULT = 'respread'       # 'none' = the default before 30 Dec 2026
 # Inputs with an engine default that the JSON may leave out; overrides still reach them
-OPTIONAL_INPUTS = {('transmission', 'transmission_usage_recovery')}
+OPTIONAL_INPUTS = {('transmission', 'transmission_usage_recovery'), ('mechanism', 'ee_energy_in_pool')}
+# Energy saved by efficiency above BAU counts in the shared-savings pool, like the cost of the programs that
+# save it (METHODOLOGY 3.9b). False = the behaviour before 30 Dec 2026: cost inside the pool, energy outside
+EE_ENERGY_IN_POOL_DEFAULT = True
 CATEGORIES = ('distribution_base', 'distribution_rider', 'program_surcharge', 'supply_energy',
               'capacity', 'transmission', 'taxes_and_fees')
 DIST_CATS = ('distribution_base', 'distribution_rider')
@@ -848,7 +851,9 @@ def plan_paths(params, a, fa, sysdf, infl):
     transmission bill line follows the plan's transmission rate base per MW of
     system peak (network service rates are revenue over zonal peak) for the plan
     years, then its growth tapers to projection.transmission_growth by
-    `taper_year`.
+    `taper_year`; or, with the optional `transmission_post_plan_capex_m` ($M a year
+    in the last plan year's $, rising with inflation), the rate base is rolled
+    forward from that investment at the model's decay.
     With link_growth_to_load on (central), the growth category in plan years is
     scaled by (model system peak_t / peak_2026 - 1) / ((1 + plan_load_growth)^t - 1),
     floored at 0: more load than the plan assumes means more growth-driven spending,
@@ -914,9 +919,16 @@ def plan_paths(params, a, fa, sysdf, infl):
         gt_end = None
         tx_index = np.ones(len(YEARS))
         base = trb[tyrs.index(2026)] / P[0]
+        post, rb_t = bp.get('transmission_post_plan_capex_m'), None
         for t, y in enumerate(YEARS):
             if y in tyrs:
                 tx_index[t] = (trb[tyrs.index(y)] / P[t]) / base
+                rb_t = trb[tyrs.index(y)]
+            elif post is not None:
+                # a stated level of investment after the plan (last plan year's $, rising with inflation),
+                # rolled into the rate base at the model's decay
+                rb_t = rb_t * (1 - RATE_BASE_DECAY) + post * (1 + infl) ** (y - tyrs[-1])
+                tx_index[t] = (rb_t / P[t]) / base
             elif t > 0:
                 if gt_end is None:
                     gt_end = tx_index[t - 1] / tx_index[t - 2] - 1
@@ -934,7 +946,8 @@ def transmission_plan_capex(a, plan):
     PJM utilities (bau_plan.transmission_plan_rate_base_m): investment = the change in
     the published transmission rate base plus the rate-base decay on the opening
     balance (the model's 3.5% a year), RB_t - RB_{t-1} x (1 - decay), for the plan
-    years; beyond the plan it grows at projection.transmission_growth. New York
+    years; beyond the plan it grows at projection.transmission_growth, or follows the
+    optional bau_plan.transmission_post_plan_capex_m where given. New York
     (transmission recovered in delivery rates, inside the published electric capital
     plan): transmission.tx_capex_share_of_plan x the plan capex path.
     Output: array (zeros where neither is available).
@@ -949,6 +962,8 @@ def transmission_plan_capex(a, plan):
                 i = tyrs.index(y)
                 out[t] = trb[i] - trb[i - 1] * (1 - RATE_BASE_DECAY)
                 last = t
+            elif last is not None and bp.get('transmission_post_plan_capex_m') is not None:
+                out[t] = bp['transmission_post_plan_capex_m'] * (1 + pj['inflation_rate']) ** (y - tyrs[-1])
             elif last is not None:
                 out[t] = out[t - 1] * (1 + pj['transmission_growth'])
     elif tx.get('tx_capex_share_of_plan') is not None and plan is not None:
@@ -1222,6 +1237,8 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
         obl_mult = cap['obligation_factor'] + ((cap.get('secondary_obligation_factor') or 0.0)
                                                * (cap.get('secondary_price_ratio') or 0.0))
         cap_lag = int(cap['auction_lag_years'])
+    ee_pool = mech.get('ee_energy_in_pool')
+    ee_pool = EE_ENERGY_IN_POOL_DEFAULT if ee_pool is None else bool(ee_pool)
     # Value-stream layers (absent in older forward_assumptions = off)
     we, tx, lo, ro = (a.get(k, {}) for k in ('wholesale_energy', 'transmission', 'losses', 'roe'))
     ob = a.get('objective', {})
@@ -1655,7 +1672,9 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
             # delivery rates: customer_allocation reallocates them with the network saving (PJM's
             # stay with the load-following savings, split by sales)
             tx_net = tx_build if (tx_split and not tx_on_lines) else 0.0
-            vpool = (whl * bool(we.get('in_pool', True)) + (tx_build if tx_split else tx_av) * bool(tx.get('in_pool', True))
+            # energy no longer bought because of efficiency above BAU (system_summary()'s value)
+            ee_val = (ee_gwh if active else 0.0) * sup0_kwh * _infl(pj['supply_energy_growth'], t)
+            vpool = (ee_val * ee_pool + whl * bool(we.get('in_pool', True)) + (tx_build if tx_split else tx_av) * bool(tx.get('in_pool', True))
                      + (loss_e + loss_p) * bool(lo.get('in_pool', True)))
             # ── Mechanism ────────────────────────────────────────────────────
             def _bills(adj_val):
@@ -1774,7 +1793,7 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
                         earnings = sh * max(0.0, net)
                         cust = ((pool - vpool - (roe_cost if (roe_cost and not ro.get('roe_in_pool', False)) else 0.0))
                                 + (whl + tx_av + loss_e + loss_p) - earnings
-                                + (ee_gwh if active else 0.0) * sup0_kwh * _infl(pj['supply_energy_growth'], t))
+                                + ee_val)
                         rec_cap = max(0.0, cust + adv_credit) if mech.get('advance_cap', True) else np.inf
                         rec_cap = min(rec_cap, max(0.0, res_room))
                         adv_rec = min(target, max(0.0, cust), due, rec_cap)
@@ -1826,7 +1845,7 @@ def project_layers(utility_json, params, level='central', overrides=None, enable
                 peak_reduction_mw=mw_red, capacity_price_m_per_mw_yr=price, capacity_cost_m=cap_cost,
                 capacity_avoided_m=cap_av, capacity_suppression_m=cap_supp, capacity_obligation_mw=obl_mw,
                 capacity_avoided_price_m_per_mw_yr=price_av,
-                savings_pool_m=pool, shared_savings_earnings_m=earnings,
+                savings_pool_m=pool, shared_savings_earnings_m=earnings, ee_energy_value_m=ee_val,
                 wholesale_value_m=whl, transmission_avoided_m=tx_av, losses_energy_value_m=loss_e,
                 transmission_allocation_m=tx_alloc, transmission_cost_shifted_m=tx_shift,
                 transmission_build_avoided_m=tx_build, transmission_build_other_zone_m=tx_build_oz,
@@ -2422,21 +2441,23 @@ def savings_by_source(run):
       savings pool); earnings (shared savings earnings, split in proportion to the pool
       contribution, as in layer_contributions()); customers (gross_value - earnings). The
       'total' row equals system_summary()'s customer savings and earnings. Program costs are a
-      negative source: they are charged to the pool, including the cost of efficiency whose
-      energy value is outside it.
+      negative source charged to the pool. Efficiency energy is in the pool with
+      mechanism.ee_energy_in_pool (the default), so efficiency earns a share of its net saving.
     """
     b, s, a = run['bau'], run['ss'], run['assumptions']
     t = np.arange(len(s))
     col = lambda c: s[c].values if c in s.columns else np.zeros(len(s))
     ee = s['ee_gwh'].values * supply_rate_kwh(run) * (1 + a['projection']['supply_energy_growth']) ** t
     inp = lambda k: bool(a.get(k, {}).get('in_pool', True))
+    eep = a['mechanism'].get('ee_energy_in_pool')
+    eep = EE_ENERGY_IN_POOL_DEFAULT if eep is None else bool(eep)
     prog = ((b['program_rr_m'] + b['program_bill_cost_m']) - (s['program_rr_m'] + s['program_bill_cost_m'])).values
     src = [('delivery', (b['rr_dist_m'] - s['rr_dist_m']).values, True),
            ('capacity', (b['capacity_cost_m'] - s['capacity_cost_m']).values, True),
            ('transmission upgrades deferred', col('transmission_avoided_m'), inp('transmission')),
            ('distribution losses', col('losses_energy_value_m') + col('losses_peak_value_m'), inp('losses')),
            ('wholesale energy', col('wholesale_value_m'), inp('wholesale_energy')),
-           ('efficiency energy', ee, False),
+           ('efficiency energy', ee, eep),
            ('program costs', prog, True)]
     earn = s['shared_savings_earnings_m'].sum() / 1e3
     pool = sum(v.sum() for _, v, i in src if i) / 1e3
@@ -2451,15 +2472,92 @@ def savings_by_source(run):
     return df
 
 
+EE_SCALES = (1.0, 1.5, 2.0)
+EE_COST_SCALES = (1.0, 1.5)
+
+
+def efficiency_potential(utility_json, params):
+    """
+    The most efficiency above BAU the documented potential allows, share of sales per year.
+
+    Input: forward_assumptions['efficiency_potential'] (max_incremental_pct: spec with value,
+      source, as_of, status). Output: (value, spec), or (None, None) where none is documented.
+    """
+    sp = utility_json['forward_assumptions'].get('efficiency_potential', {}).get('params', {}).get('max_incremental_pct')
+    return (sp['value'], sp) if sp and sp.get('value') is not None else (None, None)
+
+
+def efficiency_at_scale(utility_json, params, scenario='Central', overrides=None):
+    """
+    What-if, not a forecast: the scenario with 1x, 1.5x and 2x its efficiency above BAU, each at
+    today's cost and at 1.5x that cost, capped at the documented potential. Every other input is
+    unchanged. Sharing the saving does not by itself make the model do more efficiency.
+
+    Output: DataFrame, one row per case: scale asked, cost scale, efficiency used (share of sales
+      a year above BAU), cap, cap_binds, scale achieved, 2050 GWh, customer savings ($B
+      undiscounted nominal and NPV 3%), shared savings earnings ($B undiscounted nominal) and the
+      monthly saving in 2035 and 2050 ($/month nominal).
+    """
+    ov = dict(overrides or {})
+    pr = resolve(utility_json['forward_assumptions'], 'central', ov, scenario=scenario)['programs']
+    x0, c0 = pr['ee_incremental_savings_pct'], pr['ee_levelised_cost_kwh']
+    cap = efficiency_potential(utility_json, params)[0]
+    rows = []
+    for m in EE_SCALES:
+        x = x0 * m if cap is None else max(x0, min(x0 * m, cap))      # 1x is the scenario itself, never cut
+        for c in EE_COST_SCALES:
+            r = project_layers(utility_json, params, scenario=scenario, overrides={
+                **ov, ('programs', 'ee_incremental_savings_pct'): x, ('programs', 'ee_levelised_cost_kwh'): c0 * c})
+            sm, b, s = system_summary(r), r['bau'], r['ss']
+            rows.append({'scale': m, 'cost scale': c, 'efficiency above BAU (share of sales a year)': x,
+                         'documented potential (share of sales a year)': cap, 'cap binds': cap is not None and x < x0 * m - 1e-12,
+                         'scale achieved': x / x0, 'Efficiency 2050 (GWh)': float(s['ee_gwh'].iloc[-1]),
+                         **{k: sm[k] for k in ('Customer savings ($B, undiscounted nominal)', 'Customer savings ($B, NPV 3%, 2026 $)',
+                                               'Shared savings earnings ($B, undiscounted nominal)')},
+                         **{f'Monthly saving {y} ($, nominal)': _at(b, y, 'avg_bill_total') - _at(s, y, 'avg_bill_total')
+                            for y in (2035, 2050)}})
+    return pd.DataFrame(rows)
+
+
+def efficiency_income(utility_json, params, scenario='Central', shares=(0.0, 0.5, 1.0), overrides=None):
+    """
+    Is the utility paid twice for efficiency? Its income from efficiency at each ee_capitalised:
+    the equity return on the capitalised program cost, and the share of the net saving, separately.
+
+    Each share is measured against the same case with no efficiency above BAU. The equity return is
+    net of the return lost on wires investment that efficiency defers ('return lost').
+    Output: DataFrame indexed by ee_capitalised, $B undiscounted nominal 2026-2050.
+    """
+    ov = dict(overrides or {})
+    run = lambda o: project_layers(utility_json, params, scenario=scenario, overrides={**ov, **o})
+    eq = params['equity_ratio'] * params['roe'] / 1e3
+    rows = {}
+    for x in shares:
+        o = {('programs', 'ee_capitalised'): x}
+        s, s0 = run(o)['ss'], run({**o, ('programs', 'ee_incremental_savings_pct'): 0.0})['ss']
+        ret = (s['regulatory_asset_m'] - s0['regulatory_asset_m']).sum() * eq
+        lost = (s['wires_rate_base_m'] - s0['wires_rate_base_m']).sum() * eq
+        share = (s['shared_savings_earnings_m'] - s0['shared_savings_earnings_m']).sum() / 1e3
+        spend = s['ee_spend_m'].sum() / 1e3
+        rows[x] = {'program cost': spend, 'equity return on capitalised cost': ret, 'share of the net saving': share,
+                   'both': ret + share, 'both, share of program cost': (ret + share) / spend if spend else np.nan,
+                   'return lost on wires deferred': lost,
+                   'all shared savings earnings': s['shared_savings_earnings_m'].sum() / 1e3,
+                   'customer savings': system_summary(run(o))['Customer savings ($B, undiscounted nominal)']}
+    df = pd.DataFrame(rows).T
+    df.index.name = 'ee_capitalised'
+    return df
+
+
 # Large-load scenarios (METHODOLOGY 3.2a): who pays for transmission, and what if the load does not come
 LARGE_LOAD_SCENARIOS = {
     'todays_tariff': ("Today's tariff (Central)", 'shared', {}),
-    'pay_their_way_25': ('Large loads pay their way, 25% of growth', 'cost_causation', {'tx_large_load_capex_share': 0.25}),
-    'pay_their_way_50': ('Large loads pay their way, 50% of growth', 'cost_causation', {'tx_large_load_capex_share': 0.50}),
-    'pay_their_way_75': ('Large loads pay their way, 75% of growth', 'cost_causation', {'tx_large_load_capex_share': 0.75}),
+    'pay_their_way_25': ('Large loads pay their way, 25% of growth (illustrative)', 'cost_causation', {'tx_large_load_capex_share': 0.25}),
+    'pay_their_way_50': ('Large loads pay their way, 50% of growth (illustrative)', 'cost_causation', {'tx_large_load_capex_share': 0.50}),
+    'pay_their_way_75': ('Large loads pay their way, 75% of growth (illustrative)', 'cost_causation', {'tx_large_load_capex_share': 0.75}),
     'built_no_load': ("Built, but the load doesn't come: 0% arrives", 'shared', {'added_load_arrival_share': 0.0}),
     'built_half_load': ("Built, but the load doesn't come: 50% arrives", 'shared', {'added_load_arrival_share': 0.5}),
-    'no_data_centres': ('No data centres (growth they cause, 50%, not built)', 'shared',
+    'no_data_centres': ('No data centres (growth they cause, 50%, not built; illustrative)', 'shared',
                         {'added_load_arrival_share': 0.0, 'tx_growth_removed_share': 0.50})}
 
 

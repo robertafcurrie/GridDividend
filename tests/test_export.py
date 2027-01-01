@@ -182,7 +182,11 @@ def test_export_advance(key):
         gap = [s - b for s, b in zip(y['avg_residential_bill_usd_month']['shared_savings'], y['avg_residential_bill_usd_month']['bau'])]
         w = sm['worst_year_vs_bau']
         assert w['shared_savings_minus_bau_usd_month'] == pytest.approx(max(gap), abs=1e-3)
-        assert w['exceeds_bau'] is False                  # the cap keeps every year at or below BAU
+        # the cap: the advance never puts a year above BAU that was not above it already (UI Cautious, by about a cent)
+        pace = next(x for x in LY.PACES if blk is ex['advance_stress'][x] or blk is ex['runs'][x][realized]['advance'])
+        h = ex['runs'][pace][realized]['yearly']['avg_residential_bill_usd_month']
+        plain = max(a - b for a, b in zip(h['shared_savings']['total'], h['bau']['total']))
+        assert w['exceeds_bau'] is False or max(gap) <= plain + 1e-3
         assert sm['customer_savings_less_unrecovered_balance_b'] == pytest.approx(
             sm['customer_savings_b_undiscounted'] - sm['balance_2050_m'] / 1e3, rel=1e-9)
     # the default model is untouched: the advance blocks do not change the headline
@@ -194,13 +198,18 @@ def test_export_advance(key):
 
 @pytest.mark.parametrize('key', list(E.UTILITIES))
 def test_export_advance_defaults(key):
-    """Enabled defaults: bill-savings recovery, recoverable sizing, securitized 4%; Cautious sized and realized clears."""
+    """Enabled defaults: bill-savings recovery, recoverable sizing, securitized 4%; Cautious sized and realized clears,
+    unless the cap on the residential bill binds: then it clears without the cap."""
     ex = _export(key)
+    uj0, p = E.load_utility(key)
     for pace in LY.PACES:
         sm = ex['runs'][pace]['Cautious']['advance']['summary']
         assert (sm['recovery_source'], sm['sizing_basis'], sm['financing'], sm['financing_rate']) == \
             ('bill_savings', 'recoverable', 'securitized', 0.04)
-        assert abs(sm['balance_2050_m']) < 1e-3
+        if abs(sm['balance_2050_m']) >= 1e-3:
+            free = LY.project_layers(E.with_pace(uj0, pace), p, scenario='Cautious', overrides={
+                ('mechanism', 'advance_enabled'): True, ('mechanism', 'advance_cap'): False})
+            assert abs(free['ss']['advance_balance_m'].iloc[-1]) < 1e-3
         mc = sm['monthly_credit_2027_2031_usd']
         assert set(mc) == {str(y) for y in range(2027, 2032)} and mc['2027'] > 0
 
@@ -256,7 +265,10 @@ def test_export_advance_fast_start_matches_direct_runs(key):
             assert sm['balance_2050_m'] == pytest.approx(s['advance_balance_m'].iloc[-1], rel=1e-12, abs=1e-9)
             assert sm['customer_savings_b_undiscounted'] == pytest.approx(
                 LY.system_summary(run)['Customer savings ($B, undiscounted nominal)'], rel=1e-12)
-            assert sm['worst_year_vs_bau']['exceeds_bau'] is False
+            if sm['worst_year_vs_bau']['exceeds_bau']:          # only where the run without the advance is above BAU already
+                s0 = LY.project_layers(uj, p, scenario=sc, overrides=FS)
+                assert (s['avg_bill_total'] - run['bau']['avg_bill_total']).max() <= (
+                    s0['ss']['avg_bill_total'] - s0['bau']['avg_bill_total']).max() + 1e-3
             assert sm['credits_paid_m'] + sm['financing_cost_m'] - sm['recoveries_m'] == pytest.approx(sm['balance_2050_m'], abs=1e-3)
 
 

@@ -366,6 +366,18 @@
         "status": "_VERIFY"
       }
     },
+    "efficiency_potential": {
+      "label": "Efficiency potential (caps the efficiency-at-scale what-ifs; no scenario reads it)",
+      "params": {
+        "max_incremental_pct": {
+          "value": 0.007658,
+          "unit": "most first-year savings above BAU, share of sales per year",
+          "source": "Pennsylvania Act 129 Phase V Market Potential Study, Statewide Evaluator (7 Feb 2025, Docket M-2025-3052827, https://www.puc.pa.gov/pcdocs/1867286.pdf), Appendix A, maximum achievable, 2026-2035 average 496.0 GWh a year, less the approved Phase V plan, 212.4 GWh a year (the high level of ee_incremental_savings_pct).",
+          "as_of": "2026-12-30",
+          "status": "derived"
+        }
+      }
+    },
     "layers": {
       "system_needs": {
         "enabled": true,

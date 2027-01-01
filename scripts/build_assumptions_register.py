@@ -89,6 +89,8 @@ def utility_rows(ukey, uj):
         rows.append(_spec_row(ukey, 'forward_assumptions', 'bau_plan', pname, spec))
     for pname, spec in fa.get('large_load', {}).get('params', {}).items():
         rows.append(_spec_row(ukey, 'forward_assumptions', 'large_load', pname, spec))
+    for pname, spec in fa.get('efficiency_potential', {}).get('params', {}).items():
+        rows.append(_spec_row(ukey, 'forward_assumptions', 'efficiency_potential', pname, spec))
     co = fa.get('capacity_carve_out')
     if co:
         rows.append(dict(utility=ukey, section='forward_assumptions', layer='capacity_carve_out',

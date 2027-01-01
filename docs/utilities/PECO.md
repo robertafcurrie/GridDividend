@@ -1,6 +1,6 @@
 # PECO: data notes
 
-*Key `PECO`; notebook `GridDividend_Pennsylvania.ipynb`; data `utilities/PECO.json` and `utilities/PECO_lookback.json`. As of 27 December 2026.*
+*Key `PECO`; notebook `GridDividend_Pennsylvania.ipynb`; data `utilities/PECO.json` and `utilities/PECO_lookback.json`. As of 30 December 2026.*
 
 Every input with its value, source and status is in [../ASSUMPTIONS.md](../ASSUMPTIONS.md); the method is in [../METHODOLOGY.md](../METHODOLOGY.md). The Pennsylvania rules that apply to both utilities are in the first section.
 
@@ -55,36 +55,36 @@ The DSIC applies to the whole distribution charge, which includes the non-bypass
 
 | | Cautious | Central | Ambitious |
 |---|---:|---:|---:|
-| Monthly saving 2035 / 2050 | 1.55 / 5.47 | 5.47 / 20.16 | 11.01 / 40.61 |
-| Customer savings 2026–50, $B undiscounted (NPV 3%) | 1.46 (0.88) | 6.38 (3.87) | 14.35 (8.71) |
-| Shared savings earnings, $B undiscounted | 0.63 | 1.65 | 3.96 |
+| Monthly saving 2035 / 2050 | 1.55 / 5.47 | 4.34 / 17.72 | 8.73 / 35.68 |
+| Customer savings 2026–50, $B undiscounted (NPV 3%) | 1.46 (0.88) | 5.62 (3.39) | 12.81 (7.75) |
+| Shared savings earnings, $B undiscounted | 0.63 | 2.41 | 5.49 |
 
-At the state-policy pace Central is $5.47 / $20.48 a month and $6.75B. It adds little ($0.37B), because PJM's EV forecast is close to the utility forecast.
+At the state-policy pace Central is $4.35 / $18.08 a month and $5.97B. It adds little ($0.35B), because PJM's EV forecast is close to the utility forecast.
 
 **Where the savings come from** (Central, $B undiscounted nominal, 2026–50):
 
-| Source | Gross value | In the pool | Earnings | To customers |
-|---|---:|---|---:|---:|
-| Delivery (deferred and right-sized capex) | 5.63 | yes | 1.69 | 3.94 |
-| Capacity | 1.39 | yes | 0.42 | 0.97 |
-| Distribution losses | 0.38 | yes | 0.11 | 0.26 |
-| Wholesale energy | 0.10 | yes | 0.03 | 0.07 |
-| Efficiency energy | 2.53 | **no** | 0 | 2.53 |
-| Program costs | −1.99 | yes | −0.60 | −1.40 |
-| **Total** | **8.03** | pool 5.50 | **1.65** | **6.38** |
+| Source | Gross value | Earnings | To customers |
+|---|---:|---:|---:|
+| Delivery (deferred and right-sized capex) | 5.63 | 1.69 | 3.94 |
+| Capacity | 1.39 | 0.42 | 0.97 |
+| Distribution losses | 0.38 | 0.11 | 0.26 |
+| Wholesale energy | 0.10 | 0.03 | 0.07 |
+| Efficiency energy | 2.53 | 0.76 | 1.77 |
+| Program costs | −1.99 | −0.60 | −1.40 |
+| **Total** | **8.03** | **2.41** | **5.62** |
 
-Delivery is the largest source, and it is in the pool. PECO therefore earns more per dollar of customer savings than PPL Electric.
+Every source is in the pool, so earnings are 30% of the net value.
 
 **Sensitivities, Central** (apart from the scenarios and the tornado):
 
 | Case | Saving 2035 | Saving 2050 | Customer savings, $B undiscounted (NPV 3%) | Earnings, $B |
 |---|---:|---:|---:|---:|
-| Central | 5.47 | 20.16 | 6.38 (3.87) | 1.65 |
-| Distribution capex −20% | 4.77 | 17.03 | 5.59 (3.40) | 1.31 |
-| ROE 7.0% (HB 2224) in both cases | 4.95 | 17.88 | 5.84 (3.55) | 1.42 |
-| Capacity price +5% a year | 5.50 | 20.36 | 6.47 (3.92) | 1.69 |
-| Core load −0.5% a year (PJM without large loads; growth link off) | 5.42 | 17.82 | 5.16 (3.17) | 1.24 |
-| `transmission_usage_recovery` `respread` | 4.78 | 18.66 | 6.38 (3.87) | 1.65 |
+| Central | 4.34 | 17.72 | 5.62 (3.39) | 2.41 |
+| Distribution capex −20% | 3.64 | 14.59 | 4.83 (2.92) | 2.07 |
+| ROE 7.0% (HB 2224) in both cases | 3.82 | 15.44 | 5.08 (3.07) | 2.18 |
+| Capacity price +5% a year | 4.37 | 17.92 | 5.71 (3.44) | 2.45 |
+| Core load −0.5% a year (PJM without large loads; growth link off) | 4.21 | 15.18 | 4.47 (2.74) | 1.92 |
+| Settings before 30 December 2026 (METHODOLOGY 3.8b, 3.9b) | 5.40 | 20.48 | 6.38 (3.87) | 1.65 |
 
 - **ROE.** The 2026 revenue requirement is held at the rate-case level, so this case shows how a lower return changes the value of deferral. It does not show the rate cut a lower ROE would bring.
 - **Capex.** The plan predates the withdrawal of the 2026 rate case. If PECO spends less, BAU and the saving are both lower.
@@ -93,28 +93,33 @@ Delivery is the largest source, and it is in the pool. PECO therefore earns more
 
 - **Distribution capex:** $1,325M / $1,125M / $1,275M / $1,475M for 2026–2029 (`_VERIFY`). **It may be too high** after the withdrawal.
 - **Category split:** RG&E's as a proxy. PECO's infrastructure filing (P-2025-3056987) has no growth category.
-- **Transmission:** rate base rolled forward from $1.39B to about $4.1B in 2029 on Exelon's plan. That takes the transmission line from $9.22 to $23.46 a month by 2030.
+- **Transmission rests on an unconfirmed plan** (`_VERIFY`). The line goes from $9.22 a month in 2026 to $21.80 in 2030 and $33.17 in 2035 (nominal), in BAU and shared savings alike. No saving or earnings figure depends on it.
+  - *2025–2029:* Exelon's published capex, $200M / $450M / $800M / $825M / $925M (Q1 2026 deck, 6 May 2026, slide 25; the series is labelled "Electric Transmission"). The February 2025 plan had $200M / $250M / $325M / $350M for 2025–2028. Rate base rolls forward from $1.39B to about $4.1B.
+  - *What was checked:* PECO's FERC formula-rate filings give a 13-month average transmission rate base of $1,362M for 2025 (actual) and $1,430M for 2026 (projected). The model averages $1,591M in 2026, so its path probably runs early. The filings stop at 2026. PJM's project list shows $71M / $277M / $200M of open PECO projects entering service in 2027 / 2028 / 2029, by in-service date and without customer-driven projects not yet approved. Neither confirms the plan, and neither contradicts it.
+  - *After 2029:* a range, in 2029 $ rising with inflation: low $200M, central $640M (2025–2029 average), high $925M. The line in 2035 is $20.88, $33.17 and $41.14, and the 2050 BAU bill $389, $428 and $454 a month.
 - **Load:** 0.48% a year without large loads, from the PUC outlook. PJM's 2026 forecast without large loads *falls* about 0.5% a year to 2030, so this may be high; the −0.5% case is in the sensitivities. The growth link is on (0.48% is above the 0.25% rule).
 - **Large loads:** 0 / 537 / 1,074 MW by 2030, sharing transmission costs. Low keeps the transmission plan and adds no load; it is not a world without data centres.
-- **Rate-base check.** PECO publishes no distribution rate-base path, so nothing is reconciled. The only published year is 2025 ($13.9B total, 65% distribution). As an indirect check, Exelon's company-wide path (2025–2029) falls 5.4–7.7% a year before new capex, against 3.5% in the model. At those rates PECO would reach about $11.8B in 2029, not the model's $12.8B. Customer savings would not change; the 2050 BAU bill would be about $6 a month lower. Its transmission path is the model's own (below), with no published figure to compare.
+- **Rate-base check.** PECO publishes no distribution rate-base path, so nothing is reconciled. The only published year is 2025 ($13.9B total, 65% distribution). As an indirect check, Exelon's company-wide path (2025–2029) falls 5.4–7.7% a year before new capex, against 3.5% in the model. At those rates PECO would reach about $11.8B in 2029, not the model's $12.8B. Customer savings would not change; the 2050 BAU bill would be about $6 a month lower.
 - **Act 129 Phase V daily load shifting** is BAU: 8.9 / 9.9 / 10.9 / 11.9 / 13.0 MW for 2026–2030. PECO's 264.5 MW plan also counts 253.5 MW from efficiency, which is BAU too. Shared savings counts only what is above both.
 - **Zone:** PECO is the whole PJM zone (share 1.0). The transmission cost shift is zero without large loads, and $0.06B (undiscounted) moves to them at Central.
 
 ## Large-load scenarios
 
-Central shared savings; nominal $/month, 700 kWh. Customer savings ($6.38B) and earnings ($1.65B) are the same in all of them:
+Central shared savings; nominal $/month, 700 kWh. Customer savings, earnings and the monthly saving are the same in all of them.
 
-| Scenario | Transmission line 2030 / 2035 | Monthly saving 2035 / 2050 |
-|---|---|---|
-| Today's tariff (Central) | 23.46 / 37.20 | 5.47 / 20.16 |
-| Large loads pay their way, 25% of growth | 19.73 / 31.27 | 5.36 / 19.92 |
-| Large loads pay their way, 50% | 15.99 / 25.35 | 5.25 / 19.68 |
-| Large loads pay their way, 75% | 12.25 / 19.42 | 5.14 / 19.45 |
-| Built, but the load doesn't come: 0% arrives | 24.94 / 39.48 | 5.51 / 20.25 |
-| Built, but the load doesn't come: 50% arrives | 24.18 / 38.31 | 5.49 / 20.20 |
-| No data centres | 16.99 / 26.90 | 5.28 / 19.74 |
+**The 25, 50 and 75% shares are illustrative.** There is no PECO evidence for the share of transmission growth that data centres cause, and PECO has not proposed a cost-causation rule, as far as was located. The table shows what each assumption would do. It is not a finding about PECO's bill, and no net effect is stated.
 
-The scenarios are described in [METHODOLOGY 3.2a](../METHODOLOGY.md). PECO has not proposed a cost-causation rule, as far as was located; the share is an assumption (`_VERIFY`). The transmission data centres cause adds $7.95 a month in 2030 and their share of the system takes off $1.48. This happens in BAU and shared savings alike, so it is not a shared saving.
+| Scenario | Transmission line 2030 / 2035 |
+|---|---|
+| Today's tariff (Central) | 21.80 / 33.17 |
+| Large loads pay their way, 25% of growth (illustrative) | 18.48 / 28.12 |
+| Large loads pay their way, 50% (illustrative) | 15.15 / 23.06 |
+| Large loads pay their way, 75% (illustrative) | 11.83 / 18.01 |
+| Built, but the load doesn't come: 0% arrives | 23.17 / 35.21 |
+| Built, but the load doesn't come: 50% arrives | 22.46 / 34.16 |
+| No data centres (illustrative) | 16.11 / 24.48 |
+
+The scenarios are described in [METHODOLOGY 3.2a](../METHODOLOGY.md). Any effect occurs in BAU and shared savings alike, so it is not a shared saving.
 
 ## Utility-specific vs borrowed
 
@@ -127,20 +132,19 @@ The scenarios are described in [METHODOLOGY 3.2a](../METHODOLOGY.md). PECO has n
 | Input | Range tested | Change in 2050 saving, $/month |
 |---|---|---:|
 | Distribution revenue (total revenue × share) | ±10% | +2.09 / −1.71 |
-| Transmission load-driven share | 0 to 0.30 | 0 / +1.95 |
+| Transmission load-driven share | 0 to 0.30 | 0 / +1.40 |
 | Distribution capex plan | ±10% | ±1.57 |
-| Supply price growth | low / high | −0.70 / +1.40 |
+| Supply price growth | low / high | −0.51 / +1.01 |
 | Capex category split | no growth category / Con Edison's split | −0.82 / −1.24 |
 | Reinforcement lead time | low / high | +0.48 / −1.06 |
 | Locational match of flexible MW | low / high | −0.91 / +0.87 |
-| Transmission growth after the plan | low / high | −0.25 / +0.83 |
 | Planning headroom | low / high | −0.66 / −0.78 |
 | Network loading bands (mean) | 70% / 90% | −0.76 / −0.27 |
-| Peak demand | ±10% | +0.73 / −0.61 |
+| Peak demand | ±10% | +0.74 / −0.62 |
 | Storage cost | low / high | −0.48 / +0.24 |
 | ROE | ±60 basis points | ±0.45 |
 
-Every other `_VERIFY` input moves it by $0.42 or less.
+Every other `_VERIFY` input moves it by $0.40 or less.
 
 ## Look-back 2021–2026
 

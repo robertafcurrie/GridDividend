@@ -10,14 +10,14 @@ Status-tagged inputs of the layered model (`starting_bill` and `forward_assumpti
 
 | Utility | sourced | derived | _VERIFY | setting | Total | _VERIFY share | _VERIFY share of measured inputs (excl. settings) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| ConEd | 37 | 35 | 63 | 62 | 197 | 32% | 47% |
-| RGE | 21 | 24 | 77 | 62 | 184 | 42% | 63% |
-| DomVA | 46 | 30 | 63 | 61 | 200 | 32% | 45% |
-| PepcoMD | 30 | 34 | 66 | 61 | 191 | 35% | 51% |
-| EversourceCT | 21 | 33 | 77 | 61 | 192 | 40% | 59% |
-| UI_CT | 20 | 32 | 77 | 61 | 190 | 41% | 60% |
-| PECO | 28 | 33 | 71 | 65 | 197 | 36% | 54% |
-| PPL | 30 | 30 | 72 | 66 | 198 | 36% | 55% |
+| ConEd | 37 | 35 | 64 | 62 | 198 | 32% | 47% |
+| RGE | 21 | 24 | 78 | 62 | 185 | 42% | 63% |
+| DomVA | 46 | 30 | 64 | 61 | 201 | 32% | 46% |
+| PepcoMD | 30 | 34 | 67 | 61 | 192 | 35% | 51% |
+| EversourceCT | 21 | 33 | 78 | 61 | 193 | 40% | 59% |
+| UI_CT | 20 | 32 | 78 | 61 | 191 | 41% | 60% |
+| PECO | 28 | 33 | 73 | 65 | 199 | 37% | 54% |
+| PPL | 30 | 31 | 72 | 66 | 199 | 36% | 54% |
 
 ## Status counts by layer
 
@@ -39,7 +39,8 @@ All eight utilities together.
 | mechanism | 8 | 16 | 0 | 136 | 160 |
 | roe | 0 | 8 | 0 | 8 | 16 |
 | network | 10 | 29 | 89 | 40 | 168 |
-| bau_plan | 12 | 19 | 16 | 81 | 128 |
+| bau_plan | 12 | 18 | 18 | 81 | 129 |
+| efficiency_potential | 0 | 2 | 6 | 0 | 8 |
 | capacity_carve_out | 0 | 0 | 7 | 0 | 7 |
 | starting_adjustments | 1 | 0 | 0 | 0 | 1 |
 | large_load | 2 | 0 | 8 | 6 | 16 |
@@ -64,7 +65,8 @@ _VERIFY / total status-tagged inputs.
 | mechanism | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 20 |
 | roe | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 |
 | network | 10 / 21 | 12 / 21 | 7 / 21 | 12 / 21 | 12 / 21 | 12 / 21 | 12 / 21 | 12 / 21 |
-| bau_plan | 0 / 14 | 3 / 15 | 2 / 16 | 1 / 16 | 3 / 16 | 3 / 16 | 2 / 16 | 2 / 19 |
+| bau_plan | 0 / 14 | 3 / 15 | 2 / 16 | 1 / 16 | 3 / 16 | 3 / 16 | 4 / 17 | 2 / 19 |
+| efficiency_potential | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 0 / 1 | 0 / 1 |
 | capacity_carve_out | – | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
 | starting_adjustments | – | – | – | 0 / 1 | – | – | – | – |
 | large_load | – | – | – | – | – | – | 5 / 8 | 3 / 8 |
@@ -272,6 +274,7 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | bau_plan | link_growth_to_load | true |  |  |  | true \| false | setting | 2026-11-01 | Setting. True (central): the growth-driven category of plan capex is scaled, year by year in the plan years, by the model's cumulative syst… |
 | bau_plan | plan_load_growth | 0.007 |  |  |  | per year (system peak) | sourced | 2026-11-01 | Con Edison 2025 Form 10-K, Electric Peak Demand: CECONY forecasts an average annual increase in peak demand at design conditions of about 0… |
 | bau_plan | electrification_pace | utility_forecast |  |  |  | 'utility_forecast' \| 'state_policy' | setting | 2026-11-01 | Setting (electrification pace). 'utility_forecast' (central): BAU load is calibrated to the load forecast behind the utility's published pl… |
+| efficiency_potential | max_incremental_pct | 0.0193 |  |  |  | most first-year savings above BAU, share of sales… | _VERIFY | 2026-12-30 | Optimal Energy for NRDC, Analysis of Energy Efficiency Savings Targets in New York State (5 Apr 2018, Table 1): average annual potential ab… |
 
 **ConEd: earlier-model fields** (top level of the JSON; status `_VERIFY` where a `_..._VERIFY` note precedes the field, otherwise untagged).
 
@@ -485,6 +488,7 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | bau_plan | link_growth_to_load | true |  |  |  | true \| false | setting | 2026-11-01 | Setting. True (central): the growth-driven category of plan capex is scaled, year by year in the plan years, by the model's cumulative syst… |
 | bau_plan | plan_load_growth | 0.0303 |  |  |  | per year (zone summer coincident peak) | _VERIFY | 2026-11-01 | NYISO 2026 Load & Capacity Data Report (Gold Book), Table I-3a: Zone B summer coincident peak 1,828 MW (2026) to 2,122 MW (2031) = 3.03% a… |
 | bau_plan | electrification_pace | utility_forecast |  |  |  | 'utility_forecast' \| 'state_policy' | setting | 2026-11-01 | Setting (electrification pace). 'utility_forecast' (central): BAU load is calibrated to the load forecast behind the utility's published pl… |
+| efficiency_potential | max_incremental_pct | 0.0072 |  |  |  | most first-year savings above BAU, share of sales… | _VERIFY | 2026-12-30 | Optimal Energy for NRDC, Analysis of Energy Efficiency Savings Targets in New York State (5 Apr 2018, Table 1): average annual potential ab… |
 | capacity_carve_out | capacity_carve_out | {"parents":[{"line":"supply_charge","share":1.0}],"price_us… |  |  |  | inputs to $/month (see method) | _VERIFY | 2026-10-31 | NYISO Rest of State (RG&E is in Load Zone B) monthly spot capacity prices, 2026: May $8.00, Jul $4.14, Sep $5.97/kW-month (Modo Energy NYIS… |
 
 **RGE: earlier-model fields** (top level of the JSON; status `_VERIFY` where a `_..._VERIFY` note precedes the field, otherwise untagged).
@@ -715,6 +719,7 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | bau_plan | link_growth_to_load | true |  |  |  | true \| false | setting | 2026-11-01 | Setting. True (central): the growth-driven category of plan capex is scaled, year by year in the plan years, by the model's cumulative syst… |
 | bau_plan | plan_load_growth | 0.0188 |  |  |  | per year (DOM LSE summer non-coincident peak) | _VERIFY | 2026-11-01 | Dominion Energy Virginia, 2025 IRP Update, Figure 2.1.9, 2025 Company Load Forecast for the DOM LSE (Dominion's own load, excluding the co-… |
 | bau_plan | electrification_pace | utility_forecast |  |  |  | 'utility_forecast' \| 'state_policy' | setting | 2026-11-01 | Setting (electrification pace). 'utility_forecast' (central): BAU load is calibrated to the load forecast behind the utility's published pl… |
+| efficiency_potential | max_incremental_pct | 0.0047 |  |  |  | most first-year savings above BAU, share of sales… | _VERIFY | 2026-12-30 | DNV, Dominion Energy Efficiency Potential Study 2020 to 2029 (17 Sep 2021), section 1.3.1: achievable potential 4.7% of base sales over ten… |
 | capacity_carve_out | capacity_carve_out | {"parents":[{"line":"generation_kwh","share":0.915},{"line"… |  |  |  | inputs to $/month (see method) | _VERIFY | 2026-10-31 | Price: DOM zone 2026/27 BRA $329.17/MW-day. Peak: Dominion_VA.json. Residential share and customers: EIA-861 2024 (VA + NC). Scaling: PJM F… |
 
 **DomVA: earlier-model fields** (top level of the JSON; status `_VERIFY` where a `_..._VERIFY` note precedes the field, otherwise untagged).
@@ -943,6 +948,7 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | bau_plan | link_growth_to_load | true |  |  |  | true \| false | setting | 2026-11-01 | Setting. True (central): the growth-driven category of plan capex is scaled, year by year in the plan years, by the model's cumulative syst… |
 | bau_plan | plan_load_growth | 0.0033 |  |  |  | per year (summer peak) | sourced | 2026-11-01 | Maryland PSC Ten-Year Plan (2025-2034), Pepco Maryland forecast: summer peak growing 0.33% a year to 2034 (net sales 0.04% a year); the uti… |
 | bau_plan | electrification_pace | utility_forecast |  |  |  | 'utility_forecast' \| 'state_policy' | setting | 2026-11-01 | Setting (electrification pace). 'utility_forecast' (central): BAU load is calibrated to the load forecast behind the utility's published pl… |
+| efficiency_potential | max_incremental_pct |  |  |  |  | most first-year savings above BAU, share of sales… | _VERIFY | 2026-12-30 | None documented. The Maryland Office of People's Counsel (5 May 2023, p. 17) cites the 2022 AEG study only as 'well over 2%' of sales a yea… |
 | capacity_carve_out | capacity_carve_out | {"parents":[{"line":"sos_generation","share":1.0}],"price_u… |  |  |  | inputs to $/month (see method) | _VERIFY | 2026-10-31 | Price: PEPCO zone 2026/27 BRA $329.17/MW-day (MD PSC Ten-Year Plan Table 14). Peak: Pepco_MD.json peak_demand_mw. Residential share and cus… |
 | starting_adjustments | order_92607_increase | 3.94 |  |  |  | $/month | sourced | 2026-08-28 | MD PSC Order No. 92607 (Case 9820), Table 1: Commission-authorised residential bill impact +$3.94/month |
 
@@ -1176,6 +1182,7 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | bau_plan | link_growth_to_load | true |  |  |  | true \| false | setting | 2026-11-02 | Setting. True (central): the growth-driven category of plan capex is scaled, year by year in the plan years, by the model's cumulative syst… |
 | bau_plan | plan_load_growth | 0.0069 |  |  |  | per year (summer peak) | derived | 2026-11-02 | Derived: Eversource 2025 Forecast of Loads and Resources (Reference Plan, 50/50): summer peak 4,563 MW (2025) to 4,856 MW (2034) = 0.69%/yr… |
 | bau_plan | electrification_pace | utility_forecast |  |  |  | 'utility_forecast' \| 'state_policy' | setting | 2026-11-02 | Setting (electrification pace). 'utility_forecast' (central): BAU load is calibrated to the load forecast behind the utility's published pl… |
+| efficiency_potential | max_incremental_pct | 0.0118 |  |  |  | most first-year savings above BAU, share of sales… | _VERIFY | 2026-12-30 | Connecticut DEEP, 2013 Comprehensive Energy Strategy, Appendix A: all cost-effective savings of 1.8% (residential), 2.7% (commercial) and 2… |
 | capacity_carve_out | capacity_carve_out | {"parents":[{"line":"gsc","share":1.0}],"price_usd_per_mw_d… |  |  |  | inputs to $/month (see method) | _VERIFY | 2026-11-02 | Price: ISO-NE FCA 17 (2026/27) $2.59/kW-month x 12 / 365 x 1000 = $85.15/MW-day. Peak: utility JSON peak_demand_mw. Residential share and c… |
 
 **EversourceCT: earlier-model fields** (top level of the JSON; status `_VERIFY` where a `_..._VERIFY` note precedes the field, otherwise untagged).
@@ -1406,6 +1413,7 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | bau_plan | link_growth_to_load | true |  |  |  | true \| false | setting | 2026-11-02 | Setting. True (central): the growth-driven category of plan capex is scaled, year by year in the plan years, by the model's cumulative syst… |
 | bau_plan | plan_load_growth | 0.0117 |  |  |  | per year (summer peak) | derived | 2026-11-02 | Derived: UI 2025 Report on Loads and Resources, Exhibit 1: normal-weather summer peak 1,257 MW (2025) to 1,395 MW (2034) = 1.17%/yr (UI sta… |
 | bau_plan | electrification_pace | utility_forecast |  |  |  | 'utility_forecast' \| 'state_policy' | setting | 2026-11-02 | Setting (electrification pace). 'utility_forecast' (central): BAU load is calibrated to the load forecast behind the utility's published pl… |
+| efficiency_potential | max_incremental_pct | 0.0112 |  |  |  | most first-year savings above BAU, share of sales… | _VERIFY | 2026-12-30 | Connecticut DEEP, 2013 Comprehensive Energy Strategy, Appendix A: all cost-effective savings of 1.8% (residential), 2.7% (commercial) and 2… |
 | capacity_carve_out | capacity_carve_out | {"parents":[{"line":"gsc","share":1.0}],"price_usd_per_mw_d… |  |  |  | inputs to $/month (see method) | _VERIFY | 2026-11-02 | Price: ISO-NE FCA 17 (2026/27) $2.59/kW-month x 12 / 365 x 1000 = $85.15/MW-day. Peak: utility JSON peak_demand_mw. Residential share and c… |
 
 **UI_CT: earlier-model fields** (top level of the JSON; status `_VERIFY` where a `_..._VERIFY` note precedes the field, otherwise untagged).
@@ -1631,7 +1639,8 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | bau_plan | addressable_other | 0.0 |  |  |  | share of other capex | setting | 2026-10-31 | Setting: other capex (public works relocations, environmental, compliance, safety) is not addressable. |
 | bau_plan | addressable_ramp_years | 5 |  |  |  | years | setting | 2026-10-31 | Setting: years from the transition year over which right-sizing of replacement, grid modernisation and other capex ramps in (programmes and… |
 | bau_plan | transmission_plan_years | [2025,2026,2027,2028,2029] |  |  |  | years | derived | 2026-12-27 | Years of the published transmission rate base path. |
-| bau_plan | transmission_plan_rate_base_m | [1390.0,1791.3,2528.6,3265.1,4075.8] |  |  |  | $M (end of year) | derived | 2026-12-27 | Derived: Exelon Q1 2026 deck, slide 25: 2025 rate base $13.9B, 10% electric transmission = $1,390M; transmission capex $450M / $800M / $825… |
+| bau_plan | transmission_plan_rate_base_m | [1390.0,1791.3,2528.6,3265.1,4075.8] |  |  |  | $M (end of year) | _VERIFY | 2026-12-27 | Derived: Exelon Q1 2026 deck, slide 25: 2025 rate base $13.9B, 10% electric transmission = $1,390M; transmission capex $450M / $800M / $825… |
+| bau_plan | transmission_post_plan_capex_m |  | 200 | 640 | 925 | $M a year after the plan (2029 $, rising with inf… | _VERIFY | 2026-12-30 | Derived: PECO's electric transmission capex after the published plan ends in 2029. Low = the 2025 level ($200M), central = the 2025-2029 av… |
 | bau_plan | link_growth_to_load | true |  |  |  | true \| false | setting | 2026-11-01 | Setting. True (central): the growth-driven category of plan capex is scaled, year by year in the plan years, by the model's cumulative syst… |
 | bau_plan | plan_load_growth | 0.0048 |  |  |  | per year (summer peak) | derived | 2026-12-27 | Derived: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), Appendix D: PECO peak 8,379 MW (2025) to 9,117 MW (2030), le… |
 | bau_plan | electrification_pace | utility_forecast |  |  |  | 'utility_forecast' \| 'state_policy' | setting | 2026-11-01 | Setting (electrification pace). 'utility_forecast' (central): BAU load is calibrated to the load forecast behind the utility's published pl… |
@@ -1643,6 +1652,7 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | large_load | tx_large_load_capex_share |  | 0.25 | 0.5 | 0.75 | share of the growth in transmission rate base cau… | _VERIFY | 2026-12-27 | Assumption: 0.50, range 0.25-0.75. No PECO split located. Not used under shared. |
 | large_load | added_load_arrival_share | 1.0 |  |  |  | share of the added MW that arrives; the transmiss… | setting | 2026-12-27 | Setting. 1 = the path as given. The scenario 'Built, but the load doesn't come' uses 0 and 0.5. |
 | large_load | tx_growth_removed_share | 0.0 |  |  |  | share of the growth in transmission rate base tak… | setting | 2026-12-27 | Setting. 0 = the published plan. The scenario 'No data centres' uses 0.5 (tx_large_load_capex_share, central) with no added load. |
+| efficiency_potential | max_incremental_pct | 0.004765 |  |  |  | most first-year savings above BAU, share of sales… | derived | 2026-12-30 | Pennsylvania Act 129 Phase V Market Potential Study, Statewide Evaluator (7 Feb 2025, Docket M-2025-3052827, https://www.puc.pa.gov/pcdocs/… |
 | capacity_carve_out | capacity_carve_out | {"parents":[{"line":"generation","share":1.0}],"price_usd_p… |  |  |  | inputs to $/month (see method) | _VERIFY | 2026-12-27 | Price: PECO zone 2026/27 BRA $329.17/MW-day. Peak and residential share of sales: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030… |
 
 **PECO: earlier-model fields** (top level of the JSON; status `_VERIFY` where a `_..._VERIFY` note precedes the field, otherwise untagged).
@@ -1881,6 +1891,7 @@ Value is the single value or setting; ranges are low / central / high. Sources a
 | large_load | tx_large_load_capex_share |  | 0.25 | 0.5 | 0.75 | share of the growth in transmission rate base cau… | _VERIFY | 2026-12-27 | Assumption: 0.50, range 0.25-0.75. The petition gives no split (PPL Electric petition for a large-load transmission rider (CPTR), Docket P-… |
 | large_load | added_load_arrival_share | 1.0 |  |  |  | share of the added MW that arrives; the transmiss… | setting | 2026-12-27 | Setting. 1 = the path as given. The scenario 'Built, but the load doesn't come' uses 0 and 0.5. |
 | large_load | tx_growth_removed_share | 0.0 |  |  |  | share of the growth in transmission rate base tak… | setting | 2026-12-27 | Setting. 0 = the published plan. The scenario 'No data centres' uses 0.5 (tx_large_load_capex_share, central) with no added load. |
+| efficiency_potential | max_incremental_pct | 0.007658 |  |  |  | most first-year savings above BAU, share of sales… | derived | 2026-12-30 | Pennsylvania Act 129 Phase V Market Potential Study, Statewide Evaluator (7 Feb 2025, Docket M-2025-3052827, https://www.puc.pa.gov/pcdocs/… |
 | capacity_carve_out | capacity_carve_out | {"parents":[{"line":"generation","share":1.0}],"price_usd_p… |  |  |  | inputs to $/month (see method) | _VERIFY | 2026-12-27 | Price: PPL zone 2026/27 BRA $329.17/MW-day. Peak and residential share of sales: PA PUC, Electric Power Outlook for Pennsylvania 2025-2030… |
 
 **PPL: earlier-model fields** (top level of the JSON; status `_VERIFY` where a `_..._VERIFY` note precedes the field, otherwise untagged).

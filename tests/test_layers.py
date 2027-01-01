@@ -293,7 +293,7 @@ def test_one_band_equals_single_pool_model(key, nb):
     uj = {**uj, 'forward_assumptions': fx['forward_assumptions']}
     for name, ref in fx['runs'].items():
         r = LY.project_layers(uj, p, scenario=name.replace('_tight', ''),
-                              overrides=TIGHT_NETWORK if name.endswith('_tight') else None)
+                              overrides={**(TIGHT_NETWORK if name.endswith('_tight') else {}), **BEFORE_DEC30})
         _compare_fixture(r, ref, name)
 
 
@@ -352,6 +352,9 @@ DATA_SINCE_7C9B = {'ConEd': {('system_needs', 'dc_growth'): 0.06}, 'RGE': {('sys
 EMBEDDED = {('capacity', 'formulation'): 'embedded'}
 # The earlier transmission formulation, for fixtures written before split became the default
 SINGLE_TX = {('transmission', 'formulation'): 'single'}
+# Defaults before 30 Dec 2026: transmission line falls with usage, efficiency energy outside the pool. Every
+# pinned-output test selects them; the current defaults have their own tests
+BEFORE_DEC30 = {('transmission', 'transmission_usage_recovery'): 'none', ('mechanism', 'ee_energy_in_pool'): False}
 PLAN_FIXED = {('bau_plan', 'link_growth_to_load'): False}   # plan capex fixed regardless of load
 SUBBAND_ON = {'subband_enabled': True, 'flex_targeting_enabled': True}
 
@@ -372,7 +375,7 @@ def test_network_defaults_reproduce_1b09e20(key, nb, source):
     for name, ref in fx['runs'].items():
         scn = name.replace('_tight', '')
         cur = source == 'current_json'
-        ov = dict(TIGHT_NETWORK) if name.endswith('_tight') else {}
+        ov = {**(TIGHT_NETWORK if name.endswith('_tight') else {}), **BEFORE_DEC30}
         if cur:
             ov.update(MODEL_BAU)
             ov.update(DATA_SINCE_7C9B.get(key, {}))
@@ -727,7 +730,7 @@ def test_model_bau_basis_reproduces_23fec60(key, nb):
     ref = json.load(open(_FIXTURE_23FE))['runs'][key]
     uj, p = _utility(key, nb)
     for sc, cols in ref.items():
-        r = LY.project_layers(uj, p, scenario=sc, overrides={**MODEL_BAU, **DATA_SINCE_7C9B.get(key, {}), **EMBEDDED, **SINGLE_TX})
+        r = LY.project_layers(uj, p, scenario=sc, overrides={**MODEL_BAU, **DATA_SINCE_7C9B.get(key, {}), **EMBEDDED, **SINGLE_TX, **BEFORE_DEC30})
         for col, d in cols.items():
             for case in ('bau', 'ss'):
                 exp = np.array([np.nan if v is None else v for v in d[case]], float)
@@ -1057,7 +1060,9 @@ def test_advance_sizing_cap_and_true_up(key, nb, src):
     # cap: customers' total net saving is never negative in a recovery year; no residential bill above BAU
     cust = LY._customer_saving_yearly(r)
     assert (cust[s['advance_recovery_m'].values > 0] >= -1e-6).all()
-    assert (s['avg_bill_total'].values <= b['avg_bill_total'].values + 1e-9).all()
+    # (United Illuminating, Cautious: the bill is $0.01 above BAU in 2041-2043 without the advance too)
+    no_adv = LY.project_layers(uj, p, scenario='Cautious')['ss']['avg_bill_total'].values
+    assert (s['avg_bill_total'].values <= np.maximum(b['avg_bill_total'].values, no_adv) + 1e-9).all()
     # true-up: a planned credit is paid unless last year's balance was above schedule
     sched, bal, cr = s['advance_schedule_m'].values, s['advance_balance_m'].values, s['advance_credit_m'].values
     for t in range(1, len(LY.YEARS)):
@@ -1069,10 +1074,15 @@ def test_advance_sizing_cap_and_true_up(key, nb, src):
 @pytest.mark.parametrize('src', LY.ADVANCE_SOURCES)
 @pytest.mark.parametrize('fin', LY.ADVANCE_FINANCING)
 def test_advance_cautious_sized_and_realized_clears(key, nb, src, fin):
-    """Sized on Cautious recoverable savings and realized Cautious: no balance left in 2050 (within rounding)."""
+    """Sized on Cautious recoverable savings and realized Cautious: no balance left in 2050 (within rounding), unless
+    the cap that keeps the average residential bill at or below BAU stops recovery (Pepco and United Illuminating, where
+    the monthly saving no longer counts transmission cost nobody avoids). Without the cap it clears everywhere."""
     uj, p = _utility(key, nb)
-    r = LY.project_layers(uj, p, scenario='Cautious', overrides={**ADV, ('mechanism', 'advance_recovery_source'): src,
-                                                                  ('mechanism', 'advance_financing'): fin})
+    ov = {**ADV, ('mechanism', 'advance_recovery_source'): src, ('mechanism', 'advance_financing'): fin}
+    r = LY.project_layers(uj, p, scenario='Cautious', overrides=ov)
+    if key in ('PepcoMD', 'UI_CT'):
+        assert r['ss']['advance_balance_m'].iloc[-1] > 1
+        r = LY.project_layers(uj, p, scenario='Cautious', overrides={**ov, ('mechanism', 'advance_cap'): False})
     assert abs(r['ss']['advance_balance_m'].iloc[-1]) < 1e-3
     if key in PINNED or np.sum(r['advance']['recoverable_base_m']) > 0:
         assert r['ss']['advance_credit_m'].sum() > 0
@@ -1113,7 +1123,7 @@ def test_capacity_formulations_reproduce_212efce(key, nb):
     uj, p = _utility(key, nb)
     for sc, forms in ref.items():
         for form, cols in forms.items():
-            r = LY.project_layers(uj, p, scenario=sc, overrides={**(EMBEDDED if form == 'embedded' else {}), **SINGLE_TX})
+            r = LY.project_layers(uj, p, scenario=sc, overrides={**(EMBEDDED if form == 'embedded' else {}), **SINGLE_TX, **BEFORE_DEC30})
             for col, d in cols.items():
                 for case in ('bau', 'ss'):
                     np.testing.assert_array_equal(r[case][col].values, np.array(d[case]), err_msg=f'{sc} {form} {col} {case}')
@@ -1282,7 +1292,7 @@ def test_transmission_formulations_reproduce_fe90816(key, nb):
     uj, p = _utility(key, nb)
     for sc, forms in ref.items():
         for form, cols in forms.items():
-            r = LY.project_layers(uj, p, scenario=sc, overrides=SINGLE_TX if form == 'single' else None)
+            r = LY.project_layers(uj, p, scenario=sc, overrides={**(SINGLE_TX if form == 'single' else {}), **BEFORE_DEC30})
             for col, d in cols.items():
                 for case in ('bau', 'ss'):
                     np.testing.assert_array_equal(r[case][col].values, np.array(d[case]), err_msg=f'{sc} {form} {col} {case}')
@@ -1405,33 +1415,115 @@ def test_rge_transmission_cost_documented():
 
 
 # ---- Transmission usage recovery, published rate base, true-up share, growth-link rule (METHODOLOGY 3.8b, 3.3a, 2.3) ----
-RESPREAD = {('transmission', 'transmission_usage_recovery'): 'respread'}
+@pytest.mark.parametrize('key,nb', UTILS)
+def test_transmission_usage_recovery(key, nb):
+    """respread is the default (set by no utility). With no transmission build avoided, the average household's
+    transmission line is the same in BAU and shared savings. 'none' is the earlier behaviour: BAU, system savings, the
+    pool and the cost shift are the same under both."""
+    uj, p = _utility(key, nb)
+    assert 'transmission_usage_recovery' not in uj['forward_assumptions']['layers']['transmission']['params']
+    assert LY.TRANSMISSION_USAGE_RECOVERY_DEFAULT == 'respread'
+    k = ('transmission', 'transmission_usage_recovery')
+    n, r = LY.project_layers(uj, p, overrides={k: 'none'}), LY.project_layers(uj, p)
+    x = LY.project_layers(uj, p, overrides={k: 'respread'})
+    for case in ('bau', 'ss'):
+        for c in r[case].columns:
+            np.testing.assert_array_equal(x[case][c].values, r[case][c].values)
+    for c in r['bau'].columns:
+        np.testing.assert_array_equal(n['bau'][c].values, r['bau'][c].values)
+    for c in ('savings_pool_m', 'shared_savings_earnings_m', 'transmission_allocation_m', 'transmission_build_avoided_m'):
+        np.testing.assert_array_equal(n['ss'][c].values, r['ss'][c].values)
+    en, er = LY.usage_recovery_effect(n), LY.usage_recovery_effect(r)
+    assert (er['transmission'] == 0).all() and (er['saving'] <= en['saving'] + 1e-9).all()
+    nb_ = LY.project_layers(uj, p, overrides={('transmission', 'load_driven_share'): 0.0})
+    np.testing.assert_allclose(nb_['ss']['avg_bill_transmission'], nb_['bau']['avg_bill_transmission'], rtol=1e-12)
+    with pytest.raises(ValueError, match='transmission_usage_recovery'):
+        LY.project_layers(uj, p, overrides={k: 'other'})
 
 
 @pytest.mark.parametrize('key,nb', UTILS)
-def test_transmission_usage_recovery(key, nb):
-    """none (the default, set by no utility) is today's behaviour. respread: with no transmission build avoided, the
-    average household's transmission line is the same in BAU and shared savings; system savings, pool and the cost
-    shift do not move."""
+@pytest.mark.parametrize('sc', LY.SCENARIOS)
+def test_efficiency_energy_in_pool(key, nb, sc):
+    """The energy value joins the pool and nothing else changes: savings plus earnings, quantities, costs and BAU are the
+    same; customers' saving falls by exactly what earnings rise. Only efficiency above BAU counts."""
     uj, p = _utility(key, nb)
-    assert 'transmission_usage_recovery' not in uj['forward_assumptions']['layers']['transmission']['params']
-    assert LY.TRANSMISSION_USAGE_RECOVERY_DEFAULT == 'none'
-    a = LY.project_layers(uj, p)
-    n = LY.project_layers(uj, p, overrides={('transmission', 'transmission_usage_recovery'): 'none'})
-    r = LY.project_layers(uj, p, overrides=RESPREAD)
-    for case in ('bau', 'ss'):
-        for c in a[case].columns:
-            np.testing.assert_array_equal(a[case][c].values, n[case][c].values)
-    for c in r['bau'].columns:
-        np.testing.assert_array_equal(a['bau'][c].values, r['bau'][c].values)
-    for c in ('savings_pool_m', 'shared_savings_earnings_m', 'transmission_allocation_m', 'transmission_build_avoided_m'):
-        np.testing.assert_array_equal(a['ss'][c].values, r['ss'][c].values)
-    ea, er = LY.usage_recovery_effect(a), LY.usage_recovery_effect(r)
-    assert (er['transmission'] == 0).all() and (er['saving'] <= ea['saving'] + 1e-9).all()
-    nb_ = LY.project_layers(uj, p, overrides={**RESPREAD, ('transmission', 'load_driven_share'): 0.0})
-    np.testing.assert_allclose(nb_['ss']['avg_bill_transmission'], nb_['bau']['avg_bill_transmission'], rtol=1e-12)
-    with pytest.raises(ValueError, match='transmission_usage_recovery'):
-        LY.project_layers(uj, p, overrides={('transmission', 'transmission_usage_recovery'): 'other'})
+    assert LY.EE_ENERGY_IN_POOL_DEFAULT is True
+    k = ('mechanism', 'ee_energy_in_pool')
+    a, b = LY.project_layers(uj, p, scenario=sc, overrides={k: False}), LY.project_layers(uj, p, scenario=sc)
+    np.testing.assert_allclose(b['ss']['savings_pool_m'] - a['ss']['savings_pool_m'], b['ss']['ee_energy_value_m'], atol=1e-8)
+    for c in ('ee_gwh', 'ee_spend_m', 'rr_core_m', 'capex_m', 'program_rr_m', 'capacity_cost_m', 'equity_return_m'):
+        np.testing.assert_array_equal(a['ss'][c].values, b['ss'][c].values)
+    for c in a['bau'].columns:
+        np.testing.assert_array_equal(a['bau'][c].values, b['bau'][c].values)
+    cs, e = 'Customer savings ($B, undiscounted nominal)', 'Shared savings earnings ($B, undiscounted nominal)'
+    A, B = LY.system_summary(a), LY.system_summary(b)
+    assert A[cs] + A[e] == pytest.approx(B[cs] + B[e], rel=1e-12)
+    assert B[e] >= A[e] - 1e-12
+    assert B['of which efficiency energy ($B, undiscounted nominal)'] == pytest.approx(b['ss']['ee_energy_value_m'].sum() / 1e3, rel=1e-12)
+    z = LY.project_layers(uj, p, scenario=sc, overrides={('programs', 'ee_incremental_savings_pct'): 0.0})
+    assert (z['ss']['ee_energy_value_m'] == 0).all()          # BAU efficiency programs earn no share
+
+
+# Central, $B undiscounted nominal 2026-2050, respread on: the author's independent run at 4669a54
+EE_POOL_CHECK = {'ConEd': (39.73, 37.48, 13.82, 16.06), 'RGE': (4.78, 4.50, 1.65, 1.93), 'DomVA': (18.90, 15.99, 3.95, 6.85),
+                 'PepcoMD': (4.19, 3.18, 0.36, 1.36), 'EversourceCT': (4.77, 3.82, 0.68, 1.64), 'UI_CT': (0.67, 0.47, 0.00, 0.20),
+                 'PECO': (6.38, 5.62, 1.65, 2.41), 'PPL': (6.81, 5.31, 0.77, 2.27)}
+
+
+@pytest.mark.parametrize('key,nb', [u for u in UTILS if u[0] in EE_POOL_CHECK])
+def test_efficiency_pool_independent_check(key, nb):
+    uj, p = _utility(key, nb)
+    got = []
+    for m in ('Customer savings ($B, undiscounted nominal)', 'Shared savings earnings ($B, undiscounted nominal)'):
+        for v in (False, True):
+            got.append(LY.system_summary(LY.project_layers(uj, p, overrides={('mechanism', 'ee_energy_in_pool'): v}))[m])
+    assert got == pytest.approx(EE_POOL_CHECK[key], abs=0.0151)
+
+
+@pytest.mark.parametrize('key,nb', UTILS)
+def test_efficiency_at_scale_and_income(key, nb):
+    """1x at today's cost is Central; more efficiency saves more energy; dearer efficiency saves customers less; the cap
+    is never exceeded. The capitalised cost earns a return in proportion to the share capitalised."""
+    uj, p = _utility(key, nb)
+    t = LY.efficiency_at_scale(uj, p)
+    cs = 'Customer savings ($B, undiscounted nominal)'
+    assert list(zip(t['scale'], t['cost scale'])) == [(m, c) for m in LY.EE_SCALES for c in LY.EE_COST_SCALES]
+    assert t[cs].iloc[0] == LY.system_summary(LY.project_layers(uj, p, scenario='Central'))[cs]
+    cap = LY.efficiency_potential(uj, p)[0]
+    spec = uj['forward_assumptions']['efficiency_potential']['params']['max_incremental_pct']
+    assert spec['status'] in ('sourced', 'derived', '_VERIFY') and spec['source'] and spec['as_of']
+    assert (cap is None) == (key == 'PepcoMD')            # Maryland documents a lower bound only
+    x0 = t['efficiency above BAU (share of sales a year)'].iloc[0]
+    assert (t['efficiency above BAU (share of sales a year)'] <= max(cap or 1.0, x0) + 1e-15).all()
+    one = t[t['cost scale'] == 1.0]
+    assert one['Efficiency 2050 (GWh)'].is_monotonic_increasing
+    assert (t[t['cost scale'] == 1.5][cs].values < one[cs].values).all()
+    i = LY.efficiency_income(uj, p)
+    r = i['equity return on capitalised cost']
+    assert r[0.0] == 0 and r[1.0] == pytest.approx(2 * r[0.5], rel=1e-9) and r[0.5] > 0
+
+
+def test_peco_transmission_after_plan():
+    """After the plan (2029) PECO's transmission rate base follows a stated investment level, in 2029 $ rising with
+    inflation, less 3.5% a year; the plan years do not move; no other utility has the input."""
+    uj, p = _utility(*next(u for u in UTILS if u[0] == 'PECO'))
+    k = ('bau_plan', 'transmission_post_plan_capex_m')
+    sp = uj['forward_assumptions']['bau_plan']['params'][k[1]]
+    assert (sp['low'], sp['central'], sp['high']) == (200, 640, 925) and sp['status'] == '_VERIFY'
+    line = {lv: LY.project_layers(uj, p, overrides={k: lv})['bau'].set_index('year')['avg_bill_transmission'] for lv in LY.LEVELS}
+    old = LY.project_layers(uj, p, overrides={k: None})['bau'].set_index('year')['avg_bill_transmission']
+    for lv in LY.LEVELS:
+        np.testing.assert_array_equal(line[lv].loc[:2029], old.loc[:2029])
+    assert (line['low'].loc[2030:] < line['central'].loc[2030:]).all() and (line['central'].loc[2030:] < line['high'].loc[2030:]).all()
+    r = LY.project_layers(uj, p, overrides={('large_load', 'path_mw_added'): 'low'})['bau'].set_index('year')
+    rb = uj['forward_assumptions']['bau_plan']['params']['transmission_plan_rate_base_m']['value']
+    rb30 = rb[-1] * 0.965 + 640 * 1.025
+    ll0 = r['large_load_mw'].iloc[0]
+    exp = (rb30 / rb[1]) * (r.loc[2026, 'peak_mw'] + ll0) / (r.loc[2030, 'peak_mw'] + ll0)
+    assert r.loc[2030, 'bill_transmission'] / r.loc[2026, 'bill_transmission'] == pytest.approx(exp, rel=1e-3)
+    for key, nb in UTILS:
+        if key != 'PECO':
+            assert k[1] not in _utility(key, nb)[0]['forward_assumptions']['bau_plan']['params']
 
 
 def test_ppl_published_rate_base():
@@ -1475,7 +1567,7 @@ def test_growth_link_rule(key, nb):
 
 @pytest.mark.parametrize('key,nb', UTILS)
 def test_savings_by_source(key, nb):
-    """Sources add up to customer savings plus earnings; efficiency energy earns nothing."""
+    """Sources add up to customer savings plus earnings; efficiency energy earns nothing only when it is outside the pool."""
     uj, p = _utility(key, nb)
     for sc in LY.SCENARIOS:
         r = LY.project_layers(uj, p, scenario=sc)
@@ -1483,4 +1575,6 @@ def test_savings_by_source(key, nb):
         assert t.loc['total', 'customers'] == pytest.approx(m['Customer savings ($B, undiscounted nominal)'], rel=1e-9)
         assert t.loc['total', 'earnings'] == pytest.approx(m['Shared savings earnings ($B, undiscounted nominal)'], rel=1e-9, abs=1e-12)
         assert t.loc['total', 'pool'] == pytest.approx(r['ss']['savings_pool_m'].sum() / 1e3, rel=1e-9, abs=1e-9)
+        assert t.loc['efficiency energy', 'in_pool'] is True
+        t = LY.savings_by_source(LY.project_layers(uj, p, scenario=sc, overrides=BEFORE_DEC30))
         assert t.loc['efficiency energy', 'earnings'] == 0

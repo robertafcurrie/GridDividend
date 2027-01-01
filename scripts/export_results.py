@@ -289,8 +289,17 @@ def run_block(uj, params, scenario, run=None):
         'value_flows_m': sankey(flows)}
 
 
+EFFICIENCY_NOTE = (
+    "efficiency_at_scale[pace]: what-ifs, not forecasts. Central with 1x, 1.5x and 2x its efficiency above BAU, each at today's "
+    "cost and at 1.5x that cost, capped at the documented potential (max_incremental_pct; cap_binds where the cap cuts the "
+    "volume asked). Sharing the saving does not by itself make the model do more efficiency. efficiency_income[pace]: the "
+    "utility's income from efficiency at ee_capitalised 0, 0.5 and 1: the equity return on the capitalised program cost and "
+    "its share of the net saving, separately ($B undiscounted nominal). Only efficiency above BAU counts in either.")
+
 LARGE_LOAD_NOTE = (
-    "large_load_scenarios[pace]: Central with different large-load rules and outcomes. todays_tariff = the Central run "
+    "ILLUSTRATIVE shares: the 25 / 50 / 75% of transmission growth that large loads are assumed to cause, and the half "
+    "removed in no_data_centres, are assumptions with no evidence from the utility; don't read a net effect on the bill "
+    "from them as a finding. large_load_scenarios[pace]: Central with different large-load rules and outcomes. todays_tariff = the Central run "
     "(large loads take their peak-load share of all transmission cost). pay_their_way_25 / 50 / 75 = large loads also pay "
     "for 25 / 50 / 75% of the growth in transmission rate base (an assumption) and keep their share of the rest; for PPL "
     "this stands for a rule proposed in September 2026 and pending before the PUC, not policy. built_no_load / "
@@ -298,9 +307,8 @@ LARGE_LOAD_NOTE = (
     "collateral, minimum payments and exit fees are left out. no_data_centres = no added load, and half of the growth in "
     "transmission rate base (the same assumption) is not built. transmission_line_effect_usd_month: the data-centre effect on the "
     "average household's transmission line = building (built_no_load - no_data_centres) + sharing (todays_tariff - "
-    "built_no_load). It occurs in BAU and shared savings alike, so it is not a shared saving. Customer savings and "
-    "earnings are the same in every scenario; the monthly saving moves only because each kWh saved is worth the "
-    "transmission rate.")
+    "built_no_load). It occurs in BAU and shared savings alike, so it is not a shared saving. Customer savings, "
+    "earnings and the monthly saving are the same in every scenario.")
 
 
 def headline(run):
@@ -331,7 +339,8 @@ def large_load_block(uj, params):
     for k, x in sc.items():
         b, s = x['run']['bau'], x['run']['ss']
         out['scenarios'][k] = {
-            'label': x['label'], 'transmission_cost_treatment': x['rule'], 'inputs': x['inputs'],
+            'label': x['label'], 'illustrative_share': k.startswith('pay_') or k == 'no_data_centres',
+            'transmission_cost_treatment': x['rule'], 'inputs': x['inputs'],
             'yearly': {'year': YEARS,
                        'avg_residential_bill_usd_month': {
                            case: {c: _r(d[f'avg_bill_{c}']) for c in LY.CATEGORIES} | {'total': _r(d['avg_bill_total'])}
@@ -340,6 +349,26 @@ def large_load_block(uj, params):
                        'large_load_mw': _r(b['large_load_mw'], 1)},
             'headline': headline(x['run'])}
     return out
+
+
+def efficiency_block(uj, params):
+    """Efficiency at scale (what-ifs) and the utility's income from efficiency at Central, with the cap and its source."""
+    cap, spec = LY.efficiency_potential(uj, params)
+    rows = [{'scale': r['scale'], 'cost_scale': r['cost scale'], 'cap_binds': bool(r['cap binds']),
+             'scale_achieved': float(r['scale achieved']),
+             'efficiency_above_bau_pct_sales_yr': float(r['efficiency above BAU (share of sales a year)']),
+             'efficiency_2050_gwh': float(r['Efficiency 2050 (GWh)']),
+             'customer_savings_b_undiscounted': float(r['Customer savings ($B, undiscounted nominal)']),
+             'customer_savings_b_npv3': float(r['Customer savings ($B, NPV 3%, 2026 $)']),
+             'shared_savings_earnings_b': float(r['Shared savings earnings ($B, undiscounted nominal)']),
+             'monthly_saving_2035': float(r['Monthly saving 2035 ($, nominal)']),
+             'monthly_saving_2050': float(r['Monthly saving 2050 ($, nominal)'])}
+            for _, r in LY.efficiency_at_scale(uj, params).iterrows()]
+    inc = LY.efficiency_income(uj, params)
+    names = {'program cost': 'program_cost_b', 'equity return on capitalised cost': 'equity_return_b',
+             'share of the net saving': 'share_of_net_saving_b', 'both': 'both_b'}
+    return ({'max_incremental_pct': cap, 'source': spec and spec['source'], 'status': spec and spec['status'], 'cases': rows},
+            {f'{x:.1f}': {v: float(inc.loc[x, k]) for k, v in names.items()} for x in inc.index})
 
 
 def fast_start_block(uj, params, scenario):
@@ -519,7 +548,10 @@ def build_export(key):
                         'dollar_basis': 'Nominal dollars. Cumulative figures undiscounted unless labelled npv3_2026 (NPV at 3%, 2026 dollars). Bills are the average residential bill, $/month.',
                         'pool_setting': {'pool_basis': mech.get('pool_basis', 'revenue_requirement'),
                                          'utility_share_central': mech['utility_share'],
-                                         'negative_pools': 'carried forward', 'roe_in_pool': False},
+                                         'negative_pools': 'carried forward', 'roe_in_pool': False,
+                                         'efficiency_energy_in_pool': LY.EE_ENERGY_IN_POOL_DEFAULT},
+                        'transmission_usage_recovery': LY.TRANSMISSION_USAGE_RECOVERY_DEFAULT,
+                        'efficiency_at_scale_note': EFFICIENCY_NOTE,
                         'bau_basis': 'published_plan',
                         'residential_sales_share': params['residential_sales_share'],
                         'flows_note': 'Customer savings split residential / business by the residential share of sales (EIA-861, 2024).',
@@ -538,10 +570,15 @@ def build_export(key):
     out['lookback'] = LB.lookback_export(key, uj0)
     if uj0['forward_assumptions'].get('large_load'):
         out['metadata']['large_load_note'] = LARGE_LOAD_NOTE
+    if uj0['forward_assumptions']['bau_plan'].get('_transmission_plan_note'):
+        out['metadata']['transmission_plan_note'] = uj0['forward_assumptions']['bau_plan']['_transmission_plan_note']
     for pace in LY.PACES:
         uj = with_pace(uj0, pace)
         out['runs'][pace] = {sc: run_export(uj, params, sc) for sc in LY.SCENARIOS}
         out['tornado'][pace] = tornado_rows(uj, params)
+        at_scale, income = efficiency_block(uj, params)
+        out.setdefault('efficiency_at_scale', {})[pace] = at_scale
+        out.setdefault('efficiency_income', {})[pace] = income
         if uj0['forward_assumptions'].get('large_load'):
             out.setdefault('large_load_scenarios', {})[pace] = large_load_block(uj, params)
         out.setdefault('advance_stress', {})[pace] = advance_block(uj, params, 'Cautious', sizing='Central')

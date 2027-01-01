@@ -410,6 +410,18 @@
         "status": "derived"
       }
     },
+    "efficiency_potential": {
+      "label": "Efficiency potential (caps the efficiency-at-scale what-ifs; no scenario reads it)",
+      "params": {
+        "max_incremental_pct": {
+          "value": 0.0112,
+          "unit": "most first-year savings above BAU, share of sales per year",
+          "source": "Connecticut DEEP, 2013 Comprehensive Energy Strategy, Appendix A: all cost-effective savings of 1.8% (residential), 2.7% (commercial) and 2.3% (industrial) of sales a year; the lowest class rate is used for all sales. Statewide and dated: a proxy, less today's pace, 0.68% (EIA-861 2025).",
+          "as_of": "2026-12-30",
+          "status": "_VERIFY"
+        }
+      }
+    },
     "layers": {
       "system_needs": {
         "enabled": true,

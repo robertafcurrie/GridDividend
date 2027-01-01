@@ -348,6 +348,18 @@
         "status": "_VERIFY"
       }
     },
+    "efficiency_potential": {
+      "label": "Efficiency potential (caps the efficiency-at-scale what-ifs; no scenario reads it)",
+      "params": {
+        "max_incremental_pct": {
+          "value": 0.0072,
+          "unit": "most first-year savings above BAU, share of sales per year",
+          "source": "Optimal Energy for NRDC, Analysis of Energy Efficiency Savings Targets in New York State (5 Apr 2018, Table 1): average annual potential about 3.15% of load. Statewide, dated and built from Massachusetts studies: a proxy, not a RG&E study (none was located), less today's pace, 2.43% (EIA-861 2025: 172,822 MWh of 7.12 TWh).",
+          "as_of": "2026-12-30",
+          "status": "_VERIFY"
+        }
+      }
+    },
     "layers": {
       "system_needs": {
         "enabled": true,

@@ -88,26 +88,19 @@ UI has **no ESI tracker and no CTA rate**.
 
 ## The earnings opportunity at UI
 
-**Before and after making ESS storage BAU** (savings pool, $M nominal, Central / Ambitious):
+| | Cautious | Central | Ambitious |
+|---|---:|---:|---:|
+| Monthly saving 2035 / 2050 | 0.33 / 0.34 | 1.25 / 3.41 | 3.15 / 10.43 |
+| Customer savings 2026–50, $B undiscounted (NPV 3%) | 0.11 (0.07) | 0.47 (0.30) | 1.34 (0.83) |
+| Shared savings earnings, $B undiscounted | 0.05 | 0.20 | 0.57 |
 
-| Year | Before: Central | Before: Ambitious | After: Central | After: Ambitious |
-|---|---:|---:|---:|---:|
-| 2028 | −1.9 | −3.5 | −1.4 | −2.5 |
-| 2030 | −3.2 | −2.7 | −1.8 | −1.4 |
-| 2031 | −3.7 | −1.8 | −1.8 | −0.2 |
-| 2035 | −6.9 | 7.4 | −3.5 | 3.8 |
-| 2040 | −7.1 | 30.1 | −2.6 | 22.8 |
-| 2045 | −6.0 | 49.5 | −3.0 | 37.5 |
-| 2050 | −0.8 | 72.2 | 2.4 | 56.8 |
-| Cumulative 2026–2050 | −117.6 | 632.9 | −42.4 | 485.2 |
+**Efficiency energy in the pool opens the opportunity.** Before 30 December 2026 the pool carried the cost of efficiency and not the energy it saves. It was negative in almost every year, and UI earned nothing at Cautious or Central. With both in the pool (METHODOLOGY 3.9b), the pool is positive from 2028 and Central earnings are $0.20B (undiscounted nominal).
 
-**At Central the pool gets better.** The cost per kW-year is higher ($308 against $150), but shared savings now pays only for storage above ESS (28 MW by 2035, against 118 MW before).
+- Of the gross value at Central, $0.71B is efficiency energy, $0.36B delivery and $0.28B capacity. Program costs take off $0.74B.
+- **At Cautious the residential bill is about 1 cent a month above BAU in 2041–2043**, and below it in every other year from 2028. Total customer savings stay positive.
+- **Storage:** shared savings pays only for storage above the ESS programme (28 MW by 2035), at the ESS incentive level ($308/kW-yr).
 
-The pool is still negative in almost every year, and negative years carry forward, so UI earns **no shared savings earnings at Cautious or Central**. Ambitious earnings fall from $0.19B to $0.15B (undiscounted nominal), because less storage now counts as shared savings.
-
-Customers still save at Central: $0.67B undiscounted ($0.42B NPV 3%), $7.80/month in 2050. Most of that is efficiency energy ($0.71B) and capacity ($0.28B), which sit outside the pool; program costs net against them.
-
-Conditions that would open an earnings opportunity:
+Conditions that would make it larger:
 - a capital plan with more growth-driven work (peak grows 1.17% a year, while the plan path is about $70–80M a year);
 - cheaper flexibility than the ESS incentive levels;
 - efficiency delivered at the national cost.

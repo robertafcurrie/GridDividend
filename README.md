@@ -69,36 +69,34 @@ Figures are Central, with the Cautious–Ambitious range in brackets, on **publi
 
 | | Con Edison | Dominion VA | Pepco MD | RG&E |
 |---|---|---|---|---|
-| **Customer savings 2026–2050, $B undiscounted** | **39.7** (11.0–62.9) | **18.9** (5.9–49.4) | **4.2** (2.3–5.7) | **4.8** (1.6–7.4) |
-| Customer savings, $B NPV 3% (2026 $) | 23.4 (6.6–37.3) | 11.3 (3.6–29.4) | 2.6 (1.5–3.5) | 2.9 (1.0–4.5) |
-| Average residential bill, $/month lower in 2035 | 14.64 (4.33–22.63) | 5.63 (2.60–12.62) | 9.96 (6.18–12.63) | 11.65 (4.47–17.55) |
-| Average residential bill, $/month lower in 2050 | 112.09 (25.07–158.67) | 16.05 (5.46–41.33) | 23.58 (11.56–31.78) | 48.96 (15.75–69.51) |
-| 2050 saving as % of the BAU delivery bill | 23% (5%–32%) | 13% (4%–33%) | 15% (7%–20%) | 11% (4%–16%) |
+| **Customer savings 2026–2050, $B undiscounted** | **37.5** (9.9–58.4) | **16.0** (4.3–43.3) | **3.2** (1.6–4.5) | **4.5** (1.5–6.8) |
+| Customer savings, $B NPV 3% (2026 $) | 22.0 (5.9–34.5) | 9.5 (2.6–25.6) | 2.0 (1.0–2.8) | 2.7 (0.9–4.2) |
+| Average residential bill, $/month lower in 2035 | 13.94 (3.98–21.24) | 3.44 (1.43–7.99) | 4.45 (2.45–6.10) | 10.72 (4.00–15.69) |
+| Average residential bill, $/month lower in 2050 | 110.72 (24.38–155.92) | 11.97 (3.25–33.57) | 12.70 (4.22–18.89) | 47.04 (14.79–65.66) |
+| 2050 saving as % of the BAU delivery bill | 22% (5%–32%) | 10% (3%–27%) | 8% (3%–12%) | 11% (3%–15%) |
 | New flexible MW by 2050 | 3,576 (466–3,729) | 2,547 (181–7,014) | 327 (169–660) | 545 (7–545) |
 | Upgrade Delay avoided, MW-years (MW affected in BAU) | 119 (22–125) of 57 MW | 408 (36–496) of 221 MW | 29 (15–30) of 9 MW | 0.5 (0.3–0.5) of 0.4 MW |
-| Shared savings earnings, $B undiscounted | 13.82 (3.10–20.54) | 3.95 (0.31–12.36) | 0.36 (0.02–0.75) | 1.65 (0.48–2.37) |
+| Shared savings earnings, $B undiscounted | 16.06 (4.22–25.03) | 6.85 (1.85–18.54) | 1.36 (0.70–1.94) | 1.93 (0.62–2.93) |
 
 **Connecticut** (ISO New England; same basis, 700 kWh/month; added 2 November 2026). Both plans are derived paths, not published plans (`_VERIFY`; see the data notes):
 
 | | Eversource CT (CL&P) | United Illuminating |
 |---|---|---|
-| **Customer savings 2026–2050, $B undiscounted** | **4.8** (1.9–10.1) | **0.7** (0.2–1.8) |
-| Customer savings, $B NPV 3% (2026 $) | 2.9 (1.2–6.2) | 0.4 (0.1–1.1) |
-| Average residential bill, $/month lower in 2035 | 6.90 (3.19–13.54) | 4.10 (1.65–9.12) |
-| Average residential bill, $/month lower in 2050 | 19.66 (7.76–38.81) | 7.80 (2.00–19.05) |
-| 2050 saving as % of the BAU delivery bill | 12% (5%–23%) | 8% (2%–19%) |
+| **Customer savings 2026–2050, $B undiscounted** | **3.8** (1.4–8.1) | **0.5** (0.1–1.3) |
+| Customer savings, $B NPV 3% (2026 $) | 2.3 (0.9–5.0) | 0.3 (0.1–0.8) |
+| Average residential bill, $/month lower in 2035 | 3.81 (1.65–7.37) | 1.25 (0.33–3.15) |
+| Average residential bill, $/month lower in 2050 | 14.15 (5.00–27.81) | 3.41 (0.34–10.43) |
+| 2050 saving as % of the BAU delivery bill | 9% (3%–17%) | 3% (0%–10%) |
 | New flexible MW by 2050 | 381 (86–953) | 142 (10–327) |
 | Upgrade Delay avoided, MW-years (MW affected in BAU) | 46 (7–61) of 26 MW | 14 (1–22) of 12 MW |
-| Shared savings earnings, $B undiscounted | 0.68 (0.12–1.58) | 0.00 (0.00–0.15) |
+| Shared savings earnings, $B undiscounted | 1.64 (0.60–3.49) | 0.20 (0.05–0.57) |
 
 **Energy Storage Solutions is BAU.** Connecticut's ESS programme (580 MW by 2030, recovered through the NBFMCC) is in BAU in both cases. Only storage above it counts as shared savings, costed from the ESS incentives at $308/kW-yr (Central).
 
-**United Illuminating's pool** is negative in almost every year at Central: −$42M cumulative, positive only from 2048. So there are no shared savings earnings at Cautious or Central. Its capex plan is small (about $70–80M a year after its 2025 capital cut), and ISO-NE capacity is cheap (about a quarter of PJM's 2026 price). The opportunity opens with:
+**United Illuminating's opportunity is small.** Shared savings earnings are $0.20B at Central (0.05–0.57), and most of the value is efficiency energy ($0.71B of $1.41B gross). Without efficiency energy in the pool, UI earned nothing at Central. Its capex plan is small (about $70–80M a year after its 2025 capital cut), and ISO-NE capacity is cheap (about a quarter of PJM's 2026 price). At Cautious the residential bill is about 1 cent a month above BAU in 2041–2043. The opportunity grows with:
 - a larger growth-driven plan;
 - cheaper flexibility;
 - efficiency at the national cost.
-
-Customers still save, mostly through efficiency and capacity.
 
 **Public benefits.** Today's Connecticut bills carry a temporary public-benefits credit. From May 2027 the model returns the bonded part of it (central; the full pre-credit level is the high case).
 
@@ -106,16 +104,16 @@ Customers still save, mostly through efficiency and capacity.
 
 | | PECO | PPL Electric |
 |---|---|---|
-| **Customer savings 2026–2050, $B undiscounted** | **6.4** (1.5–14.3) | **6.8** (3.0–12.7) |
-| Customer savings, $B NPV 3% (2026 $) | 3.9 (0.9–8.7) | 4.2 (1.9–7.8) |
-| Average residential bill, $/month lower in 2035 | 5.47 (1.55–11.01) | 7.47 (3.74–12.45) |
-| Average residential bill, $/month lower in 2050 | 20.16 (5.47–40.61) | 21.77 (10.16–37.08) |
-| 2050 saving as % of the BAU delivery bill | 9% (3%–19%) | 12% (5%–20%) |
+| **Customer savings 2026–2050, $B undiscounted** | **5.6** (1.5–12.8) | **5.3** (2.3–10.4) |
+| Customer savings, $B NPV 3% (2026 $) | 3.4 (0.9–7.7) | 3.3 (1.4–6.4) |
+| Average residential bill, $/month lower in 2035 | 4.34 (1.55–8.73) | 4.60 (2.25–8.19) |
+| Average residential bill, $/month lower in 2050 | 17.72 (5.47–35.68) | 15.01 (6.66–27.05) |
+| 2050 saving as % of the BAU delivery bill | 8% (3%–17%) | 8% (4%–14%) |
 | New flexible MW by 2050 | 521 (5–1,864) | 455 (9–1,521) |
 | Upgrade Delay avoided, MW-years (MW affected in BAU) | 51 (0–84) of 31 MW | 21 (21–21) of 4 MW |
-| Shared savings earnings, $B undiscounted | 1.65 (0.63–3.96) | 0.77 (0.19–2.23) |
+| Shared savings earnings, $B undiscounted | 2.41 (0.63–5.49) | 2.27 (0.97–4.47) |
 
-**Large loads are kept apart.** PPL Electric expects about 7,000 MW of new data-centre load by 2030, close to its whole present peak. The model holds it in a separate block. It changes the transmission line on everyone's bill, in BAU and shared savings alike, and no system-wide saving or earnings figure. Named scenarios show who pays for transmission: today's tariff, large loads paying for what they cause, a plan built for load that doesn't come, and no data centres (METHODOLOGY 3.2a).
+**Large loads are kept apart.** PPL Electric expects about 7,000 MW of new data-centre load by 2030, close to its whole present peak. The model holds it in a separate block. It changes the transmission line on everyone's bill, in BAU and shared savings alike, and no system-wide saving or earnings figure. Named scenarios show who pays for transmission: today's tariff, large loads paying for what they cause, a plan built for load that doesn't come, and no data centres (METHODOLOGY 3.2a). The shares of transmission growth that large loads are said to cause (25, 50 and 75%) are illustrative.
 
 **Published-plan vs model-derived BAU (Central).** The capital plans call for more distribution spending than the network model generated (Pepco is the exception), so there is more to defer and right-size. Connecticut's "plan" columns use the derived paths described above. The model-derived BAU remains selectable (`bau_plan.basis: 'model'`). All $ nominal.
 
@@ -123,27 +121,27 @@ Customers still save, mostly through efficiency and capacity.
 |---|---|---|---|---|---|---|
 | BAU average bill 2050, $/month: model → plan | 512 → 653 | 299 → 334 | 424 → 432 | 337 → 580 | 330 → 389 | 302 → 325 |
 | BAU distribution capex 2026–2050, $B: model → plan | 150 → 220 | 50 → 80 | 9 → 8 | 8 → 28 | 16 → 28 | 1.9 → 2.7 |
-| Customer savings, $B undiscounted: model → plan | 12.3 → 39.7 | 11.4 → 18.9 | 3.6 → 4.2 | 1.5 → 4.8 | 1.8 → 4.8 | 0.5 → 0.7 |
-| 2050 bill $/month lower: model → plan | 19.12 → 112.09 | 9.11 → 16.05 | 15.46 → 23.58 | 6.68 → 48.96 | 5.64 → 19.66 | 4.14 → 7.80 |
-| Shared savings earnings, $B undiscounted: model → plan | 2.08 → 13.82 | 0.72 → 3.95 | 0.09 → 0.36 | 0.25 → 1.65 | 0.00 → 0.68 | 0.00 → 0.00 |
+| Customer savings, $B undiscounted: model → plan | 10.1 → 37.5 | 8.5 → 16.0 | 2.6 → 3.2 | 1.2 → 4.5 | 1.3 → 3.8 | 0.3 → 0.5 |
+| 2050 bill $/month lower: model → plan | 17.75 → 110.72 | 5.74 → 11.97 | 6.42 → 12.70 | 4.76 → 47.04 | 1.62 → 14.15 | 0.80 → 3.41 |
+| Shared savings earnings, $B undiscounted: model → plan | 4.32 → 16.06 | 3.63 → 6.85 | 1.10 → 1.36 | 0.52 → 1.93 | 0.54 → 1.64 | 0.14 → 0.20 |
 
 **Additional opportunity if electrification follows state policy.** Central BAU load follows each utility's own forecast. If electrification instead follows state policy (the model's earlier assumptions), load grows faster, the plans' growth-driven spending scales up, and there is more to defer. Customer savings, $B undiscounted nominal:
 
 | | Con Edison | Dominion VA | Pepco MD | RG&E | Eversource CT | UI |
 |---|---|---|---|---|---|---|
-| Cautious: utility forecast → state policy (additional) | 11.0 → 13.2 (+2.3) | 5.9 → 6.2 (+0.3) | 2.3 → 2.6 (+0.3) | 1.6 → 2.1 (+0.5) | 1.89 → 1.94 (+0.05) | 0.16 → 0.18 (+0.02) |
-| Central: utility forecast → state policy (additional) | 39.7 → 48.9 (+9.2) | 18.9 → 19.6 (+0.7) | 4.2 → 4.9 (+0.7) | 4.8 → 6.7 (+2.0) | 4.77 → 4.94 (+0.17) | 0.67 → 0.77 (+0.10) |
-| Ambitious: utility forecast → state policy (additional) | 62.9 → 85.8 (+22.9) | 49.4 → 53.6 (+4.1) | 5.7 → 6.8 (+1.1) | 7.4 → 10.3 (+2.9) | 10.06 → 10.57 (+0.51) | 1.77 → 2.00 (+0.23) |
-| Central 2050 saving, $/month nominal: utility forecast → state policy | 112.09 → 123.77 | 16.05 → 15.57 | 23.58 → 26.62 | 48.96 → 64.11 | 19.66 → 19.75 | 7.80 → 7.88 |
+| Cautious: utility forecast → state policy (additional) | 9.9 → 12.0 (+2.2) | 4.3 → 4.5 (+0.2) | 1.6 → 1.9 (+0.3) | 1.5 → 1.9 (+0.5) | 1.41 → 1.45 (+0.04) | 0.11 → 0.12 (+0.02) |
+| Central: utility forecast → state policy (additional) | 37.5 → 46.5 (+9.0) | 16.0 → 16.6 (+0.6) | 3.2 → 3.8 (+0.6) | 4.5 → 6.4 (+1.9) | 3.82 → 3.97 (+0.15) | 0.47 → 0.54 (+0.07) |
+| Ambitious: utility forecast → state policy (additional) | 58.4 → 81.1 (+22.7) | 43.3 → 47.1 (+3.8) | 4.5 → 5.5 (+1.0) | 6.8 → 9.7 (+2.8) | 8.15 → 8.63 (+0.48) | 1.34 → 1.53 (+0.19) |
+| Central 2050 saving, $/month nominal: utility forecast → state policy | 110.72 → 122.43 | 11.97 → 11.59 | 12.70 → 16.13 | 47.04 → 62.32 | 14.15 → 14.30 | 3.41 → 3.62 |
 
-**In context.** The 2050 monthly saving (Central) is about 16 times Con Edison's latest residential rate-case increase ($6.81/month, rate year 1 at 600 kWh, Case 25-E-0072), 8 times RG&E's temporary-rate increase (+4.0% of electric revenue, about $6.38/month on the modelled bill), 6 times Pepco's ($3.94/month, Order No. 92607), 1.4 times Dominion's ($11.24/month in 2026 at 1,000 kWh, PUR-2025-00058) and 0.8 times UI's (about $9.99/month at 750 kWh, Docket 24-10-04 final decision). CL&P's first general rate case since 2017 is pending (Docket 26-05-10), so it has no recent increase to compare. The saving is in 2050 dollars and the increases in their rate years; see the CHANGELOG for 2035 multiples.
+**In context.** The 2050 monthly saving (Central) is about 16 times Con Edison's latest residential rate-case increase ($6.81/month, rate year 1 at 600 kWh, Case 25-E-0072), 7 times RG&E's temporary-rate increase (+4.0% of electric revenue, about $6.38/month on the modelled bill), 3 times Pepco's ($3.94/month, Order No. 92607), 1.1 times Dominion's ($11.24/month in 2026 at 1,000 kWh, PUR-2025-00058) and 0.3 times UI's (about $9.99/month at 750 kWh, Docket 24-10-04 final decision). CL&P's first general rate case since 2017 is pending (Docket 26-05-10), so it has no recent increase to compare. The saving is in 2050 dollars and the increases in their rate years.
 
-**Residential vs non-residential.** By default the pool's customer share is split by sales, as today's delivery rates do. `mechanism.customer_allocation` can split it equally per customer (EIA-861 counts) or by a custom share. Costs follow the benefits they buy, and only savings are reallocated: the network revenue-requirement reduction net of earnings. In New York this includes the transmission upgrades deferred, which are in the utility's rate base and recovered in delivery rates. Program costs and load-following savings, including PJM transmission, stay split by sales. Per customer, Central residential savings rise from $10.3B to $27.0B for Con Edison, $5.8B to $10.2B for Dominion, $2.0B to $3.5B for RG&E, $2.4B to $3.8B for Eversource CT, $1.7B to $2.1B for Pepco and $0.3B to $0.5B for UI (undiscounted nominal; METHODOLOGY 3.10b; export `allocation_sweep`).
+**Residential vs non-residential.** By default the pool's customer share is split by sales, as today's delivery rates do. `mechanism.customer_allocation` can split it equally per customer (EIA-861 counts) or by a custom share. Costs follow the benefits they buy, and only savings are reallocated: the network revenue-requirement reduction net of earnings. In New York this includes the transmission upgrades deferred, which are in the utility's rate base and recovered in delivery rates. Program costs and load-following savings, including PJM transmission, stay split by sales. Per customer, Central residential savings rise from $9.8B to $25.1B for Con Edison, $4.9B to $7.6B for Dominion, $1.9B to $3.2B for RG&E and $1.9B to $2.9B for Eversource CT. They barely move for Pepco ($1.3B to $1.3B) and UI ($0.2B to $0.3B), where most of the saving is energy and capacity, which stay split by sales (undiscounted nominal; METHODOLOGY 3.10b; export `allocation_sweep`).
 
 **How each utility got here, 2021–2026.** A look-back module (`engine/lookback.py`, METHODOLOGY section 12) covers all eight utilities. It tracks the residential bill like for like (EIA-861, 2021–2025, delivery and supply), with the 2026 tariff bill shown separately. It bridges the distribution revenue requirement from 2021 to 2026 (FERC Form 1 plus the approved 2026 rate-case step), in detail and grouped into capital, cost of capital and operating drivers. It itemises Dominion's Virginia riders, compares Connecticut's and Pennsylvania's earliest line-item bills (2021 or 2022) with 2026, and tracks supply-side prices. It also lists every rate case, asked against granted, with totals. Every figure carries a source and a status.
 
 **What customer savings include.** They count what all customers pay for delivery (net of shared savings earnings), programs and capacity. On top of that they add:
-- The energy efficiency saves, valued at today's residential supply rate.
+- The energy that efficiency above BAU saves, valued at today's residential supply rate.
 - Wholesale energy, transmission upgrades deferred and avoided losses. The lower share of zonal transmission costs (PJM, ISO-NE) is not included: it is reported separately with the cost shifted to other customers in the zone.
 
 Each component is reported separately in `system_summary()`.
@@ -164,11 +162,17 @@ The notebooks and reports also show:
 
 ## What drives the range
 
-Under published-plan BAU, the largest drivers are a policy choice (how much energy efficiency becomes core utility business), where flexibility is sited (locational match), network inputs such as the reinforcement lead time, and the pace of electrification. Central load follows each utility's forecast; state-policy electrification adds to the opportunity (table above). In Con Edison's tornado, the 6%-a-year data-centre high case comes top: in the plan years the calibration offsets it with less electrification, but after 2030 the extra data-centre growth carries on. In Connecticut, efficiency ambition is the largest driver apart from the optional savings objective, and the public-benefits revert also ranks in the top seven.
+**Two choices behind these figures** (changed 30 December 2026; the [changelog](CHANGELOG.md) has every utility before and after):
+- **Efficiency earns a share of what it saves.** The energy saved by efficiency above BAU is in the savings pool, net of the program cost, so the utility gains when it saves more or spends less. Before, the cost was in the pool and the energy was not (`mechanism.ee_energy_in_pool`; METHODOLOGY 3.9b).
+- **Monthly savings exclude transmission costs that are only moved.** Transmission is mostly fixed, so when usage falls its rate per kWh rises. The monthly saving now counts only transmission that is really avoided (`transmission_usage_recovery: respread`; METHODOLOGY 3.8b). System-wide savings and earnings are not affected.
+
+**Efficiency at scale (what-if, not a forecast).** With 1.5 times Central's efficiency above BAU at today's cost, customer savings rise from $5.6B to $6.7B for PECO and from $5.3B to $6.9B for PPL Electric (undiscounted nominal). METHODOLOGY 3.9b has every utility, with higher costs and the documented potential that caps the volume.
+
+Under published-plan BAU, the largest drivers are a policy choice (how much energy efficiency becomes core utility business), where flexibility is sited (locational match), network inputs such as the reinforcement lead time, and the pace of electrification. Central load follows each utility's forecast; state-policy electrification adds to the opportunity (table above). In Con Edison's tornado, the 6%-a-year data-centre high case comes top: in the plan years the calibration offsets it with less electrification, but after 2030 the extra data-centre growth carries on. In Connecticut, right-sizing asset replacement and the cost of efficiency lead, apart from the optional savings objective, and the public-benefits revert also ranks in the top seven.
 
 | Policy levers | External drivers |
 |---|---|
-| Efficiency ambition (savings rate): a top driver for Con Edison, Dominion, Pepco and both Connecticut utilities | Electrification pace: utility forecast (central) vs state policy; load growth beyond the utilities' forecasts (Con Edison 0.7%/yr, Dominion 1.88%/yr, Pepco 0.33%/yr, RG&E's Gold Book zone 3.0%/yr, Eversource CT 0.69%/yr, UI 1.17%/yr) |
+| Efficiency ambition (savings rate): Dominion's largest driver, and in the top ten for Con Edison, Pepco, Eversource CT, PECO and PPL Electric | Electrification pace: utility forecast (central) vs state policy; load growth beyond the utilities' forecasts (Con Edison 0.7%/yr, Dominion 1.88%/yr, Pepco 0.33%/yr, RG&E's Gold Book zone 3.0%/yr, Eversource CT 0.69%/yr, UI 1.17%/yr) |
 | Flexible MW targets by resource type, and the ramp to reach them | Capacity, energy and transmission price growth; how far locally dispatched flexibility coincides with the system peak (local coincidence 0.5–1.0) and capacity accreditation |
 | Locational targeting of flexibility and flexible connections | Network upgrade cost per MW |
 | Utility share of savings; addressable shares of the plan (asset-replacement right-sizing is RG&E's second driver) | Efficiency and flexibility costs; the utility's capital plan and its path after the plan horizon |
@@ -221,7 +225,7 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel
     - RG&E's is the Gold Book zone (proxy). Matching it with RG&E's 57% share of the zone's large loads needs RG&E's other load to fall 1.7%/yr.
   - **RG&E's data centres** follow the NYISO 2026 Gold Book Zone B large-load forecast, allocated by RG&E's share of the zone's peak (57%).
   - The addressable shares (how much shared savings can defer or right-size) are settings.
-- **About half of the measured inputs are still `_VERIFY`.** By utility: Con Edison 47%, Dominion 45%, Pepco 51%, RG&E 63%, Eversource CT 59%, United Illuminating 60%, PECO 54%, PPL Electric 55% of the measured inputs in `starting_bill` and `forward_assumptions` (32 / 32 / 35 / 42 / 40 / 41 / 36 / 36% of all status-tagged inputs, including settings) (counts by layer in [ASSUMPTIONS.md](docs/ASSUMPTIONS.md)). Each one carries the reason and what would confirm it.
+- **About half of the measured inputs are still `_VERIFY`.** By utility: Con Edison 47%, Dominion 46%, Pepco 51%, RG&E 63%, Eversource CT 59%, United Illuminating 60%, PECO 54%, PPL Electric 54% of the measured inputs in `starting_bill` and `forward_assumptions` (32 / 32 / 35 / 42 / 40 / 41 / 37 / 36% of all status-tagged inputs, including settings) (counts by layer in [ASSUMPTIONS.md](docs/ASSUMPTIONS.md)). Each one carries the reason and what would confirm it.
 - **Proxies.** Con Edison, RG&E, Pepco, the Connecticut pair and the Pennsylvania pair use Dominion's measured network loading as a `_VERIFY` proxy until their own feeder data is found. New York uses PJM's price spreads for wholesale energy, and the other utilities use Con Edison's connection timelines for ordinary load.
 - **Avoided transmission is split in two.** (b) transmission upgrades deferred counts in customer savings. Its realisation is 0 / 0.5 / 1.0 by scenario where PJM or ISO-NE plans the transmission (Dominion, Pepco, PECO, PPL Electric, Eversource CT, UI) and 0.5 / 0.8 / 1.0 where the utility plans its own (Con Edison, RG&E). (a) the lower share of zonal transmission costs is a cost shift within the PJM zone (in Connecticut, within New England's pooled Regional Network Service), reported separately and outside the pool. Transmission rates and returns are FERC-jurisdictional (METHODOLOGY 3.8a).
 - **ROE is a separate lever.** Central assumes no change in allowed ROE. Changing it moves bills and the utility's equity return, not shared savings earnings.
@@ -229,7 +233,8 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel
 - **RG&E data is provisional** until the final order in Case 25-E-0379.
 - **Connecticut.** Rate bases are derived from FERC Form 1 or a proposed decision (no final rate-order figure in this build), and CL&P's pending Docket 26-05-10 could change its starting point. The model is summer-peak based, while Connecticut moves toward winter peaks in the 2030s.
 - **Pennsylvania.** Settlements state no ROE, capital structure or rate base, so these come from investor filings and a PUC benchmark. PPL Electric starts from its December 2026 transmission charge (4.295¢/kWh), which may include a one-year true-up; 3.326¢ is the low case.
-- **Monthly saving and transmission.** Efficiency lowers a household's transmission line although no transmission cost is avoided. That part is in the monthly saving for the utilities with a separate transmission line, and not in system-wide savings. `transmission_usage_recovery: respread` takes it out (METHODOLOGY 3.8b).
+- **Monthly saving and non-core surcharges.** Surcharges outside core business are charged per kWh and not re-spread, so lower usage still trims them a little (at most $1.89 a month in 2050, Dominion). It is reported and not changed (METHODOLOGY 3.8b).
+- **PECO's transmission line rests on an unconfirmed plan** (`_VERIFY`). At Central it rises from $9.22 a month in 2026 to $33.17 in 2035 (nominal), in BAU and shared savings alike. No saving or earnings figure depends on it.
 - **Dollar bases.** Every $ figure is labelled: nominal or 2026 $, undiscounted or NPV (3%, sometimes 7%). Customer savings include efficiency energy valued at the residential supply rate for all customer classes, which likely overstates the commercial and industrial share.
 
 ---

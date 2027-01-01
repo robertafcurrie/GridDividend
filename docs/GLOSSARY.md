@@ -195,7 +195,8 @@ Where the model or the data use an internal name, it is shown in `code` after th
 | **Planning lag** (`planning_lag_years`) | Years between a lower planning peak and the transmission investment it defers (7). |
 | **Large load** (`large_load`) | Data centres and similar customers, usually served at transmission voltage. The block keeps them out of the core load path, so they do not act as ordinary customers. Their MW and GWh are reported separately, and their bills and savings are in no headline figure. |
 | **Core sales / core peak** | Sales and peak of every customer except large loads, where the large-load block is used. |
-| **Shared / direct transmission treatment** (`transmission_cost_treatment`) | Shared: every customer pays for transmission by share of peak, so large loads spread the cost over more MW. Direct: large loads pay for the transmission growth they cause (`tx_large_load_capex_share`), and other customers pay the rest. |
+| **Shared / cost-causation transmission treatment** (`transmission_cost_treatment`) | Shared: every customer pays for transmission by share of peak, so large loads spread the cost over more MW. Cost causation: large loads also pay for the share of transmission growth they cause (`tx_large_load_capex_share`; the 25, 50 and 75% cases are illustrative) and keep their share of the rest. |
+| **Transmission usage recovery** (`transmission_usage_recovery`) | Who pays when lower usage doesn't lower transmission cost. `respread` (the default) spreads the cost over the smaller sales, so the monthly saving counts only transmission really avoided. |
 | **Marginal loss multiplier** | How much more is lost on the wires at the margin, and at peak, than on average. |
 
 ### Programs and savings
@@ -205,10 +206,11 @@ Where the model or the data use an internal name, it is shown in `code` after th
 | **Core business / core program** | A program that moves from a surcharge into the utility's business under shared savings, earning shared savings earnings. |
 | **Cost at which flexibility pays for itself** (`flex_pays_cost`) | The flexibility cost per kW-year at which the shared-savings bill equals BAU. |
 | **Customer savings** | What all customers save against BAU: revenue requirement net of the utility's earnings, program costs, capacity, efficiency energy and each value stream. |
-| **Efficiency energy** | Energy not bought because efficiency lowers usage, valued at today's residential supply rate. |
+| **Efficiency energy** | Energy not bought because efficiency above BAU lowers usage, valued at today's residential supply rate. It is in the savings pool, net of the program cost, so the utility earns a share of the net saving (`ee_energy_in_pool`). |
+| **Efficiency at scale** | What-ifs with 1.5 and 2 times Central's efficiency above BAU, capped at the documented potential. Not forecasts. |
 | **Incremental MW** | Flexible MW above today's programs. |
 | **Ramp limit** (`ramp_pct_peak_*`) | The fastest flexible MW can grow each year, as a share of peak. |
-| **Savings pool / pool** | The net saving in a year before it is split: BAU minus shared-savings revenue requirement, net of program costs, plus value streams counted in the pool (`in_pool`). |
+| **Savings pool / pool** | The net saving in a year before it is split: BAU minus shared-savings revenue requirement, net of program costs, plus efficiency energy and the value streams counted in the pool (`ee_energy_in_pool`, `in_pool`). |
 | **Negative pool, carried forward** | Early years can cost more than they save. The shortfall is netted against later savings. |
 | **Shared savings earnings** | The utility's share of the pool: its earnings opportunity. |
 | **Utility share** (`utility_share`, earlier model `UTILITY_SAVINGS_SHARE`) | The fraction of the pool the utility keeps (30% central). |
