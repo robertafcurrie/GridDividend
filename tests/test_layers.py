@@ -26,7 +26,11 @@ SETUP = ('# ============================================================\n# SECT
 UTILS = [('ConEd', 'GridDividend_NewYork.ipynb'), ('RGE', 'GridDividend_NewYork.ipynb'),
          ('DomVA', 'GridDividend_Virginia.ipynb'), ('PepcoMD', 'GridDividend_Maryland.ipynb'),
          ('EversourceCT', 'GridDividend_Connecticut.ipynb'), ('UI_CT', 'GridDividend_Connecticut.ipynb'),
-         ('PECO', 'GridDividend_Pennsylvania.ipynb'), ('PPL', 'GridDividend_Pennsylvania.ipynb')]
+         ('PECO', 'GridDividend_Pennsylvania.ipynb'), ('PPL', 'GridDividend_Pennsylvania.ipynb'),
+         ('DLC', 'GridDividend_Pennsylvania.ipynb')]
+PA = [u for u in UTILS if u[1] == 'GridDividend_Pennsylvania.ipynb']
+FE_PA = ('MetEd', 'Penelec', 'PennPower', 'WestPenn')     # FirstEnergy Pennsylvania's rate districts
+FALLING = ('DLC', 'Penelec', 'WestPenn')                   # core peak forecast falls: no new load waits for an upgrade
 # Fixture tests pin outputs at earlier commits: only the utilities that existed then
 PINNED = ('ConEd', 'RGE', 'DomVA', 'PepcoMD')
 PINNED_UTILS = [u for u in UTILS if u[0] in PINNED]
@@ -443,8 +447,12 @@ def test_subband_gives_bau_queue_and_keeps_totals(key, nb):
     assert sum(b['load_share'] for b in on['bands']) == pytest.approx(1.0)
     assert sum(b['C0'] for b in on['bands']) == pytest.approx(sum(b['C0'] for b in off['bands']))
     assert on['bau']['above_planning_limit_mw'].iloc[0] > 0
+    avoided = LY.access_summary(on)[f'{LY.UD} avoided (MW-years)']
+    if key in FALLING:       # no growth, so nothing waits and there is no wait to avoid
+        assert on['bau']['upgrade_wait_mw'].max() == 0 and avoided == 0
+        return
     assert on['bau']['upgrade_wait_mw'].max() > 0
-    assert LY.access_summary(on)[f'{LY.UD} avoided (MW-years)'] > 0
+    assert avoided > 0
 
 
 @pytest.mark.parametrize('mean', [0.6, 0.75, 0.9, 1.0])
@@ -498,7 +506,7 @@ def test_subband_on_in_every_scenario_and_switchable(key, nb):
     for sc in (None,) + LY.SCENARIOS:
         r = LY.project_layers(uj, p, scenario=sc)
         assert any(b['subband'] for b in r['bands'])
-        assert r['bau']['upgrade_wait_mw'].max() > 0
+        assert (r['bau']['upgrade_wait_mw'].max() > 0) == (key not in FALLING)
     uj2 = copy.deepcopy(uj)
     uj2['forward_assumptions']['scenarios']['Cautious']['network'] = {'subband_enabled': False}
     assert not any(b['subband'] for b in LY.project_layers(uj2, p, scenario='Cautious')['bands'])
@@ -847,7 +855,7 @@ def test_plan_growth_capex_linked_to_load(key, nb):
     """Linked: plan-year growth capex = plan x growth share x cumulative model growth / cumulative plan growth; other categories on plan."""
     uj, p = _utility(key, nb)
     bp = uj['forward_assumptions']['bau_plan']['params']
-    if key == 'PPL':     # plan load growth is about zero, so a ratio to it is not meaningful: plan years stay on plan
+    if key in ('PPL', 'DLC', 'MetEd', 'Penelec', 'WestPenn'):     # plan load growth is about zero or negative, so a ratio to it is not meaningful: plan years stay on plan
         assert bp['link_growth_to_load']['value'] is False and bp['plan_load_growth']['value'] < 0.002
         b = LY.project_layers(uj, p)['bau'].set_index('year')
         np.testing.assert_allclose(b.loc[bp['plan_years']['value'], 'capex_m'], bp['plan_dist_capex_m']['value'], rtol=1e-12)
@@ -1075,12 +1083,12 @@ def test_advance_sizing_cap_and_true_up(key, nb, src):
 @pytest.mark.parametrize('fin', LY.ADVANCE_FINANCING)
 def test_advance_cautious_sized_and_realized_clears(key, nb, src, fin):
     """Sized on Cautious recoverable savings and realized Cautious: no balance left in 2050 (within rounding), unless
-    the cap that keeps the average residential bill at or below BAU stops recovery (Pepco and United Illuminating, where
+    the cap that keeps the average residential bill at or below BAU stops recovery (Pepco, United Illuminating, Penelec and West Penn Power, where
     the monthly saving no longer counts transmission cost nobody avoids). Without the cap it clears everywhere."""
     uj, p = _utility(key, nb)
     ov = {**ADV, ('mechanism', 'advance_recovery_source'): src, ('mechanism', 'advance_financing'): fin}
     r = LY.project_layers(uj, p, scenario='Cautious', overrides=ov)
-    if key in ('PepcoMD', 'UI_CT'):
+    if key in ('PepcoMD', 'UI_CT', 'Penelec', 'WestPenn'):
         assert r['ss']['advance_balance_m'].iloc[-1] > 1
         r = LY.project_layers(uj, p, scenario='Cautious', overrides={**ov, ('mechanism', 'advance_cap'): False})
     assert abs(r['ss']['advance_balance_m'].iloc[-1]) < 1e-3
@@ -1270,7 +1278,7 @@ def test_transmission_default_split_and_inputs(key, nb):
     assert (tp['planning_lag_years']['low'], tp['planning_lag_years']['central'], tp['planning_lag_years']['high']) == (5, 7, 10)
     assert fa['scenarios']['Cautious']['levels']['transmission.avoided_build_share'] == 'low'
     assert fa['scenarios']['Ambitious']['levels']['transmission.avoided_build_share'] == 'high'
-    assert tp['load_driven_share']['status'] == ('_VERIFY' if key in ('RGE', 'PECO', 'PPL') else 'derived')
+    assert tp['load_driven_share']['status'] == ('_VERIFY' if key == 'RGE' or (key, nb) in PA else 'derived')
     keys = LY.assumption_keys(fa)
     assert ('transmission', 'planning_lag_years') in keys and ('transmission', 'avoidable_share') not in keys
     fs = json.loads(json.dumps(fa))

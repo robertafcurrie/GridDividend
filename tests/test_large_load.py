@@ -5,19 +5,22 @@ import copy
 import numpy as np
 import pytest
 
-from test_layers import LY, UTILS, _utility
+from test_layers import FE_PA, LY, PA, UTILS, _utility
 
 CORE = ('sales_gwh', 'peak_mw', 'network_demand_mw', 'capex_m', 'plan_capex_m', 'growth_capex_m', 'rr_dist_m', 'rr_m',
         'wires_rate_base_m', 'bill_distribution_base', 'bill_distribution_rider', 'bill_program_surcharge',
         'bill_supply_energy', 'bill_capacity', 'ee_gwh', 'ee_mw', 'program_spend_m', 'capacity_cost_m',
         'savings_pool_m', 'shared_savings_earnings_m', 'upgrade_wait_mw', 'enabled_mw', 'flex_conn_mw', 'firm_flex_mw')
-# PECO's DSIC is a percentage of the whole distribution charge, which includes a small non-bypassable transmission
-# charge, so that rider line moves with transmission by tariff.
+# The DSIC of PECO and FirstEnergy Pennsylvania is a percentage of the whole distribution charge, which includes a small
+# non-bypassable transmission charge, so that rider line moves with transmission by tariff.
+DSIC_TX = ('PECO',) + FE_PA
+
+
 def _cols(key):
-    return tuple(c for c in CORE if not (key == 'PECO' and c == 'bill_distribution_rider'))
+    return tuple(c for c in CORE if not (key in DSIC_TX and c == 'bill_distribution_rider'))
 
 
-PJM = [u for u in UTILS if u[0] in ('DomVA', 'PepcoMD', 'PECO', 'PPL')]
+PJM = [u for u in UTILS if u[0] in ('DomVA', 'PepcoMD') or u in PA]
 
 
 def _core(key, nb):
@@ -61,7 +64,7 @@ def test_core_invariant_to_large_load(key, nb, pace):
     for sc in LY.SCENARIOS:
         ref = LY.project_layers(uj, p, scenario=sc, overrides=ov)
         cols = [c for c in ref['bau'].columns if not any(x in c for x in TX)
-                and not (key == 'PECO' and c.endswith('bill_distribution_rider'))]
+                and not (key in DSIC_TX and c.endswith('bill_distribution_rider'))]
         assert set(_cols(key)) <= set(cols)
         for treat in LY.LARGE_LOAD_TX:
             for mult in (0, 1, 2):
@@ -142,7 +145,7 @@ def test_large_load_goes_in_one_place_only():
     assert ('large_load', 'path_mw_added') not in keys              # equal levels: nothing to vary
 
 
-@pytest.mark.parametrize('key,nb', [u for u in UTILS if u[0] in ('PECO', 'PPL')])
+@pytest.mark.parametrize('key,nb', PA)
 def test_pennsylvania_large_load_outside_core(key, nb):
     """The Pennsylvania block is outside the core data, and with no load-driven transmission deferred (Central) the
     whole customer saving, pool and earnings are the same at every large-load level and treatment."""
@@ -169,7 +172,7 @@ def test_peco_cost_shift_is_zero_without_large_load():
     assert (r['ss']['transmission_allocation_m'] == 0).all()
 
 
-@pytest.mark.parametrize('key,nb', [u for u in UTILS if u[0] in ('PECO', 'PPL')])
+@pytest.mark.parametrize('key,nb', PA)
 def test_large_load_scenarios(key, nb):
     """Central is today's tariff; the arrival and growth-removed inputs do what their labels say; savings and earnings
     are the same in every scenario; the data-centre effect on the line adds up."""

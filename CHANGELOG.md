@@ -6,6 +6,23 @@ One entry per commit on `main`, newest first, from the commits pushed on 31 Octo
 
 ---
 
+## 2027-01-01: Duquesne Light (Part E)
+
+**Adds a utility. No existing utility's results change.** Key `DLC`; data `utilities/Duquesne_PA.json` and `utilities/Duquesne_PA_lookback.json`; notes in `docs/utilities/Duquesne_PA.md`.
+
+| Duquesne Light, utility-forecast pace, nominal $ | Cautious | Central | Ambitious |
+|---|---:|---:|---:|
+| Monthly saving 2035 / 2050 (600 kWh) | 2.06 / 5.98 | 3.92 / 12.73 | 7.07 / 23.00 |
+| Customer savings 2026–50, $B undiscounted (NPV 3%) | 0.94 (0.58) | 1.94 (1.19) | 3.85 (2.37) |
+| Shared savings earnings, $B undiscounted | 0.40 | 0.83 | 1.65 |
+
+- Starting bill $162.82 a month at 600 kWh (December 2026).
+- Capex is derived from the company's securities filing and covers two years (`_VERIFY`). Its own category split is used, with RG&E's as the high case.
+- Core peak falls 0.27% a year, so the growth link is off and no load waits for an upgrade in BAU.
+- `shared/capacity_markets/PJM.json` gains the DLCO zone.
+
+**Tests:** checks that assume waiting load now expect none where the core peak falls.
+
 ## 2026-12-30: Efficiency energy in the savings pool, and monthly savings that count only avoided transmission
 
 **Two defaults change for every utility, so published results change.** v1.0 and CORRECTED do not. With both settings at their old values (and PECO's new input left out), all eight exports match 4669a54 in every number.

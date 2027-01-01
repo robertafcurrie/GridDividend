@@ -83,6 +83,29 @@
         "2027/2028": "PJM 2028/2029 BRA Report (14 Jul 2026), price comparison table",
         "2028/2029": "PJM 2028/2029 BRA Report (14 Jul 2026): PPL zone $325.00/MW-day (cap)"
       }
+    },
+    "DLCO": {
+      "capacity_cost_start_m_per_mw_yr": 0.1217,
+      "capacity_cost_growth": "INFLATION_RATE",
+      "capacity_cost_growth_note": "Zone override of the market-wide 5%/yr, as for PEPCO: price held flat in real terms. 5%/yr is run as a sensitivity.",
+      "source": "PJM 2027/2028 BRA: DLCO zone cleared at the RTO-wide cap of $333.44/MW-day. $333.44 x 365 / 1,000,000 = $0.12171M/MW-yr.",
+      "notes": "Zone price = clearing price of the smallest constrained area containing the zone: Rest of RTO: DLCO is not among the constrained areas in these reports. Price cap and floor applied from the 2026/27 auction.",
+      "bra_history_usd_per_mw_day": {
+        "2021/2022": 140.0,
+        "2022/2023": 50.0,
+        "2023/2024": 34.13,
+        "2024/2025": 28.92,
+        "2025/2026": 269.92,
+        "2026/2027": 329.17,
+        "2027/2028": 333.44,
+        "2028/2029": 325.0
+      },
+      "bra_sources": {
+        "2021/2022 to 2025/2026": "PJM BRA reports for each delivery year (resource clearing prices by constrained area)",
+        "2026/2027": "PJM 2026/2027 BRA Report (July 2025), RTO-wide cap",
+        "2027/2028": "PJM 2028/2029 BRA Report (14 Jul 2026), price comparison table",
+        "2028/2029": "PJM 2028/2029 BRA Report (14 Jul 2026): DLCO zone $325.00/MW-day (cap)"
+      }
     }
   },
   "capacity_cost_growth_real": 0.05,

@@ -27,7 +27,8 @@ from . import layers as LY
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOOKBACK_FILES = {'ConEd': 'ConEd', 'RGE': 'RGE', 'DomVA': 'Dominion_VA', 'PepcoMD': 'Pepco_MD',
-                  'EversourceCT': 'Eversource_CT', 'UI_CT': 'UI_CT', 'PECO': 'PECO', 'PPL': 'PPL'}
+                  'EversourceCT': 'Eversource_CT', 'UI_CT': 'UI_CT', 'PECO': 'PECO', 'PPL': 'PPL',
+                  'DLC': 'Duquesne_PA'}
 CAPITAL_CATEGORIES = ('growth', 'replacement', 'grid_modernisation', 'storm_resilience', 'it_other')
 STATUSES = ('sourced', 'derived', '_VERIFY', 'setting')
 BRIDGE_START, BRIDGE_MID, BRIDGE_END = '2021', '2025', '2026'

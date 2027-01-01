@@ -60,7 +60,8 @@ OUT_DIR = os.path.join(ROOT, 'exports')
 UTILITIES = {'ConEd': 'GridDividend_NewYork.ipynb', 'RGE': 'GridDividend_NewYork.ipynb',
              'DomVA': 'GridDividend_Virginia.ipynb', 'PepcoMD': 'GridDividend_Maryland.ipynb',
              'EversourceCT': 'GridDividend_Connecticut.ipynb', 'UI_CT': 'GridDividend_Connecticut.ipynb',
-             'PECO': 'GridDividend_Pennsylvania.ipynb', 'PPL': 'GridDividend_Pennsylvania.ipynb'}
+             'PECO': 'GridDividend_Pennsylvania.ipynb', 'PPL': 'GridDividend_Pennsylvania.ipynb',
+             'DLC': 'GridDividend_Pennsylvania.ipynb'}
 SETUP = ('# ============================================================\n# SECTION 0: SETUP',
          '# ============================================================\n# SECTION 1: USER-ADJUSTABLE',
          '# ============================================================\n# SECTION 1b: NEAR-TERM',
