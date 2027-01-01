@@ -3,7 +3,7 @@
   "utility": "PECO",
   "name": "PECO Energy Company (electric distribution)",
   "short_name": "PECO",
-  "source_commit": "94df78d8637010914b7b35368e45ef865d06d47f",
+  "source_commit": "2aa7347754726dba9819427a29d4df8071de9c86",
   "source_modified_since_commit": false,
   "generated": "2027-01-01",
   "dollar_basis": "Nominal dollars. Cumulative figures undiscounted unless labelled npv3_2026 (NPV at 3%, 2026 dollars). Bills are the average residential bill, $/month.",

@@ -2342,7 +2342,7 @@ Notes:
 
 **What is added and what is not.**
 - Customer savings and shared savings earnings are dollars, so they are summed, by scenario and pace.
-- Bills and monthly savings are not summed. Averages are weighted by customers, and starting bills are also shown like for like at 1,000 kWh a month (customer-weighted $232.12).
+- Bills and monthly savings are not summed. Averages are weighted by residential customers, and starting bills are also shown like for like at 1,000 kWh a month (customer-weighted $232.12).
 - Each dollar is counted once. The lower share of zonal transmission costs is a cost shift, in no total: Met-Ed's and Penelec's fall largely on each other.
 
 $B nominal, undiscounted unless marked:

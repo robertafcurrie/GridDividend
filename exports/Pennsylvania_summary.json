@@ -1,0 +1,870 @@
+{
+ "metadata": {
+  "state": "Pennsylvania",
+  "source_commit": "2aa7347754726dba9819427a29d4df8071de9c86",
+  "source_modified_since_commit": false,
+  "generated": "2027-01-01",
+  "years": [
+   2026,
+   2027,
+   2028,
+   2029,
+   2030,
+   2031,
+   2032,
+   2033,
+   2034,
+   2035,
+   2036,
+   2037,
+   2038,
+   2039,
+   2040,
+   2041,
+   2042,
+   2043,
+   2044,
+   2045,
+   2046,
+   2047,
+   2048,
+   2049,
+   2050
+  ],
+  "scenarios": [
+   "Cautious",
+   "Central",
+   "Ambitious"
+  ],
+  "paces": [
+   "utility_forecast",
+   "state_policy"
+  ],
+  "dollar_basis": "Nominal dollars. Cumulative 2026-2050 figures in $B, undiscounted unless labelled npv3 (NPV at 3%, 2026 $). Bills and monthly savings are residential, $/month nominal. Monthly savings are for each utility's average residential customer.",
+  "note": "Illustrative scenarios, not forecasts. Totals add the seven utilities in dollars. Monthly figures for the state are weighted by residential customers.",
+  "no_double_counting_note": "Customer savings leave out the lower share of zonal transmission costs, which moves cost to other customers (between Met-Ed and Penelec, which share one transmission requirement, and to Ohio, Maryland, West Virginia and Virginia for the ATSI and APS zones). Each utility's capacity saving is its own avoided obligation; no market-price effect is counted.",
+  "bill_note": "starting_bill_usd_month uses each utility's own benchmark usage; starting_bill_usd_month_at_1000_kwh prices the same tariffs at 1000 kWh for a like-for-like comparison."
+ },
+ "utilities": {
+  "PECO": {
+   "short_name": "PECO",
+   "customers": 1706342,
+   "residential_customers": 1538993,
+   "benchmark_kwh_month": 700,
+   "starting_bill_usd_month": 174.5347142,
+   "starting_bill_usd_month_at_1000_kwh": 244.44786499999998,
+   "starting_bill_as_of": "2026-12-01",
+   "runs": {
+    "utility_forecast": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 1.4642190978176297,
+      "customer_savings_b_npv3": 0.8843015011046312,
+      "shared_savings_earnings_b": 0.6275224704932715,
+      "monthly_saving_2035": 1.5499137737772344,
+      "monthly_saving_2050": 5.471554701186847,
+      "of_which_avoided_distribution_losses_gross_b": 0.0012498068737200859
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 5.622133560895463,
+      "customer_savings_b_npv3": 3.393391847329809,
+      "shared_savings_earnings_b": 2.409485811812342,
+      "monthly_saving_2035": 4.3422968002817015,
+      "monthly_saving_2050": 17.723531687731793,
+      "of_which_avoided_distribution_losses_gross_b": 0.3781101030399903
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 12.814253179297353,
+      "customer_savings_b_npv3": 7.749834365904056,
+      "shared_savings_earnings_b": 5.491822791127438,
+      "monthly_saving_2035": 8.725499225223132,
+      "monthly_saving_2050": 35.68307901282628,
+      "of_which_avoided_distribution_losses_gross_b": 1.3716024837307201
+     }
+    },
+    "state_policy": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 1.4832242481469913,
+      "customer_savings_b_npv3": 0.8949680705266047,
+      "shared_savings_earnings_b": 0.635667534920138,
+      "monthly_saving_2035": 1.5268202442293841,
+      "monthly_saving_2050": 5.331036025461799,
+      "of_which_avoided_distribution_losses_gross_b": 0.0012498068737200859
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 5.9726842313963315,
+      "customer_savings_b_npv3": 3.596797500547377,
+      "shared_savings_earnings_b": 2.5597218134555693,
+      "monthly_saving_2035": 4.353671534008356,
+      "monthly_saving_2050": 18.080817542314264,
+      "of_which_avoided_distribution_losses_gross_b": 0.3822242207357789
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 14.261789627458592,
+      "customer_savings_b_npv3": 8.573569618396979,
+      "shared_savings_earnings_b": 6.112195554625111,
+      "monthly_saving_2035": 9.029527769058461,
+      "monthly_saving_2050": 40.905103750922876,
+      "of_which_avoided_distribution_losses_gross_b": 1.3801895561339501
+     }
+    }
+   }
+  },
+  "PPL": {
+   "short_name": "PPL Electric",
+   "customers": 1495756,
+   "residential_customers": 1311251,
+   "benchmark_kwh_month": 1000,
+   "starting_bill_usd_month": 221.03,
+   "starting_bill_usd_month_at_1000_kwh": 221.03,
+   "starting_bill_as_of": "2026-12-01",
+   "runs": {
+    "utility_forecast": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 2.258553570503094,
+      "customer_savings_b_npv3": 1.407192627416568,
+      "shared_savings_earnings_b": 0.9679515302156131,
+      "monthly_saving_2035": 2.2538992921621457,
+      "monthly_saving_2050": 6.664162772289956,
+      "of_which_avoided_distribution_losses_gross_b": 0.1657338329712258
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 5.305627633641248,
+      "customer_savings_b_npv3": 3.261917370223673,
+      "shared_savings_earnings_b": 2.2738404144176774,
+      "monthly_saving_2035": 4.601993562811003,
+      "monthly_saving_2050": 15.00998546606769,
+      "of_which_avoided_distribution_losses_gross_b": 0.4929937471136575
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 10.422962640276097,
+      "customer_savings_b_npv3": 6.391075193375452,
+      "shared_savings_earnings_b": 4.466983988689756,
+      "monthly_saving_2035": 8.189861205639545,
+      "monthly_saving_2050": 27.04574557009613,
+      "of_which_avoided_distribution_losses_gross_b": 1.2549956384003915
+     }
+    },
+    "state_policy": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 2.444618425434523,
+      "customer_savings_b_npv3": 1.5151280420602982,
+      "shared_savings_earnings_b": 1.0476936109005088,
+      "monthly_saving_2035": 2.166343074786596,
+      "monthly_saving_2050": 6.424813369138576,
+      "of_which_avoided_distribution_losses_gross_b": 0.17736390485417924
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 5.973220053270679,
+      "customer_savings_b_npv3": 3.640780544255777,
+      "shared_savings_earnings_b": 2.5599514514017194,
+      "monthly_saving_2035": 4.5826489405076245,
+      "monthly_saving_2050": 16.669307450421172,
+      "of_which_avoided_distribution_losses_gross_b": 0.5168576381010852
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 11.547192274145958,
+      "customer_savings_b_npv3": 7.024403510168259,
+      "shared_savings_earnings_b": 4.948796688919696,
+      "monthly_saving_2035": 8.115503622677977,
+      "monthly_saving_2050": 30.591120757145916,
+      "of_which_avoided_distribution_losses_gross_b": 1.291662097369402
+     }
+    }
+   }
+  },
+  "DLC": {
+   "short_name": "Duquesne Light",
+   "customers": 616011,
+   "residential_customers": 553124,
+   "benchmark_kwh_month": 600,
+   "starting_bill_usd_month": 162.82253729040002,
+   "starting_bill_usd_month_at_1000_kwh": 262.421383484,
+   "starting_bill_as_of": "2026-12-01",
+   "runs": {
+    "utility_forecast": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 0.9382248725031436,
+      "customer_savings_b_npv3": 0.5842778920511319,
+      "shared_savings_earnings_b": 0.40209637392991876,
+      "monthly_saving_2035": 2.0628179947380545,
+      "monthly_saving_2050": 5.983687240998108,
+      "of_which_avoided_distribution_losses_gross_b": 0.05105453705453699
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 1.9388290654348845,
+      "customer_savings_b_npv3": 1.1945547482301344,
+      "shared_savings_earnings_b": 0.8309267423292358,
+      "monthly_saving_2035": 3.920608865843434,
+      "monthly_saving_2050": 12.72505079154547,
+      "of_which_avoided_distribution_losses_gross_b": 0.16278153819914928
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 3.848294805888443,
+      "customer_savings_b_npv3": 2.366545950657249,
+      "shared_savings_earnings_b": 1.649269202523619,
+      "monthly_saving_2035": 7.073489805493153,
+      "monthly_saving_2050": 23.00098266944366,
+      "of_which_avoided_distribution_losses_gross_b": 0.4174500874610911
+     }
+    },
+    "state_policy": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 1.0847839424663415,
+      "customer_savings_b_npv3": 0.6691219250010488,
+      "shared_savings_earnings_b": 0.4649074039141459,
+      "monthly_saving_2035": 1.9900229816713022,
+      "monthly_saving_2050": 5.7544712133041,
+      "of_which_avoided_distribution_losses_gross_b": 0.05841548320880265
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 2.2460408668959917,
+      "customer_savings_b_npv3": 1.3713392216462865,
+      "shared_savings_earnings_b": 0.9625889429554249,
+      "monthly_saving_2035": 3.8467347787545236,
+      "monthly_saving_2050": 12.293733688553061,
+      "of_which_avoided_distribution_losses_gross_b": 0.17731638618385487
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 4.383945044926203,
+      "customer_savings_b_npv3": 2.6729057268786365,
+      "shared_savings_earnings_b": 1.878833590682659,
+      "monthly_saving_2035": 6.858738078101197,
+      "monthly_saving_2050": 22.231208061026564,
+      "of_which_avoided_distribution_losses_gross_b": 0.4394670810235083
+     }
+    }
+   }
+  },
+  "MetEd": {
+   "short_name": "Met-Ed",
+   "customers": 596196,
+   "residential_customers": 518166,
+   "benchmark_kwh_month": 1000,
+   "starting_bill_usd_month": 229.11635600000002,
+   "starting_bill_usd_month_at_1000_kwh": 229.11635600000002,
+   "starting_bill_as_of": "2026-12-01",
+   "runs": {
+    "utility_forecast": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 1.0938530751023845,
+      "customer_savings_b_npv3": 0.6884417220041968,
+      "shared_savings_earnings_b": 0.4687941750438791,
+      "monthly_saving_2035": 2.2803728389159232,
+      "monthly_saving_2050": 4.4194372655694,
+      "of_which_avoided_distribution_losses_gross_b": 0.05665323776053529
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 2.271701134612837,
+      "customer_savings_b_npv3": 1.4065171710520907,
+      "shared_savings_earnings_b": 0.9735862005483588,
+      "monthly_saving_2035": 4.041799558756054,
+      "monthly_saving_2050": 11.32560307606002,
+      "of_which_avoided_distribution_losses_gross_b": 0.14824048484560634
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 4.467878291427346,
+      "customer_savings_b_npv3": 2.7510376453966083,
+      "shared_savings_earnings_b": 1.9148049820402913,
+      "monthly_saving_2035": 7.1919146316847105,
+      "monthly_saving_2050": 23.156721443381116,
+      "of_which_avoided_distribution_losses_gross_b": 0.3506902240441842
+     }
+    },
+    "state_policy": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 1.279803342175248,
+      "customer_savings_b_npv3": 0.7973447891600235,
+      "shared_savings_earnings_b": 0.5484871466465351,
+      "monthly_saving_2035": 2.105621763743443,
+      "monthly_saving_2050": 4.133448293714025,
+      "of_which_avoided_distribution_losses_gross_b": 0.0671983836063706
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 2.6221133778329575,
+      "customer_savings_b_npv3": 1.6094690975755372,
+      "shared_savings_earnings_b": 1.123762876214124,
+      "monthly_saving_2035": 3.8076371795764885,
+      "monthly_saving_2050": 10.262634865981,
+      "of_which_avoided_distribution_losses_gross_b": 0.1671997174033612
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 5.029627429251045,
+      "customer_savings_b_npv3": 3.074734063986375,
+      "shared_savings_earnings_b": 2.1555546125361627,
+      "monthly_saving_2035": 6.746563912983788,
+      "monthly_saving_2050": 20.319387198829645,
+      "of_which_avoided_distribution_losses_gross_b": 0.37836719871265
+     }
+    }
+   }
+  },
+  "Penelec": {
+   "short_name": "Penelec",
+   "customers": 588827,
+   "residential_customers": 497375,
+   "benchmark_kwh_month": 1000,
+   "starting_bill_usd_month": 242.328196,
+   "starting_bill_usd_month_at_1000_kwh": 242.328196,
+   "starting_bill_as_of": "2026-12-01",
+   "runs": {
+    "utility_forecast": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 1.2318545188762455,
+      "customer_savings_b_npv3": 0.7770345738685629,
+      "shared_savings_earnings_b": 0.5279376509469621,
+      "monthly_saving_2035": 2.1712708319292346,
+      "monthly_saving_2050": 3.980411917996207,
+      "of_which_avoided_distribution_losses_gross_b": 0.08408553545489011
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 2.2640793583103624,
+      "customer_savings_b_npv3": 1.4020301714555217,
+      "shared_savings_earnings_b": 0.9703197249901555,
+      "monthly_saving_2035": 3.614991087795431,
+      "monthly_saving_2050": 10.996495387481218,
+      "of_which_avoided_distribution_losses_gross_b": 0.18714271871030858
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 4.196620337365368,
+      "customer_savings_b_npv3": 2.585677576857253,
+      "shared_savings_earnings_b": 1.7985515731565864,
+      "monthly_saving_2035": 5.647761589912818,
+      "monthly_saving_2050": 21.906828019232535,
+      "of_which_avoided_distribution_losses_gross_b": 0.4157014491332406
+     }
+    },
+    "state_policy": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 1.3251606927247286,
+      "customer_savings_b_npv3": 0.8315184854741356,
+      "shared_savings_earnings_b": 0.5679260111677407,
+      "monthly_saving_2035": 2.1201804856412423,
+      "monthly_saving_2050": 3.8353210474856496,
+      "of_which_avoided_distribution_losses_gross_b": 0.0909979744932373
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 2.4141075659804425,
+      "customer_savings_b_npv3": 1.4884808603950412,
+      "shared_savings_earnings_b": 1.034617528277332,
+      "monthly_saving_2035": 3.5852825618956103,
+      "monthly_saving_2050": 10.431554867192972,
+      "of_which_avoided_distribution_losses_gross_b": 0.197392426631829
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 4.421592272536477,
+      "customer_savings_b_npv3": 2.714723021448412,
+      "shared_savings_earnings_b": 1.8949681168013468,
+      "monthly_saving_2035": 5.574376594814396,
+      "monthly_saving_2050": 20.509173907648346,
+      "of_which_avoided_distribution_losses_gross_b": 0.4293483546861156
+     }
+    }
+   }
+  },
+  "PennPower": {
+   "short_name": "Penn Power",
+   "customers": 172848,
+   "residential_customers": 149685,
+   "benchmark_kwh_month": 1000,
+   "starting_bill_usd_month": 222.189894,
+   "starting_bill_usd_month_at_1000_kwh": 222.189894,
+   "starting_bill_as_of": "2026-12-01",
+   "runs": {
+    "utility_forecast": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 0.28139089377461,
+      "customer_savings_b_npv3": 0.17584474825661028,
+      "shared_savings_earnings_b": 0.12059609733197561,
+      "monthly_saving_2035": 2.088778085858678,
+      "monthly_saving_2050": 4.957737979127671,
+      "of_which_avoided_distribution_losses_gross_b": 0.0074099098260960615
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 0.6252143788162987,
+      "customer_savings_b_npv3": 0.3848360197057925,
+      "shared_savings_earnings_b": 0.26794901949269945,
+      "monthly_saving_2035": 4.232859411217021,
+      "monthly_saving_2050": 12.191830736075417,
+      "of_which_avoided_distribution_losses_gross_b": 0.02263744416327537
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 1.2846006292726035,
+      "customer_savings_b_npv3": 0.7863558899936377,
+      "shared_savings_earnings_b": 0.5505431268311158,
+      "monthly_saving_2035": 7.513830785907658,
+      "monthly_saving_2050": 23.442485738595906,
+      "of_which_avoided_distribution_losses_gross_b": 0.05835649013999276
+     }
+    },
+    "state_policy": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 0.2894583969972642,
+      "customer_savings_b_npv3": 0.18055220729069077,
+      "shared_savings_earnings_b": 0.12405359871311311,
+      "monthly_saving_2035": 2.061645316546276,
+      "monthly_saving_2050": 4.85237110480648,
+      "of_which_avoided_distribution_losses_gross_b": 0.007652004927011005
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 0.6420562544686399,
+      "customer_savings_b_npv3": 0.3945821650293164,
+      "shared_savings_earnings_b": 0.2751669662008456,
+      "monthly_saving_2035": 4.174346596059536,
+      "monthly_saving_2050": 11.909848093738958,
+      "of_which_avoided_distribution_losses_gross_b": 0.0231215887285276
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 1.3125129609146942,
+      "customer_savings_b_npv3": 0.8024153877307766,
+      "shared_savings_earnings_b": 0.562505554677726,
+      "monthly_saving_2035": 7.405635489580504,
+      "monthly_saving_2050": 22.802413617747163,
+      "of_which_avoided_distribution_losses_gross_b": 0.059093050085986594
+     }
+    }
+   }
+  },
+  "WestPenn": {
+   "short_name": "West Penn Power",
+   "customers": 743007,
+   "residential_customers": 632879,
+   "benchmark_kwh_month": 1000,
+   "starting_bill_usd_month": 195.42272499999999,
+   "starting_bill_usd_month_at_1000_kwh": 195.42272499999999,
+   "starting_bill_as_of": "2026-12-01",
+   "runs": {
+    "utility_forecast": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 1.1515282132210278,
+      "customer_savings_b_npv3": 0.731950076194597,
+      "shared_savings_earnings_b": 0.4935120913804407,
+      "monthly_saving_2035": 1.8467206636009905,
+      "monthly_saving_2050": 3.4201380342016705,
+      "of_which_avoided_distribution_losses_gross_b": 0.077934832661201
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 2.4907489062210484,
+      "customer_savings_b_npv3": 1.5540903602950658,
+      "shared_savings_earnings_b": 1.067463816951878,
+      "monthly_saving_2035": 3.2666999811813184,
+      "monthly_saving_2050": 9.402675222761616,
+      "of_which_avoided_distribution_losses_gross_b": 0.217825166994722
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 5.014454989428361,
+      "customer_savings_b_npv3": 3.1110586111129956,
+      "shared_savings_earnings_b": 2.1490521383264403,
+      "monthly_saving_2035": 6.0756331861931585,
+      "monthly_saving_2050": 20.67887244468335,
+      "of_which_avoided_distribution_losses_gross_b": 0.4989524443990028
+     }
+    },
+    "state_policy": {
+     "Cautious": {
+      "customer_savings_b_undiscounted": 1.3833906448286157,
+      "customer_savings_b_npv3": 0.8679565310310144,
+      "shared_savings_earnings_b": 0.5928817049265497,
+      "monthly_saving_2035": 1.7344011799178247,
+      "monthly_saving_2050": 3.1751185616810176,
+      "of_which_avoided_distribution_losses_gross_b": 0.09477115596643097
+     },
+     "Central": {
+      "customer_savings_b_undiscounted": 2.9439511200649724,
+      "customer_savings_b_npv3": 1.8173391174958309,
+      "shared_savings_earnings_b": 1.2616933371707026,
+      "monthly_saving_2035": 3.1020583417286502,
+      "monthly_saving_2050": 8.396359708996613,
+      "of_which_avoided_distribution_losses_gross_b": 0.24954284411298497
+     },
+     "Ambitious": {
+      "customer_savings_b_undiscounted": 5.755920716841453,
+      "customer_savings_b_npv3": 3.5398884269973463,
+      "shared_savings_earnings_b": 2.4668231643606227,
+      "monthly_saving_2035": 5.68258410492831,
+      "monthly_saving_2050": 17.628604844953998,
+      "of_which_avoided_distribution_losses_gross_b": 0.5461330084481387
+     }
+    }
+   }
+  }
+ },
+ "totals": {
+  "utility_forecast": {
+   "Cautious": {
+    "customer_savings_b_undiscounted": 8.419624241798134,
+    "customer_savings_b_npv3": 5.249043140896298,
+    "shared_savings_earnings_b": 3.608410389342061,
+    "of_which_avoided_distribution_losses_gross_b": 0.44412169260220535,
+    "monthly_saving_2035_customer_weighted": 1.9657287977533562,
+    "monthly_saving_2050_customer_weighted": 5.314876682293478
+   },
+   "Central": {
+    "customer_savings_b_undiscounted": 20.518334037932142,
+    "customer_savings_b_npv3": 12.597337688292086,
+    "shared_savings_earnings_b": 8.793571730542347,
+    "of_which_avoided_distribution_losses_gross_b": 1.6097312030667092,
+    "monthly_saving_2035_customer_weighted": 4.129419989281676,
+    "monthly_saving_2050_customer_weighted": 14.05570976951735
+   },
+   "Ambitious": {
+    "customer_savings_b_undiscounted": 42.04906487295557,
+    "customer_savings_b_npv3": 25.74158523329725,
+    "shared_savings_earnings_b": 18.021027802695247,
+    "of_which_avoided_distribution_losses_gross_b": 4.367748817308623,
+    "monthly_saving_2035_customer_weighted": 7.610435039134344,
+    "monthly_saving_2050_customer_weighted": 27.414025254571413
+   }
+  },
+  "state_policy": {
+   "Cautious": {
+    "customer_savings_b_undiscounted": 9.290439692773711,
+    "customer_savings_b_npv3": 5.7565900505438155,
+    "shared_savings_earnings_b": 3.9816170111887317,
+    "of_which_avoided_distribution_losses_gross_b": 0.4976487139297519,
+    "monthly_saving_2035_customer_weighted": 1.892341746737589,
+    "monthly_saving_2050_customer_weighted": 5.113379310051663
+   },
+   "Central": {
+    "customer_savings_b_undiscounted": 22.814173469910013,
+    "customer_savings_b_npv3": 13.918788506945166,
+    "shared_savings_earnings_b": 9.777502915675718,
+    "of_which_avoided_distribution_losses_gross_b": 1.713654821897422,
+    "monthly_saving_2035_customer_weighted": 4.0721689877642016,
+    "monthly_saving_2050_customer_weighted": 14.243389373843847
+   },
+   "Ambitious": {
+    "customer_savings_b_undiscounted": 46.71258032607442,
+    "customer_savings_b_npv3": 28.40263975560679,
+    "shared_savings_earnings_b": 20.019677282603325,
+    "of_which_avoided_distribution_losses_gross_b": 4.5242603464597515,
+    "monthly_saving_2035_customer_weighted": 7.556488556360881,
+    "monthly_saving_2050_customer_weighted": 28.965148871492193
+   }
+  }
+ },
+ "customers": {
+  "seven_utilities": 5918987,
+  "small_utilities": 82116,
+  "small_utilities_share": 0.013683484519429178
+ },
+ "starting_bill_customer_weighted": {
+  "at_1000_kwh_usd_month": 232.12014216269316
+ },
+ "small_utilities": {
+  "note": "Context only: no forward model, because no published capital plan was located.",
+  "rows": [
+   {
+    "name": "UGI Utilities, Electric Division",
+    "customers": {
+     "value": 63201,
+     "unit": "customers",
+     "source": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), 2025",
+     "as_of": "2027-01-01",
+     "status": "sourced"
+    },
+    "rate_base_m": {
+     "value": 238.971853,
+     "unit": "$M nominal",
+     "source": "PA PUC order, Docket R-2025-3059430, 17 Dec 2026 (https://www.puc.pa.gov/pcdocs/1965014.pdf)",
+     "as_of": "2027-01-01",
+     "status": "sourced"
+    }
+   },
+   {
+    "name": "Citizens' Electric Company",
+    "customers": {
+     "value": 7116,
+     "unit": "customers",
+     "source": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), 2025",
+     "as_of": "2027-01-01",
+     "status": "sourced"
+    }
+   },
+   {
+    "name": "Wellsboro Electric Company",
+    "customers": {
+     "value": 6497,
+     "unit": "customers",
+     "source": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), 2025",
+     "as_of": "2027-01-01",
+     "status": "sourced"
+    }
+   },
+   {
+    "name": "Pike County Light & Power",
+    "customers": {
+     "value": 5302,
+     "unit": "customers",
+     "source": "PA PUC, Electric Power Outlook for Pennsylvania 2025-2030 (Aug 2026), 2025",
+     "as_of": "2027-01-01",
+     "status": "sourced"
+    }
+   }
+  ]
+ },
+ "rate_cases": {
+  "note": "Every base rate case located since 2021, $M a year nominal. Duquesne Light is net of revenue already collected in surcharges; PECO 2024 is before its one-time 2025 credit. Withdrawn cases are listed separately and are in no total.",
+  "decided": [
+   {
+    "docket": "R-2021-3024601",
+    "utility": "PECO",
+    "filed": "2021-03-30",
+    "decided": "2021-11-18",
+    "requested_m": 246.0,
+    "granted_m": 132.0,
+    "basis": "annual increase requested against settled",
+    "roe_requested": null,
+    "roe_granted": null,
+    "small_utility": false,
+    "status": "decided"
+   },
+   {
+    "docket": "R-2024-3046931",
+    "utility": "PECO",
+    "filed": "2024-03-28",
+    "decided": "2024-12-12",
+    "requested_m": 464.0,
+    "granted_m": 354.0,
+    "basis": "annual increase requested against settled, before the one-time 2025 credit",
+    "roe_requested": 0.1095,
+    "roe_granted": null,
+    "small_utility": false,
+    "status": "decided"
+   },
+   {
+    "docket": "R-2025-3057164",
+    "utility": "PPL Electric",
+    "filed": "2025-09-30",
+    "decided": "2026-06-04",
+    "requested_m": 356.27,
+    "granted_m": 275.0,
+    "basis": "annual increase requested in the filing against settled",
+    "roe_requested": 0.113,
+    "roe_granted": null,
+    "small_utility": false,
+    "status": "decided"
+   },
+   {
+    "docket": "R-2021-3024750",
+    "utility": "Duquesne Light",
+    "filed": null,
+    "decided": "2021-12-16",
+    "requested_m": 85.8,
+    "granted_m": 45.0,
+    "basis": "annual increase net of revenue already collected in surcharges, requested against settled",
+    "roe_requested": 0.1095,
+    "roe_granted": null,
+    "small_utility": false,
+    "status": "decided"
+   },
+   {
+    "docket": "R-2024-3046523",
+    "utility": "Duquesne Light",
+    "filed": "2024-03-20",
+    "decided": "2024-11-07",
+    "requested_m": 101.06,
+    "granted_m": 53.0,
+    "basis": "annual increase net of revenue already collected in surcharges, requested against settled",
+    "roe_requested": 0.115,
+    "roe_granted": null,
+    "small_utility": false,
+    "status": "decided"
+   },
+   {
+    "docket": "R-2024-3047068",
+    "utility": "FirstEnergy Pennsylvania (four rate districts, one filing)",
+    "filed": "2024-04-02",
+    "decided": "2024-11-21",
+    "requested_m": 503.84799999999996,
+    "granted_m": 225.0,
+    "basis": "annual increase requested against settled, sum of the four districts",
+    "roe_requested": 0.113,
+    "roe_granted": null,
+    "small_utility": false,
+    "status": "decided",
+    "districts": [
+     {
+      "utility": "Met-Ed",
+      "requested_m": 146.332,
+      "granted_m": 39.6
+     },
+     {
+      "utility": "Penelec",
+      "requested_m": 132.963,
+      "granted_m": 57.69
+     },
+     {
+      "utility": "Penn Power",
+      "requested_m": 54.764,
+      "granted_m": 24.98
+     },
+     {
+      "utility": "West Penn Power",
+      "requested_m": 169.789,
+      "granted_m": 102.73
+     }
+    ]
+   },
+   {
+    "docket": "R-2021-3023618",
+    "utility": "UGI Electric",
+    "filed": null,
+    "decided": "2021-10-28",
+    "effective": null,
+    "requested_m": 8.7,
+    "granted_m": 6.15,
+    "basis": "annual increase requested against granted",
+    "roe_requested": null,
+    "roe_granted": null,
+    "small_utility": true,
+    "status": "decided",
+    "source": "PA PUC press release, 28 October 2021"
+   },
+   {
+    "docket": "R-2022-3037368",
+    "utility": "UGI Electric",
+    "filed": null,
+    "decided": null,
+    "effective": "2023-10-01",
+    "requested_m": 11.4,
+    "granted_m": 8.5,
+    "basis": "annual increase requested against granted",
+    "roe_requested": null,
+    "roe_granted": null,
+    "small_utility": true,
+    "status": "decided",
+    "source": "PA PUC press release, 2023",
+    "notes": "Decision date not located."
+   },
+   {
+    "docket": "R-2025-3059430",
+    "utility": "UGI Electric",
+    "filed": null,
+    "decided": "2026-12-17",
+    "effective": "2027-01-01",
+    "requested_m": 17.283,
+    "granted_m": 13.201,
+    "basis": "annual increase requested against granted",
+    "roe_requested": null,
+    "roe_granted": 0.0996,
+    "small_utility": true,
+    "status": "decided",
+    "source": "PA PUC order, 17 Dec 2026 (https://www.puc.pa.gov/pcdocs/1965014.pdf)",
+    "notes": "Litigated: the order states a 9.96% return on equity (10.85% requested) and did not adopt the $16.030M settlement."
+   },
+   {
+    "docket": "R-2022-3032369",
+    "utility": "Citizens' Electric",
+    "filed": null,
+    "decided": "2022-12-08",
+    "effective": "2023-01-29",
+    "requested_m": 0.99927,
+    "granted_m": 0.93,
+    "basis": "annual increase requested against granted",
+    "roe_requested": null,
+    "roe_granted": null,
+    "small_utility": true,
+    "status": "decided",
+    "source": "PA PUC press release, 8 December 2022"
+   },
+   {
+    "docket": "R-2025-3054394",
+    "utility": "Citizens' Electric",
+    "filed": null,
+    "decided": "2026-01-15",
+    "effective": null,
+    "requested_m": 1.79,
+    "granted_m": 1.39,
+    "basis": "annual increase requested against granted",
+    "roe_requested": null,
+    "roe_granted": null,
+    "small_utility": true,
+    "status": "decided",
+    "source": "PA PUC decision (https://www.puc.pa.gov/pcdocs/1902355.pdf)"
+   },
+   {
+    "docket": "R-2025-3054392",
+    "utility": "Wellsboro Electric",
+    "filed": null,
+    "decided": "2026-01-15",
+    "effective": "2026-01-29",
+    "requested_m": 2.9,
+    "granted_m": 2.5001,
+    "basis": "annual increase requested against granted",
+    "roe_requested": null,
+    "roe_granted": null,
+    "small_utility": true,
+    "status": "decided",
+    "source": "PA PUC press release, January 2026",
+    "notes": "In two phases: $1.80M from 29 January 2026 and $0.70M from 29 January 2027."
+   },
+   {
+    "docket": "R-2020-3022135",
+    "utility": "Pike County Light & Power",
+    "filed": null,
+    "decided": "2021-07-15",
+    "effective": null,
+    "requested_m": 1.933,
+    "granted_m": 1.4,
+    "basis": "annual increase requested against granted",
+    "roe_requested": null,
+    "roe_granted": null,
+    "small_utility": true,
+    "status": "decided",
+    "source": "PA PUC press release, 15 July 2021 (https://www.puc.pa.gov/press-release/2021/puc-approves-lower-rate-increase-than-requested-for-pike-county-light-power-co)"
+   },
+   {
+    "docket": "R-2024-3052359",
+    "utility": "Pike County Light & Power",
+    "filed": null,
+    "decided": "2025-08-28",
+    "effective": null,
+    "requested_m": 1.8746,
+    "granted_m": 1.59,
+    "basis": "annual increase requested against granted",
+    "roe_requested": null,
+    "roe_granted": null,
+    "small_utility": true,
+    "status": "decided",
+    "source": "PA PUC decision (https://www.puc.pa.gov/pcdocs/1888155.pdf)",
+    "notes": "Requested net of revenue already collected through the DSIC; $2.144M including it."
+   }
+  ],
+  "withdrawn": [
+   {
+    "docket": "R-2026-3060859",
+    "utility": "PECO",
+    "filed": "2026-03-30",
+    "decided": "2026-04-30",
+    "requested_m": 429.0,
+    "granted_m": null,
+    "basis": "withdrawn: no decision, so not compared",
+    "roe_requested": null,
+    "roe_granted": null,
+    "small_utility": false,
+    "status": "withdrawn",
+    "notes": "Requested $429M (12.5%; +$20.08 a month at 700 kWh). Withdrawn on 16 April 2026 after public pressure from the Governor. Excluded from the asked-and-granted totals. The date in decided is the docket closing date."
+   }
+  ],
+  "totals": {
+   "seven_utilities": {
+    "cases": 6,
+    "requested_m": 1756.9779999999998,
+    "granted_m": 1084.0,
+    "granted_pct_of_requested": 61.6968453788266
+   },
+   "small_utilities": {
+    "cases": 8,
+    "requested_m": 46.879870000000004,
+    "granted_m": 35.661100000000005,
+    "granted_pct_of_requested": 76.06911025990473
+   },
+   "all": {
+    "cases": 14,
+    "requested_m": 1803.85787,
+    "granted_m": 1119.6611000000003,
+    "granted_pct_of_requested": 62.07036145259051
+   }
+  }
+ }
+}
